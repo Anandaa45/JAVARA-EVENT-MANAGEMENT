@@ -1,0 +1,118 @@
+
+.login-container {
+  min-height: 100vh;
+  background: #f7f4eb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  font-family: "DM Sans", sans-serif;
+}
+
+.login-brand {
+  text-align: center;
+  color: #436b38;
+  margin-bottom: 25px;
+}
+
+.login-brand h1 {
+  font-family: "Playfair Display", serif;
+  margin: 8px 0 0;
+  font-size: 34px;
+  color: #193b2b;
+}
+
+.login-brand p {
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 4px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.07);
+}
+
+.login-card h2 {
+  color: #193b2b;
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  margin: 0 0 8px;
+}
+
+.login-card > p {
+  color: #777;
+  margin-bottom: 30px;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-card label {
+  color: #263d2b;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.login-card input:focus {
+  border-color: #436b38;
+}
+
+.password-field {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 45px;
+}
+
+.password-field button {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+}
+
+.login-submit {
+  background: #436b38;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.login-submit:hover {
+  background: #31542a;
+}
+
+.login-footer {
+  text-align: center;
+  font-size: 12px;
+  margin: 25px 0 0 !important;
+}
