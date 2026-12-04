@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 // Import halaman
 import LandingPage from "./pages/LandingPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
+import DashboardPage from "./pages/DashboardPage.jsx";
 
 function App() {
   return (
@@ -19,6 +20,18 @@ function App() {
         <Route
           path="/login"
           element={<LoginPage />}
+        />
+
+        {/* Admin Dashboard */}
+        <Route
+          path="/dashboard"
+          element={<DashboardPage />}
+        />
+
+        {/* Alias untuk URL yang salah ketik */}
+        <Route
+          path="/dasboard"
+          element={<DashboardPage />}
         />
 
         {/* Halaman tidak ditemukan */}
