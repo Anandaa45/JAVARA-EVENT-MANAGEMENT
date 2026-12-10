@@ -40,7 +40,4 @@ Backend memerlukan file `.env` di folder `backend/`:
 ```
 PORT=5000
 ```
-=======
-# UMKM-TRIBE-BY-ASAH
-Tutor ngap
 >>>>>>> fc4dc8dab2ae78cd8dc091dd9a4ba56dd8c09285
