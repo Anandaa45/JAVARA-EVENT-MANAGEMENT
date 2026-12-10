@@ -1,3 +1,4 @@
+
 import {
   ArrowRight,
   CalendarDays,
@@ -8,10 +9,11 @@ import {
   X,
   MapPin,
   Leaf,
-  MessageSquare
+  MessageSquare,
 } from "lucide-react";
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 const events = [
   {
@@ -43,42 +45,49 @@ const events = [
 function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <div className="landing-page">
 
       {/* NAVBAR */}
       <nav className="navbar">
-        <a href="#" className="brand">
+        <Link to="/" className="brand" onClick={closeMenu}>
           <span className="brand-icon">
             <Leaf size={25} />
           </span>
+
           <span>
             <strong>JAVARA</strong>
             <small>INDIGENOUS INDONESIA</small>
           </span>
-        </a>
+        </Link>
 
         <button
           className="mobile-menu"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle navigation"
+          aria-expanded={menuOpen}
         >
           {menuOpen ? <X /> : <Menu />}
         </button>
 
         <div className={`nav-links ${menuOpen ? "active" : ""}`}>
-          <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-          <a href="#events" onClick={() => setMenuOpen(false)}>Events</a>
-          <a href="#features" onClick={() => setMenuOpen(false)}>Features</a>
-          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+          <a href="#home" onClick={closeMenu}>Home</a>
+          <a href="#about" onClick={closeMenu}>About</a>
+          <a href="#events" onClick={closeMenu}>Events</a>
+          <a href="#features" onClick={closeMenu}>Features</a>
+          <a href="#contact" onClick={closeMenu}>Contact</a>
         </div>
 
         <div className="nav-actions">
-          <a href="/login" className="login-link">Login</a>
-          <a href="/login" className="btn-primary nav-button">
+          <Link to="/login" className="login-link">
+            Login
+          </Link>
+
+          <Link to="/register" className="btn-primary nav-button">
             Get Started <ArrowRight size={16} />
-          </a>
+          </Link>
         </div>
       </nav>
 
@@ -119,10 +128,12 @@ function LandingPage() {
               <strong>24+</strong>
               <span>Events</span>
             </div>
+
             <div>
               <strong>1.2K+</strong>
               <span>Participants</span>
             </div>
+
             <div>
               <strong>15+</strong>
               <span>Collaborations</span>
@@ -140,6 +151,7 @@ function LandingPage() {
             <div className="floating-icon">
               <CalendarDays size={22} />
             </div>
+
             <div>
               <strong>Discover Experiences</strong>
               <span>Explore upcoming JAVARA events</span>
@@ -199,9 +211,9 @@ function LandingPage() {
             <p>Find experiences worth remembering.</p>
           </div>
 
-          <a href="/login" className="view-all">
+          <Link to="/login" className="view-all">
             Manage Events <ArrowRight size={17} />
-          </a>
+          </Link>
         </div>
 
         <div className="event-grid">
@@ -209,6 +221,7 @@ function LandingPage() {
             <article className="event-card" key={index}>
               <div className="event-image">
                 <img src={event.image} alt={event.title} />
+
                 <span className="event-category">
                   {event.category}
                 </span>
@@ -227,9 +240,9 @@ function LandingPage() {
                   {event.location}
                 </div>
 
-                <a href="/login" className="event-link">
+                <Link to="/login" className="event-link">
                   Discover Event <ArrowRight size={16} />
-                </a>
+                </Link>
               </div>
             </article>
           ))}
@@ -293,23 +306,29 @@ function LandingPage() {
       <section className="cta-section">
         <div>
           <span>READY TO GET STARTED?</span>
+
           <h2>Create Meaningful Experiences with JAVARA.</h2>
+
           <p>
             Manage events, connect communities,
             and create promotional content more easily.
           </p>
         </div>
 
-        <a href="/login" className="btn-light">
+        <Link to="/login" className="btn-light">
           Access Dashboard <ArrowRight size={18} />
-        </a>
+        </Link>
       </section>
 
       {/* FOOTER */}
       <footer className="footer" id="contact">
         <div className="footer-brand">
-          <h2>JAVARA</h2>
+          <Link to="/" className="footer-logo">
+            <h2>JAVARA</h2>
+          </Link>
+
           <p>INDIGENOUS INDONESIA</p>
+
           <span>
             Celebrating local heritage through
             innovation and meaningful experiences.
@@ -326,15 +345,22 @@ function LandingPage() {
 
         <div className="footer-links">
           <h4>Platform</h4>
-          <a href="/login">Admin Login</a>
-          <a href="/login">Dashboard</a>
+          <Link to="/login">Admin Login</Link>
+          <Link to="/login">Dashboard</Link>
+          <Link to="/register">Create Account</Link>
         </div>
 
         <div className="footer-social">
           <h4>Connect With Us</h4>
-          <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">
+
+          <a
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noreferrer"
+          >
             <MessageSquare size={20} /> Instagram
           </a>
+
           <span>Indonesia</span>
         </div>
 
