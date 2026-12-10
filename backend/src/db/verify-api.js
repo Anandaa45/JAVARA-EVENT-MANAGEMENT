@@ -6,6 +6,7 @@ const requiredEndpoints = [
     ["/api/events?limit=2", "success"],
     ["/api/participants", "success"],
     ["/api/stats/dashboard", "success"],
+    ["/api/stats/history", "success"],
     ["/api/activity", "success"],
     ["/api/ai-content", "success"],
 ];

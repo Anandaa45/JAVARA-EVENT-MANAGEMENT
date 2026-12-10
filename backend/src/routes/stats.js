@@ -17,4 +17,19 @@ router.get("/dashboard", async (req, res) => {
     }
 });
 
+router.get("/history", async (req, res) => {
+    try {
+        const result = await req.app.locals.db.query(`
+            SELECT TO_CHAR(months.month, 'Mon') AS month,
+                   COUNT(DISTINCT e.id)::int AS events,
+                   COUNT(p.id)::int AS participants
+            FROM generate_series(DATE_TRUNC('month', NOW()) - INTERVAL '5 months', DATE_TRUNC('month', NOW()), INTERVAL '1 month') months(month)
+            LEFT JOIN events e ON DATE_TRUNC('month', e.created_at) = months.month
+            LEFT JOIN participants p ON p.event_id = e.id
+            GROUP BY months.month ORDER BY months.month
+        `);
+        res.json({ status: "success", data: result.rows });
+    } catch (error) { res.status(500).json({ status: "error", message: "Riwayat statistik gagal diambil.", detail: error.code || error.message }); }
+});
+
 module.exports = router;
