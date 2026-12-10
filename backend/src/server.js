@@ -7,7 +7,8 @@ const eventsRouter = require("./routes/events");
 const participantsRouter = require("./routes/participants");
 const statsRouter = require("./routes/stats");
 const activityRouter = require("./routes/activity");
-const authRouter = require("./routes/auth");
+const { router: authRouter } = require("./routes/auth");
+const aiContentRouter = require("./routes/ai-content");
 require("dotenv").config({ override: true });
 
 const app = express();
@@ -33,6 +34,7 @@ app.use("/api/participants", participantsRouter);
 app.use("/api/stats", statsRouter);
 app.use("/api/activity", activityRouter);
 app.use("/api/auth", authRouter);
+app.use("/api/ai-content", aiContentRouter);
 
 // API pengecekan server
 app.get("/api/health", (req, res) => {

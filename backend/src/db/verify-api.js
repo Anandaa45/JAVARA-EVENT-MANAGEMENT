@@ -7,6 +7,7 @@ const requiredEndpoints = [
     ["/api/participants", "success"],
     ["/api/stats/dashboard", "success"],
     ["/api/activity", "success"],
+    ["/api/ai-content", "success"],
 ];
 
 async function verifyApi() {

@@ -6,6 +6,8 @@ const secret = process.env.AUTH_SECRET || "javara-development-secret";
 function hashPassword(password, salt = crypto.randomBytes(16).toString("hex")) { return `${salt}:${crypto.scryptSync(password, salt, 64).toString("hex")}`; }
 function validPassword(password, stored) { const [salt, hash] = stored.split(":"); const candidate = crypto.scryptSync(password, salt, 64).toString("hex"); return crypto.timingSafeEqual(Buffer.from(candidate, "hex"), Buffer.from(hash, "hex")); }
 function createToken(user) { const payload = Buffer.from(JSON.stringify({ sub: user.id, email: user.email, role: user.role, exp: Date.now() + 8 * 60 * 60 * 1000 })).toString("base64url"); const signature = crypto.createHmac("sha256", secret).update(payload).digest("base64url"); return `${payload}.${signature}`; }
+function verifyToken(token) { const [payload, signature] = (token || "").split("."); if (!payload || !signature) return null; const expected = crypto.createHmac("sha256", secret).update(payload).digest("base64url"); if (signature !== expected) return null; const data = JSON.parse(Buffer.from(payload, "base64url").toString()); return data.exp > Date.now() ? data : null; }
+function requireAuth(req, res, next) { const user = verifyToken(req.headers.authorization?.replace("Bearer ", "")); if (!user) return res.status(401).json({ status: "error", message: "Token tidak valid atau sudah kedaluwarsa." }); req.user = user; next(); }
 
 router.post("/register", async (req, res) => {
     const { full_name, email, password } = req.body;
@@ -28,4 +30,7 @@ router.post("/login", async (req, res) => {
     } catch (error) { res.status(500).json({ status: "error", message: "Login gagal." }); }
 });
 
-module.exports = router;
+router.get("/me", requireAuth, async (req, res) => { const result = await req.app.locals.db.query("SELECT id, full_name, email, role, created_at FROM users WHERE id = $1", [req.user.sub]); if (!result.rows[0]) return res.status(404).json({ status: "error", message: "User tidak ditemukan." }); res.json({ status: "success", data: result.rows[0] }); });
+router.post("/logout", requireAuth, (req, res) => res.json({ status: "success", message: "Logout berhasil. Hapus token di client." }));
+
+module.exports = { router, requireAuth };

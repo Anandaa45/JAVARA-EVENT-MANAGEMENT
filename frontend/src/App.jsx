@@ -11,6 +11,7 @@ import ParticipantsPage from "./pages/ParticipantsPage.jsx";
 import AIContentPage from "./pages/AIContentPage.jsx";
 import AnalyticsPage from "./pages/AnalyticsPage.jsx";
 import SettingsPage from "./pages/SettingsPage.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
 function App() {
   return (
@@ -22,15 +23,15 @@ function App() {
 
         <Route path="/register" element={<RegisterPage />} />
 
-        <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/events" element={<EventsPage />} />
-        <Route path="/participants" element={<ParticipantsPage />} />
-        <Route path="/ai-content" element={<AIContentPage />} />
-        <Route path="/analytics" element={<AnalyticsPage />} />
-        <Route path="/settings" element={<SettingsPage />} />
+        <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
+        <Route path="/events" element={<ProtectedRoute><EventsPage /></ProtectedRoute>} />
+        <Route path="/participants" element={<ProtectedRoute><ParticipantsPage /></ProtectedRoute>} />
+        <Route path="/ai-content" element={<ProtectedRoute><AIContentPage /></ProtectedRoute>} />
+        <Route path="/analytics" element={<ProtectedRoute><AnalyticsPage /></ProtectedRoute>} />
+        <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
 
         {/* Alias URL lama */}
-        <Route path="/dasboard" element={<DashboardPage />} />
+        <Route path="/dasboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
 
         <Route
           path="*"
