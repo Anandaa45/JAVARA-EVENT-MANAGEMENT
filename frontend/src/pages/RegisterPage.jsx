@@ -24,7 +24,7 @@ function RegisterPage() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (formData.password !== formData.confirmPassword) {
@@ -37,9 +37,12 @@ function RegisterPage() {
       return;
     }
 
-    alert("Form registrasi berhasil divalidasi. Sistem akun belum terhubung ke backend.");
-
-    navigate("/login");
+    try {
+      const response = await fetch("http://localhost:5000/api/auth/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ full_name: formData.fullName, email: formData.email, password: formData.password }) });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.message || "Registrasi gagal.");
+      navigate("/login");
+    } catch (error) { alert(error.message); }
   };
 
   return (

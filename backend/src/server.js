@@ -3,6 +3,11 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 const { Pool } = require("pg");
+const eventsRouter = require("./routes/events");
+const participantsRouter = require("./routes/participants");
+const statsRouter = require("./routes/stats");
+const activityRouter = require("./routes/activity");
+const authRouter = require("./routes/auth");
 require("dotenv").config({ override: true });
 
 const app = express();
@@ -22,6 +27,12 @@ app.use(cors({
     origin: "http://localhost:5173"
 }));
 app.use(express.json());
+app.locals.db = pool;
+app.use("/api/events", eventsRouter);
+app.use("/api/participants", participantsRouter);
+app.use("/api/stats", statsRouter);
+app.use("/api/activity", activityRouter);
+app.use("/api/auth", authRouter);
 
 // API pengecekan server
 app.get("/api/health", (req, res) => {
@@ -47,6 +58,10 @@ app.get("/api/health/db", async (req, res) => {
 
 app.on("close", () => pool.end());
 
-app.listen(PORT, () => {
-    console.log(`Server berjalan di http://localhost:${PORT}`);
-});
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Server berjalan di http://localhost:${PORT}`);
+    });
+}
+
+module.exports = app;

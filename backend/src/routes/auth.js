@@ -1,0 +1,31 @@
+const express = require("express");
+const crypto = require("crypto");
+const router = express.Router();
+const secret = process.env.AUTH_SECRET || "javara-development-secret";
+
+function hashPassword(password, salt = crypto.randomBytes(16).toString("hex")) { return `${salt}:${crypto.scryptSync(password, salt, 64).toString("hex")}`; }
+function validPassword(password, stored) { const [salt, hash] = stored.split(":"); const candidate = crypto.scryptSync(password, salt, 64).toString("hex"); return crypto.timingSafeEqual(Buffer.from(candidate, "hex"), Buffer.from(hash, "hex")); }
+function createToken(user) { const payload = Buffer.from(JSON.stringify({ sub: user.id, email: user.email, role: user.role, exp: Date.now() + 8 * 60 * 60 * 1000 })).toString("base64url"); const signature = crypto.createHmac("sha256", secret).update(payload).digest("base64url"); return `${payload}.${signature}`; }
+
+router.post("/register", async (req, res) => {
+    const { full_name, email, password } = req.body;
+    if (!full_name || !email || !password || password.length < 8) return res.status(400).json({ status: "error", message: "Nama, email, dan password minimal 8 karakter wajib diisi." });
+    try {
+        const result = await req.app.locals.db.query("INSERT INTO users (full_name, email, password_hash) VALUES ($1, $2, $3) RETURNING id, full_name, email, role", [full_name.trim(), email.trim().toLowerCase(), hashPassword(password)]);
+        res.status(201).json({ status: "success", data: result.rows[0] });
+    } catch (error) { res.status(error.code === "23505" ? 409 : 500).json({ status: "error", message: error.code === "23505" ? "Email sudah terdaftar." : "Registrasi gagal." }); }
+});
+
+router.post("/login", async (req, res) => {
+    const { email, password } = req.body;
+    if (!email || !password) return res.status(400).json({ status: "error", message: "Email dan password wajib diisi." });
+    try {
+        const result = await req.app.locals.db.query("SELECT id, full_name, email, role, password_hash FROM users WHERE email = $1", [email.trim().toLowerCase()]);
+        const user = result.rows[0];
+        if (!user || !validPassword(password, user.password_hash)) return res.status(401).json({ status: "error", message: "Email atau password salah." });
+        delete user.password_hash;
+        res.json({ status: "success", token: createToken(user), data: user });
+    } catch (error) { res.status(500).json({ status: "error", message: "Login gagal." }); }
+});
+
+module.exports = router;

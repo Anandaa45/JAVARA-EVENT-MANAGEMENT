@@ -1,0 +1,115 @@
+const express = require("express");
+
+const router = express.Router();
+
+function getPool(req) {
+    return req.app.locals.db;
+}
+
+function validateEvent(body) {
+    const errors = [];
+    if (!body.name || typeof body.name !== "string" || body.name.trim().length < 3) {
+        errors.push("name wajib diisi minimal 3 karakter");
+    }
+    if (!body.event_date || Number.isNaN(Date.parse(body.event_date))) {
+        errors.push("event_date wajib menggunakan tanggal yang valid");
+    }
+    if (body.capacity !== undefined && (!Number.isInteger(Number(body.capacity)) || Number(body.capacity) < 0)) {
+        errors.push("capacity harus berupa angka 0 atau lebih");
+    }
+    return errors;
+}
+
+router.get("/", async (req, res) => {
+    try {
+        const page = Math.max(Number.parseInt(req.query.page, 10) || 1, 1);
+        const limit = Math.min(Math.max(Number.parseInt(req.query.limit, 10) || 20, 1), 100);
+        const offset = (page - 1) * limit;
+        const values = [];
+        const filters = [];
+        if (req.query.status) { values.push(req.query.status); filters.push(`status = $${values.length}`); }
+        if (req.query.search) { values.push(`%${req.query.search}%`); filters.push(`(name ILIKE $${values.length} OR location ILIKE $${values.length})`); }
+        const where = filters.length ? `WHERE ${filters.join(" AND ")}` : "";
+        const count = await getPool(req).query(`SELECT COUNT(*)::int AS total FROM events ${where}`, values);
+        values.push(limit, offset);
+        const result = await getPool(req).query(
+            `SELECT id, name, description, event_date, location, capacity, status, created_at, updated_at
+             FROM events ${where} ORDER BY event_date ASC, id ASC LIMIT $${values.length - 1} OFFSET $${values.length}`,
+            values
+        );
+        res.json({ status: "success", data: result.rows, pagination: { page, limit, total: count.rows[0].total, total_pages: Math.ceil(count.rows[0].total / limit) } });
+    } catch (error) {
+        console.error(`GET /api/events failed: ${error.code || error.message}`);
+        res.status(500).json({
+            status: "error",
+            message: "Event gagal diambil.",
+            detail: error.code || error.message,
+        });
+    }
+});
+
+router.get("/:id", async (req, res) => {
+    try {
+        const result = await getPool(req).query(
+            `SELECT e.id, e.name, e.description, e.event_date, e.location, e.capacity, e.status, e.created_at, e.updated_at,
+                    COUNT(p.id)::int AS participant_count
+             FROM events e LEFT JOIN participants p ON p.event_id = e.id
+             WHERE e.id = $1 GROUP BY e.id`,
+            [req.params.id]
+        );
+        if (!result.rows[0]) return res.status(404).json({ status: "error", message: "Event tidak ditemukan." });
+        res.json({ status: "success", data: result.rows[0] });
+    } catch (error) {
+        res.status(500).json({ status: "error", message: "Detail event gagal diambil." });
+    }
+});
+
+router.post("/", async (req, res) => {
+    const errors = validateEvent(req.body);
+    if (errors.length) return res.status(400).json({ status: "error", errors });
+
+    const { name, description = null, event_date, location = null, capacity = 0, status = "draft" } = req.body;
+    try {
+        const result = await getPool(req).query(
+            `INSERT INTO events (name, description, event_date, location, capacity, status)
+             VALUES ($1, $2, $3, $4, $5, $6)
+             RETURNING id, name, description, event_date, location, capacity, status, created_at, updated_at`,
+            [name.trim(), description, event_date, location, Number(capacity), status]
+        );
+        res.status(201).json({ status: "success", data: result.rows[0] });
+    } catch (error) {
+        console.error(`POST /api/events failed: ${error.code || error.message}`);
+        res.status(500).json({ status: "error", message: "Event gagal dibuat." });
+    }
+});
+
+router.put("/:id", async (req, res) => {
+    const errors = validateEvent(req.body);
+    if (errors.length) return res.status(400).json({ status: "error", errors });
+
+    const { name, description = null, event_date, location = null, capacity = 0, status = "draft" } = req.body;
+    try {
+        const result = await getPool(req).query(
+            `UPDATE events SET name = $1, description = $2, event_date = $3, location = $4,
+             capacity = $5, status = $6, updated_at = NOW() WHERE id = $7
+             RETURNING id, name, description, event_date, location, capacity, status, created_at, updated_at`,
+            [name.trim(), description, event_date, location, Number(capacity), status, req.params.id]
+        );
+        if (!result.rows[0]) return res.status(404).json({ status: "error", message: "Event tidak ditemukan." });
+        res.json({ status: "success", data: result.rows[0] });
+    } catch (error) {
+        res.status(500).json({ status: "error", message: "Event gagal diperbarui." });
+    }
+});
+
+router.delete("/:id", async (req, res) => {
+    try {
+        const result = await getPool(req).query("DELETE FROM events WHERE id = $1 RETURNING id", [req.params.id]);
+        if (!result.rows[0]) return res.status(404).json({ status: "error", message: "Event tidak ditemukan." });
+        res.json({ status: "success", message: "Event berhasil dihapus." });
+    } catch (error) {
+        res.status(500).json({ status: "error", message: "Event gagal dihapus." });
+    }
+});
+
+module.exports = router;

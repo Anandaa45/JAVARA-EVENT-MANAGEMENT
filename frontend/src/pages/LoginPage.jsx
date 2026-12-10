@@ -12,7 +12,7 @@ function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
 
@@ -26,13 +26,14 @@ function LoginPage() {
       return;
     }
 
-    // SIMULASI LOGIN FRONTEND
-    // Belum menggunakan database atau autentikasi backend.
-    alert(
-      "Login simulasi berhasil! Anda akan diarahkan ke Dashboard JAVARA."
-    );
-
-    navigate("/dashboard");
+    try {
+      const response = await fetch("http://localhost:5000/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.message || "Login gagal.");
+      localStorage.setItem("javara_token", payload.token);
+      localStorage.setItem("javara_user", JSON.stringify(payload.data));
+      navigate("/dashboard");
+    } catch (requestError) { setError(requestError.message); }
   };
 
   return (
