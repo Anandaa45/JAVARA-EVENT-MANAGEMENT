@@ -432,7 +432,9 @@ class GeminiClient:
             temperature=temperature,
             max_output_tokens=max_output_tokens,
             response_mime_type="application/json",
-            response_schema=response_schema,
+            response_json_schema=(
+                response_schema.model_json_schema()
+            ),
         )
 
         started_at = time.perf_counter()

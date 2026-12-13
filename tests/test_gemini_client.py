@@ -347,7 +347,11 @@ def test_structured_configuration(client, sdk):
         "application/json"
     )
 
-    assert config.response_schema == SampleOutput
+    assert config.response_json_schema == (
+    SampleOutput.model_json_schema()
+)
+
+    assert config.response_schema is None
 
 
 @pytest.mark.parametrize(
