@@ -1,0 +1,123 @@
+
+{
+  "version": "1.0",
+  "purpose": "visual_prompt_references",
+  "references": [
+    {
+      "id": "VIS001",
+      "event_id": "EVT001",
+      "source_id": "SRC001",
+      "file_path": "knowledge_base/references/posters/farmers_table.jpg",
+      "theme": "heritage_beige",
+      "art_style": "hand-drawn heritage botanical illustration",
+      "background": "warm neutral beige",
+      "subjects": [
+        "Indonesian women",
+        "traditional cultural clothing",
+        "tropical botanical elements",
+        "local food ingredients"
+      ],
+      "composition": [
+        "central group portrait",
+        "organic botanical framing",
+        "balanced vertical composition"
+      ],
+      "mood": [
+        "warm",
+        "celebratory",
+        "cultural",
+        "elegant"
+      ]
+    },
+    {
+      "id": "VIS002",
+      "event_id": "EVT002",
+      "source_id": "SRC002",
+      "file_path": "knowledge_base/references/posters/pacific_islands.jpg",
+      "theme": "tropical_culture",
+      "art_style": "hand-drawn tropical heritage illustration",
+      "background": "warm tropical tan",
+      "subjects": [
+        "Pacific Island communities",
+        "tropical fruits",
+        "coconut",
+        "botanical elements"
+      ],
+      "composition": [
+        "central community portrait",
+        "organic botanical frame",
+        "decorative plants on both sides"
+      ],
+      "mood": [
+        "welcoming",
+        "community-centered",
+        "tropical",
+        "celebratory"
+      ]
+    },
+    {
+      "id": "VIS003",
+      "event_id": "EVT003",
+      "source_id": "SRC003",
+      "file_path": "knowledge_base/references/posters/future_table.jpg",
+      "theme": "golden_heritage",
+      "art_style": "hand-drawn heritage editorial illustration",
+      "background": "earthy golden ochre",
+      "subjects": [
+        "community member",
+        "woven harvest basket",
+        "local fruits",
+        "food crops",
+        "botanical branches"
+      ],
+      "composition": [
+        "central human figure",
+        "horizontal botanical arrangement",
+        "organic silhouette"
+      ],
+      "mood": [
+        "authentic",
+        "earthy",
+        "warm",
+        "heritage-focused"
+      ]
+    },
+    {
+      "id": "VIS004",
+      "event_id": "EVT004",
+      "source_id": "SRC004",
+      "file_path": "knowledge_base/references/posters/puan_rimba.jpg",
+      "theme": "forest_harvest",
+      "art_style": "hand-drawn forest botanical illustration",
+      "background": "muted earthy olive",
+      "subjects": [
+        "woman forest guardian",
+        "woven basket",
+        "cacao",
+        "banana",
+        "durian",
+        "forest plants"
+      ],
+      "composition": [
+        "central framed portrait",
+        "botanical elements extending outward",
+        "organic symmetrical balance"
+      ],
+      "mood": [
+        "natural",
+        "community-centered",
+        "respectful",
+        "educational"
+      ]
+    }
+  ],
+  "generation_rules": [
+    "Use visual references as stylistic inspiration.",
+    "Select subjects based on new event context.",
+    "Generate original artwork rather than copying reference posters.",
+    "Do not generate text or logos.",
+    "Avoid rectangular artwork boundaries.",
+    "Support transparent PNG composition.",
+    "Avoid inventing specific cultural identities."
+  ]
+}

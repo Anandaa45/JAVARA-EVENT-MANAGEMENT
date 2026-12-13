@@ -1,0 +1,106 @@
+
+{
+  "version": "1.0",
+  "sources": [
+    {
+      "id": "SRC001",
+      "title": "Farmers’ Table: From Aceh to Papua",
+      "type": "social_media_post",
+      "platform": "Instagram",
+      "provided_by": "project_team",
+      "url": "https://www.instagram.com/p/DYHmpNAk0at/?jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+      "materials": [
+        "original_caption",
+        "event_poster"
+      ],
+      "usage": [
+        "caption_reference",
+        "historical_event_reference",
+        "visual_reference"
+      ]
+    },
+    {
+      "id": "SRC002",
+      "title": "The Future Table of Pacific Islands Pop-Up Market",
+      "type": "social_media_post",
+      "platform": "Instagram",
+      "provided_by": "project_team",
+      "url": "https://www.instagram.com/p/DZySyfRTD6I/?hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+      "materials": [
+        "original_caption",
+        "event_poster"
+      ],
+      "usage": [
+        "caption_reference",
+        "historical_event_reference",
+        "visual_reference"
+      ]
+    },
+    {
+      "id": "SRC003",
+      "title": "The Future Table",
+      "type": "social_media_post",
+      "platform": "Instagram",
+      "provided_by": "project_team",
+      "url": "https://www.instagram.com/p/DXBD0zrk0lB/?lqvp=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+      "materials": [
+        "original_caption",
+        "event_poster"
+      ],
+      "usage": [
+        "caption_reference",
+        "historical_event_reference",
+        "visual_reference"
+      ]
+    },
+    {
+      "id": "SRC004",
+      "title": "Women Forest Defenders – Puan Rimba Pop-Up Market",
+      "type": "social_media_post",
+      "platform": "Instagram",
+      "provided_by": "project_team",
+      "url": "https://www.instagram.com/p/DTIBe3ek1a5/?avpt=MzRlODBiNWFlZA==",
+      "materials": [
+        "original_caption",
+        "event_poster"
+      ],
+      "usage": [
+        "caption_reference",
+        "historical_event_reference",
+        "visual_reference"
+      ]
+    },
+    {
+      "id": "SRC005",
+      "title": "JAVARA Official Website",
+      "type": "website",
+      "url": "https://javara.co.id/",
+      "verification_status": "pending",
+      "usage": [
+        "planned_brand_knowledge_enrichment"
+      ]
+    },
+    {
+      "id": "SRC006",
+      "title": "JAVARA Original Logo",
+      "type": "brand_asset",
+      "provided_by": "project_team",
+      "file_path": "assets/logos/javara_original.jpg",
+      "usage": [
+        "poster_composition"
+      ]
+    },
+    {
+      "id": "SRC007",
+      "title": "JAVARA Brand Knowledge Review v1.1",
+      "type": "project_design_decision",
+      "provided_by": "project_team",
+      "usage": [
+        "brand_identity",
+        "tone_of_voice",
+        "visual_identity",
+        "content_rules"
+      ]
+    }
+  ]
+}

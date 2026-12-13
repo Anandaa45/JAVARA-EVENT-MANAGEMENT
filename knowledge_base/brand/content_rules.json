@@ -1,0 +1,45 @@
+
+{
+  "factual_guardrails": [
+    "Gunakan data event yang diberikan sebagai sumber utama informasi faktual.",
+    "Jangan mengarang tanggal, waktu, lokasi, atau harga.",
+    "Jangan mengarang nama pembicara, mitra, atau penyelenggara.",
+    "Jangan mengarang kontak reservasi.",
+    "Jangan menyatakan event gratis jika informasi tersebut tidak tersedia.",
+    "Jangan mengarang kapasitas atau ketersediaan tiket.",
+    "Jangan membuat klaim sosial, budaya, atau lingkungan yang tidak didukung konteks."
+  ],
+  "missing_information": {
+    "strategy": "omit",
+    "invent_missing_values": false
+  },
+  "caption_rules": [
+    "Gunakan bahasa Indonesia.",
+    "Pertahankan nama resmi event dan organisasi.",
+    "Gunakan tone of voice JAVARA.",
+    "Gunakan paragraf yang mudah dibaca.",
+    "Sertakan informasi event yang tersedia.",
+    "Gunakan call to action yang relevan.",
+    "Hindari hard selling.",
+    "Hasilkan satu caption utuh yang siap disalin."
+  ],
+  "visual_rules": [
+    "Hasilkan ilustrasi tanpa teks dan logo.",
+    "Sesuaikan ilustrasi dengan konteks event.",
+    "Gunakan pendekatan heritage botanical editorial illustration.",
+    "Hindari stereotip budaya.",
+    "Jangan mengarang identitas budaya spesifik tanpa konteks yang memadai.",
+    "Gunakan komposisi yang mendukung aset transparan."
+  ],
+  "reference_rules": [
+    "Gunakan caption terdahulu sebagai referensi gaya.",
+    "Jangan menyalin informasi faktual dari event terdahulu ke event baru.",
+    "Jangan menganggap mitra event terdahulu sebagai mitra event baru.",
+    "Jangan menyalin caption referensi secara utuh."
+  ],
+  "publication": {
+    "human_review_required": true,
+    "allow_admin_edit": true,
+    "auto_publish": false
+  }
+}

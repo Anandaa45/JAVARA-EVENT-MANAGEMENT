@@ -1,0 +1,99 @@
+
+{
+  "version": "1.0",
+  "purpose": "few_shot_caption_references",
+  "output_language": "id",
+  "references": [
+    {
+      "id": "CAP001",
+      "event_id": "EVT001",
+      "source_id": "SRC001",
+      "language": "en",
+      "style": "curated_experience",
+      "themes": [
+        "food biodiversity",
+        "local food culture",
+        "community",
+        "dining experience"
+      ],
+      "original_caption": "From Aceh to Papua, Farmers’ Table celebrates Indonesia’s rich food biodiversity and local food culture through a special collaboration between Seniman Pangan (@senimanpangan) and The Asia Foundation (@theasiafoundation).\n\nJoin us for a curated dining experience and pop-up market featuring local ingredients, artisan products, and stories from communities across Aceh, South Papua, West Kalimantan, and West Java.\n\nSaturday, 16 May 2026\nat Javara Culture (@javaraindonesia), Jakarta Selatan\n\nPop-Up Market | 12.00–18.00 WIB\nFREE ENTRY\n\nDining Experience | 11.30–13.00 WIB\nIDR 350.000/pax — Limited Seats\n\nReservation 0812-1065-922 (Johanna)",
+      "writing_patterns": [
+        "Opening with cultural context",
+        "Highlighting collaboration",
+        "Describing participant experience",
+        "Presenting structured event details",
+        "Closing with reservation information"
+      ]
+    },
+    {
+      "id": "CAP002",
+      "event_id": "EVT002",
+      "source_id": "SRC002",
+      "language": "en",
+      "style": "curated_experience",
+      "themes": [
+        "women entrepreneurs",
+        "Pacific Islands",
+        "local food systems",
+        "artisan products"
+      ],
+      "original_caption": "The Future Table of Pacific Islands Pop-Up Market\n\nDiscover a curated showcase of iconic products crafted by women entrepreneurs from Samoa and Fiji, celebrating the flavors, traditions, and future of Pacific Island food.\n\nAs part of the Idea2Market (I2M) Regenerative Bioeconomy Initiative, this special event brings together the shared vision led by Seniman Pangan in partnership with Pacific Islands Food Revolution, and supported by The Asia Foundation, to empower women entrepreneurs, strengthen local food systems, and transform extraordinary ingredients into value-added products.\n\nFeaturing:\nArtisan food products and cooking demonstrations by SWAG (Samoa Women’s Association of Growers) and FRIEND Fiji (Foundation for Rural Integrated Enterprises & Development)\n\nSaturday, 20 June 2026\n12.00 PM – 06.00 PM\nat Javara Culture Jakarta\nOpen to the public & free entry\n\nSee you! 🌺",
+      "writing_patterns": [
+        "Opening with event title",
+        "Introducing featured products",
+        "Explaining community context",
+        "Highlighting event activities",
+        "Closing with a warm invitation"
+      ]
+    },
+    {
+      "id": "CAP003",
+      "event_id": "EVT003",
+      "source_id": "SRC003",
+      "language": "en",
+      "style": "cultural_storytelling",
+      "themes": [
+        "food heritage",
+        "ancestral knowledge",
+        "communal dining",
+        "biocultural diversity"
+      ],
+      "original_caption": "In Taiftob, a village in the highlands of Mollo, East Nusa Tenggara, food is inseparable from identity. It holds ancestral knowledge—of once-forgotten ingredients, preservation techniques, and flavours shaped by time and culture. What grows from the land is a living archive of stories and resilience.\n\nThe Future Table, co-created by Lakoat.Kujawas, Javara, and Seniman Pangan, celebrates Indonesia’s biocultural food heritage. Rooted in the tradition of communal dining, it reflects a way of life where eating together becomes an act of gratitude, shaped by the rhythm of seasonal harvests.\n\nThis unique dining experience aims to reconnect people, land, and culture while imagining a more inclusive and resilient food system.\n\nThe Future Table\nFeaturing Lakoat.Kujawas Community from Mollo, NTT\nHosted by Helianti Hilman (Food Bioculture Advocate & Entrepreneur)\n\nWednesday, 29 April 2026 | 07:30 PM\nat Javara Culture, Jakarta\n\nReservations are now available.",
+      "writing_patterns": [
+        "Opening with a cultural narrative",
+        "Connecting food with identity",
+        "Explaining the meaning of the event",
+        "Highlighting community participation",
+        "Closing with a reservation invitation"
+      ]
+    },
+    {
+      "id": "CAP004",
+      "event_id": "EVT004",
+      "source_id": "SRC004",
+      "language": "id",
+      "style": "informative_announcement",
+      "themes": [
+        "forest conservation",
+        "women communities",
+        "forest products",
+        "traditional crafts"
+      ],
+      "original_caption": "Women Forest Defenders (WFD) – Puan Rimba Pop-Up Market\n\nSekolah Seniman Pangan dan The Asia Foundation menghadirkan ragam produk pangan dan kerajinan tangan berbahan dasar hasil hutan yang diolah oleh perempuan penjaga hutan dari desa-desa di tiga Provinsi di Indonesia:\n🌿 Nusa Tenggara Barat\n🌿 Kalimantan Utara\n🌿 Sumatera Selatan\n\nLokasi: Javara Culture Jakarta (https://maps.app.goo.gl/PtCTUipXNtVPLsns5?g_st=ipc)\nHari, tanggal: Sabtu, 10 Januari 2026\nPukul: 10.00–17.00 WIB\n\nAcara ini terbuka untuk umum dan tanpa biaya\n\n#WomenForestDefenders #SenimanPangan #TheAsiaFoundation",
+      "writing_patterns": [
+        "Opening with event title",
+        "Introducing event organizers",
+        "Explaining featured products",
+        "Presenting structured event details",
+        "Using relevant hashtags"
+      ]
+    }
+  ],
+  "usage_rules": [
+    "Use references as writing style examples only.",
+    "Never transfer historical event facts to new events.",
+    "Generate captions in Indonesian.",
+    "Preserve official event and organization names.",
+    "Do not copy entire reference captions."
+  ]
+}
