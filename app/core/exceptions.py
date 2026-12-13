@@ -29,3 +29,14 @@ class GeminiTimeoutError(GeminiError):
 
 class GeminiResponseError(GeminiError):
     """Raised when Gemini returns an unusable response."""
+
+class GeminiRequestError(GeminiError):
+    """Raised when a Gemini request is invalid."""
+
+
+class GeminiUnavailableError(GeminiError):
+    """Raised when Gemini is temporarily unavailable."""
+
+
+class GeminiConnectionError(GeminiError):
+    """Raised when connection to Gemini fails."""
