@@ -1,4 +1,5 @@
 from datetime import date
+from pathlib import Path
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -10,7 +11,6 @@ ColorTheme = Literal[
 ]
 
 class VisualConceptOutput(BaseModel):
-    """AI-generated visual concept."""
 
     model_config = ConfigDict(
         extra="forbid",
@@ -134,3 +134,53 @@ class VisualPromptOutput(BaseModel):
             "Visual elements that must be avoided."
         ),
     )
+
+    
+class PosterGenerationTimings(BaseModel):
+    """Execution timings for each poster generation stage"""
+
+    visual_prompt_ms: float = Field(ge=0)
+    image_generation_ms: float = Field(ge=0)
+    background_removal_ms: float = Field(ge=0)
+    composition_ms: float = Field(ge=0)
+    total_ms: float = Field(ge=0)
+
+
+class PosterGenerationResult(BaseModel):
+    """Internal result of the poster generation pipeline"""
+
+    generation_id: str
+    theme: ColorTheme
+
+    poster_path: Path
+
+    width: int = Field(gt=0)
+    height: int = Field(gt=0)
+    format: Literal["PNG"] = "PNG"
+
+    file_size_bytes: int = Field(gt=0)
+
+    visual_prompt: VisualPromptOutput
+
+    timings: PosterGenerationTimings
+
+
+class PosterOutput(BaseModel):
+    """Public poster generation output"""
+
+    generation_id: str
+    theme: ColorTheme
+    image_base64: str = Field(min_length=1)
+
+    width: int = Field(gt=0)
+    height: int = Field(gt=0)
+
+    mime_type: Literal["image/png"] = "image/png"
+
+
+class PosterResponse(BaseModel):
+    """Public poster generation response"""
+
+    success: Literal[True] = True
+    data: PosterOutput
+
