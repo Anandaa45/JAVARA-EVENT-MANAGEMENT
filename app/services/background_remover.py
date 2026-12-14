@@ -46,7 +46,6 @@ class BackgroundRemover:
 
         width, height = image.size
 
-        # Add a connected border around the image.
         padded_mask = Image.new(
             "L",
             (width + 2, height + 2),
@@ -57,8 +56,6 @@ class BackgroundRemover:
             candidate_mask,
             (1, 1),
         )
-
-        # Mark only white regions connected to the border.
         ImageDraw.floodfill(
             padded_mask,
             xy=(0, 0),
@@ -89,7 +86,6 @@ class BackgroundRemover:
 
         original_alpha = rgba.getchannel("A")
 
-        # Preserve assets that already have transparency.
         if original_alpha.getextrema()[0] < 255:
             result = rgba.copy()
 
