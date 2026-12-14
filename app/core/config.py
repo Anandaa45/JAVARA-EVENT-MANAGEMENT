@@ -1,4 +1,3 @@
-
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -79,6 +78,20 @@ class Settings(BaseSettings):
     gemini_retry_delay_seconds: float = Field(
         default=2.0,
         gt=0
+    )
+
+    cloudflare_account_id: str | None = None
+    cloudflare_api_token: SecretStr | None = None
+
+    image_timeout_seconds: float = Field(
+        default=120.0,
+        gt=0,
+    )
+
+    image_generation_steps: int = Field(
+        default=4,
+        ge=1,
+        le=8,
     )
 
     image_provider: str = ""
@@ -166,6 +179,14 @@ class Settings(BaseSettings):
             "image_generation": {
                 "provider": self.image_provider or None,
                 "model": self.image_model or None,
+                "timeout_seconds": self.image_timeout_seconds,
+                "generation_steps": self.image_generation_steps,
+                "cloudflare_configured": bool(
+                    self.cloudflare_account_id
+                    and self.cloudflare_account_id.strip()
+                    and self.cloudflare_api_token
+                    and self.cloudflare_api_token.get_secret_value().strip()
+                ),
                 "bfl_key_configured": bool(
                     self.bfl_api_key.get_secret_value().strip()
                 ),

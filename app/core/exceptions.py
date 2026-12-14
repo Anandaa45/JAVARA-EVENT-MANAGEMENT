@@ -40,3 +40,30 @@ class GeminiUnavailableError(GeminiError):
 
 class GeminiConnectionError(GeminiError):
     """Raised when connection to Gemini fails."""
+
+class ImageGenerationError(ProviderError):
+    """Base exception for image generation errors."""
+
+
+class ImageAuthenticationError(ImageGenerationError):
+    """Raised when image provider authentication fails."""
+
+
+class ImageRateLimitError(ImageGenerationError):
+    """Raised when image provider quota is exceeded."""
+
+
+class ImageTimeoutError(ImageGenerationError):
+    """Raised when image generation times out."""
+
+
+class ImageResponseError(ImageGenerationError):
+    """Raised when the provider returns invalid image data."""
+
+
+class ImageRequestError(ImageGenerationError):
+    """Raised when the image generation request is invalid."""
+
+
+class ImageUnavailableError(ImageGenerationError):
+    """Raised when the image provider is unavailable."""

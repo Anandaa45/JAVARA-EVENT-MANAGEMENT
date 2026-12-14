@@ -9,6 +9,26 @@ ColorTheme = Literal[
     "tropical_culture",
 ]
 
+class VisualConceptOutput(BaseModel):
+    """AI-generated visual concept."""
+
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True,
+    )
+
+    theme: ColorTheme
+
+    visual_concept: str = Field(
+        min_length=1,
+        max_length=500,
+    )
+
+    main_subjects: list[str] = Field(
+        min_length=1,
+        max_length=5,
+    )
+
 ColorThemeOption = Literal[
     "auto",
     "heritage_beige",
