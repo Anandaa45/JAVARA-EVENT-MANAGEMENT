@@ -1,0 +1,57 @@
+
+{
+  "language": {
+    "default": "id",
+    "supported": ["id"],
+    "preserve_official_event_names": true,
+    "preserve_organization_names": true
+  },
+  "formality": "semi_formal",
+  "tone": [
+    "warm",
+    "elegant",
+    "educational",
+    "inviting",
+    "storytelling"
+  ],
+  "writing_preferences": {
+    "hard_selling": false,
+    "emoji_usage": "minimal",
+    "hashtag_usage": "optional",
+    "paragraph_style": "readable",
+    "call_to_action": "natural_and_polite"
+  },
+  "caption_styles": [
+    {
+      "id": "cultural_storytelling",
+      "description": "Mengawali caption dengan cerita mengenai pangan, budaya, manusia, atau tradisi.",
+      "suitable_for": [
+        "Cultural event",
+        "Heritage dining",
+        "Community event"
+      ]
+    },
+    {
+      "id": "curated_experience",
+      "description": "Menonjolkan pengalaman yang dapat diperoleh peserta melalui event.",
+      "suitable_for": [
+        "Cooking class",
+        "Workshop",
+        "Dining experience"
+      ]
+    },
+    {
+      "id": "informative_announcement",
+      "description": "Menyampaikan informasi kegiatan secara jelas, ringkas, dan terstruktur.",
+      "suitable_for": [
+        "Pop-up market",
+        "Public event",
+        "Event announcement"
+      ]
+    }
+  ],
+  "style_selection": {
+    "default": "auto",
+    "allow_manual_override": true
+  }
+}

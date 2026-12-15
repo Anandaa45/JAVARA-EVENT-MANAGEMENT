@@ -1,0 +1,56 @@
+
+{
+  "preferred_vocabulary": {
+    "heritage": [
+      "warisan pangan",
+      "pengetahuan leluhur",
+      "tradisi kuliner",
+      "kekayaan budaya",
+      "lintas generasi"
+    ],
+    "biodiversity": [
+      "keanekaragaman hayati",
+      "kekayaan pangan Nusantara",
+      "bahan pangan lokal",
+      "hasil bumi",
+      "keberagaman pangan"
+    ],
+    "community": [
+      "komunitas lokal",
+      "petani",
+      "pelaku usaha lokal",
+      "artisan pangan",
+      "masyarakat"
+    ],
+    "experience": [
+      "menjelajahi",
+      "mengenal lebih dekat",
+      "merayakan",
+      "mengapresiasi",
+      "menikmati",
+      "menemukan"
+    ]
+  },
+  "discouraged_phrases": [
+    "buruan beli",
+    "jangan sampai kehabisan",
+    "promo gila-gilaan",
+    "wajib banget datang",
+    "event paling spektakuler",
+    "dijamin terbaik",
+    "auto ketagihan"
+  ],
+  "preferred_call_to_action": [
+    "Mari mengenal lebih dekat",
+    "Bergabunglah bersama kami",
+    "Mari merayakan",
+    "Temukan pengalaman",
+    "Sampai jumpa"
+  ],
+  "usage_rules": [
+    "Gunakan kosakata secara natural.",
+    "Hindari pengulangan frasa yang berlebihan.",
+    "Sesuaikan pilihan kata dengan konteks event.",
+    "Tidak wajib menggunakan seluruh kosakata."
+  ]
+}

@@ -1,0 +1,10 @@
+google-genai
+python-dotenv
+pydantic
+pydantic-settings
+fastapi
+uvicorn
+httpx
+pillow
+pytest
+ipykernel

@@ -1,0 +1,30 @@
+
+{
+  "values": [
+    {
+      "name": "heritage",
+      "description": "Menghargai warisan pangan, pengetahuan leluhur, dan tradisi yang diwariskan lintas generasi."
+    },
+    {
+      "name": "biodiversity",
+      "description": "Mengapresiasi keberagaman bahan pangan, tanaman, dan hasil bumi."
+    },
+    {
+      "name": "culture",
+      "description": "Mengangkat hubungan antara pangan, identitas, dan kebudayaan masyarakat."
+    },
+    {
+      "name": "community",
+      "description": "Menghargai peran petani, artisan, perempuan, dan komunitas lokal."
+    },
+    {
+      "name": "sustainability",
+      "description": "Mendorong apresiasi terhadap hubungan manusia, alam, dan sistem pangan berkelanjutan."
+    }
+  ],
+  "usage_rules": [
+    "Gunakan nilai brand yang relevan dengan konteks event.",
+    "Tidak perlu memasukkan seluruh nilai dalam setiap caption.",
+    "Jangan mengarang kontribusi sosial atau lingkungan suatu event."
+  ]
+}

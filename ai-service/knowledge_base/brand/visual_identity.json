@@ -1,0 +1,81 @@
+
+{
+  "knowledge_version": "1.1",
+  "art_direction": {
+    "primary_style": "heritage botanical editorial illustration",
+    "characteristics": [
+      "hand-drawn illustration",
+      "organic composition",
+      "human-centered storytelling",
+      "botanical details",
+      "traditional craftsmanship",
+      "earthy color palette",
+      "natural textures"
+    ],
+    "visual_subjects": [
+      "local food ingredients",
+      "tropical plants",
+      "farmers and local communities",
+      "traditional crafts",
+      "woven baskets",
+      "cultural food practices"
+    ],
+    "avoid": [
+      "generic corporate illustration",
+      "neon colors",
+      "unnecessary futuristic elements",
+      "rectangular image boundaries",
+      "AI-generated logos",
+      "AI-generated typography"
+    ]
+  },
+  "color_themes": [
+    {
+      "id": "heritage_beige",
+      "background": "#D8CBB4",
+      "primary": "#35482D",
+      "accent": "#A75B43"
+    },
+    {
+      "id": "forest_harvest",
+      "background": "#C5B77A",
+      "primary": "#35482D",
+      "accent": "#873D53"
+    },
+    {
+      "id": "golden_heritage",
+      "background": "#C39338",
+      "primary": "#30291F",
+      "accent": "#F3E7CE"
+    },
+    {
+      "id": "tropical_culture",
+      "background": "#D8B78E",
+      "primary": "#704367",
+      "accent": "#35482D"
+    }
+  ],
+  "artwork": {
+    "format": "PNG",
+    "transparent_background": true,
+    "allow_text": false,
+    "allow_generated_logo": false
+  },
+  "poster": {
+    "width": 1080,
+    "height": 1440,
+    "format": "PNG",
+    "language": "id",
+    "generation_method": "hybrid",
+    "composition": "layer_based",
+    "background": "template_solid_color"
+  },
+  "logo_policy": {
+    "use_provided_asset": true,
+    "allow_ai_generated_logo": false
+  },
+  "theme_selection": {
+    "default": "auto",
+    "allow_manual_override": true
+  }
+}
