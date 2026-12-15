@@ -22,6 +22,14 @@ ENV_FILE = ROOT_DIR / ".env"
 
 
 class Settings(BaseSettings):
+   
+    ai_service_api_key: SecretStr | None = None
+    api_docs_enabled: bool = True
+    api_max_concurrent_generations: int = Field(
+        default=1,
+        ge=1,
+        le=10,
+    )
 
     model_config = SettingsConfigDict(
         env_file=ENV_FILE,
@@ -150,6 +158,17 @@ class Settings(BaseSettings):
     def get_summary(self) -> dict:
 
         return {
+            "api": {
+                "api_key_configured": bool(
+                    self.ai_service_api_key
+                    and self.ai_service_api_key.get_secret_value().strip()
+                ),
+                "docs_enabled": self.api_docs_enabled,
+                "max_concurrent_generations": (
+                    self.api_max_concurrent_generations
+                ),
+            },
+            
             "application": {
                 "name": self.app_name,
                 "environment": self.app_env,
