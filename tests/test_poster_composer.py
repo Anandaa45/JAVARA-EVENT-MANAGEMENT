@@ -5,11 +5,9 @@ from app.schemas.poster import PosterRequest
 from app.services.poster_composer import PosterComposer
 from app.services.template_manager import THEME_CONFIGS
 
-
 @pytest.fixture
 def composer():
     return PosterComposer()
-
 
 @pytest.fixture
 def request_data():
