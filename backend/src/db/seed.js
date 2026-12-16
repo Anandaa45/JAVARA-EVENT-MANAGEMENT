@@ -1,12 +1,20 @@
 const { Pool } = require("pg");
+const crypto = require("crypto");
 require("dotenv").config({ override: true });
 
 const pool = new Pool({ host: process.env.DB_HOST || "localhost", port: Number(process.env.DB_PORT) || 5432, user: process.env.DB_USER || "postgres", password: process.env.DB_PASSWORD || undefined, database: process.env.DB_NAME || "javara_db" });
+const hashPassword = (password, salt = crypto.randomBytes(16).toString("hex")) => `${salt}:${crypto.scryptSync(password, salt, 64).toString("hex")}`;
 
 async function seed() {
     const db = await pool.connect();
     try {
         await db.query("BEGIN");
+        await db.query(
+            `INSERT INTO users (full_name, email, password_hash, role)
+             VALUES ($1, $2, $3, $4)
+             ON CONFLICT (email) DO NOTHING`,
+            ["JAVARA Admin", "admin@gmail.com", hashPassword("12345678"), "admin"]
+        );
         const events = [
             ["Javara Cooking Class", "Workshop kuliner Indonesia", "2026-12-20T10:00:00+07:00", "Jakarta", 100, "published"],
             ["Farm to Table Experience", "Pengalaman bahan lokal", "2026-12-25T13:30:00+07:00", "Bandung", 150, "published"],
@@ -22,6 +30,7 @@ async function seed() {
         }
         await db.query("COMMIT");
         console.log("Data simulasi event dan peserta berhasil diisi.");
+        console.log("Admin demo: admin@gmail.com / 12345678");
     } catch (error) { await db.query("ROLLBACK"); throw error; } finally { db.release(); await pool.end(); }
 }
 

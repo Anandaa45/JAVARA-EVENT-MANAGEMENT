@@ -1,43 +1,69 @@
-<<<<<<< HEAD
-# JAVARA-EVENT-MANAGEMENT
+# JAVARA Event Management
 
-## Struktur Proyek
+Platform manajemen event dengan React/Vite di frontend dan Express/PostgreSQL di backend.
 
+## Prasyarat
+
+- Node.js 20 atau lebih baru
+- Docker Desktop (cara paling praktis untuk menjalankan PostgreSQL), atau PostgreSQL 16 yang berjalan lokal
+
+## Menjalankan dengan Docker PostgreSQL
+
+1. Jalankan database dari root project:
+
+   ```bash
+   docker compose up -d database
+   ```
+
+2. Buat konfigurasi backend lalu siapkan data:
+
+   ```bash
+   cp backend/.env.example backend/.env
+   cd backend
+   npm install
+   npm run db:init
+   npm run db:seed
+   npm run dev
+   ```
+
+3. Di terminal lain, jalankan frontend:
+
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
+Buka `http://localhost:5173`. Backend berjalan pada `http://localhost:5001` agar tidak berbenturan dengan layanan macOS yang sering memakai port 5000. Setelah `npm run db:seed`, kamu dapat login dengan akun demo berikut:
+
+```text
+Email: admin@gmail.com
+Password: 12345678
 ```
-JAVARA-EVENT-MANAGEMENT/
-├── frontend/          # React + Vite frontend
-├── backend/           # Express.js backend API
-└── python/            # Python analytics module
-```
 
-## Menjalankan Proyek
+Atau buat akun sendiri dari halaman **Create Account**.
 
-### Frontend
-```bash
-cd frontend
-npm install
-npm run dev
-```
+## Pemeriksaan
 
-### Backend
+Dengan backend dan database siap, jalankan:
+
 ```bash
 cd backend
-npm install
-npm run dev
+npm run verify:api
+
+cd ../frontend
+npm run build
+npm run lint
 ```
 
-### Python Analytics
-```bash
-cd python
-python -m venv venv
-venv\Scripts\activate  # Windows
-pip install -r requirements.txt
-```
+## Variabel environment backend
 
-## Environment Variables
+Salin `backend/.env.example` menjadi `backend/.env`. Untuk Docker bawaan, nilai default sudah sesuai. Ganti `AUTH_SECRET` sebelum deployment.
 
-Backend memerlukan file `.env` di folder `backend/`:
+## Struktur
+
+```text
+frontend/    React + Vite
+backend/     Express API + PostgreSQL
+ai-service/  Layanan AI FastAPI (opsional)
 ```
-PORT=5000
-```
->>>>>>> fc4dc8dab2ae78cd8dc091dd9a4ba56dd8c09285

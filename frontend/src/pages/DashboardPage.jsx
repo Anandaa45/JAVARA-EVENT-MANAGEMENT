@@ -4,6 +4,7 @@ import { Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Too
 import { Activity, Bell, CalendarDays, ChartNoAxesCombined, ChevronDown, CircleHelp, ClipboardList, LayoutDashboard, Leaf, LogOut, Menu, Search, Settings, Sparkles, Users, X } from "lucide-react";
 import "../styles/dashboard.css";
 import "../styles/dashboard-parity.css";
+import { apiUrl } from "../lib/api.js";
 
 const participants = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"].map((month, i) => ({ month, Target: [260, 300, 320, 360, 390, 430][i], Registered: [210, 245, 270, 310, 345, 380][i], Attendance: [180, 215, 232, 275, 300, 332][i] }));
 const registrations = [{ month: "Jan", value: 48 }, { month: "Feb", value: 72 }, { month: "Mar", value: 64 }, { month: "Apr", value: 98 }, { month: "May", value: 115 }, { month: "Jun", value: 132 }];
@@ -27,7 +28,7 @@ export default function DashboardPage() {
   useEffect(() => {
     const loadEvents = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/events");
+        const response = await fetch(apiUrl("/api/events"));
         if (!response.ok) throw new Error("Backend events tidak merespons.");
         const payload = await response.json();
         const apiEvents = (payload.data || []).map((event) => ({
@@ -49,8 +50,8 @@ export default function DashboardPage() {
 
   useEffect(() => {
     Promise.all([
-      fetch("http://localhost:5000/api/events?limit=2").then((response) => response.json()),
-      fetch("http://localhost:5000/api/activity").then((response) => response.json()),
+      fetch(apiUrl("/api/events?limit=2")).then((response) => response.json()),
+      fetch(apiUrl("/api/activity")).then((response) => response.json()),
     ]).then(([eventPayload, activityPayload]) => {
       setUpcomingEvents(eventPayload.data || []);
       setActivities(activityPayload.data || []);
@@ -61,7 +62,7 @@ export default function DashboardPage() {
   }, []);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/stats/dashboard")
+    fetch(apiUrl("/api/stats/dashboard"))
       .then((response) => { if (!response.ok) throw new Error("Stats unavailable"); return response.json(); })
       .then((payload) => setStats(payload.data))
       .catch(() => setStats(null));

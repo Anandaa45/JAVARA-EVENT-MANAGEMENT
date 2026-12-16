@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import ModuleSidebar from "./ModuleSidebar.jsx";
 import "./ModulePage.css";
-const API="http://localhost:5000"; const blank={event_id:"",full_name:"",email:"",attendance_status:"registered"}; const auth=()=>({Authorization:`Bearer ${localStorage.getItem("javara_token")||""}`});
+import { API_BASE_URL as API } from "../lib/api.js";
+const blank={event_id:"",full_name:"",email:"",attendance_status:"registered"}; const auth=()=>({Authorization:`Bearer ${localStorage.getItem("javara_token")||""}`});
 const exportCsv=(rows)=>{const csv=[["Nama","Email","Event","Status"],...rows.map(p=>[p.full_name,p.email,p.event_name,p.attendance_status])].map(r=>r.map(v=>`"${String(v??"").replaceAll('"','""')}"`).join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="javara-participants.csv";a.click();};
 export default function ParticipantsPage(){const [items,setItems]=useState([]),[events,setEvents]=useState([]),[search,setSearch]=useState(""),[eventId,setEventId]=useState(""),[attendance,setAttendance]=useState(""),[form,setForm]=useState(blank),[editing,setEditing]=useState(null),[message,setMessage]=useState("");
  const load=()=>Promise.all([fetch(`${API}/api/participants`),fetch(`${API}/api/events?limit=100`)]).then(async([p,e])=>{setItems((await p.json()).data||[]);setEvents((await e.json()).data||[])}).catch(()=>setMessage("Backend peserta belum tersedia.")); useEffect(()=>{load()},[]);

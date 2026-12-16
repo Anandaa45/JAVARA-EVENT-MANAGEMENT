@@ -12,7 +12,11 @@ const aiContentRouter = require("./routes/ai-content");
 require("dotenv").config({ override: true });
 
 const app = express();
-const PORT = Number(process.env.PORT) || 5000;
+const PORT = Number(process.env.PORT) || 5001;
+const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:5173,http://127.0.0.1:5173")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
 
 const pool = new Pool({
     host: process.env.DB_HOST || "localhost",
@@ -25,7 +29,10 @@ const pool = new Pool({
 
 app.use(helmet());
 app.use(cors({
-    origin: "http://localhost:5173"
+    origin(origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+        return callback(new Error("Origin tidak diizinkan oleh CORS."));
+    }
 }));
 app.use(express.json());
 app.locals.db = pool;
@@ -61,7 +68,12 @@ app.get("/api/health/db", async (req, res) => {
 app.on("close", () => pool.end());
 
 if (require.main === module) {
-    app.listen(PORT, () => {
+    app.listen(PORT, (error) => {
+        if (error) {
+            console.error(`Backend gagal berjalan pada port ${PORT}: ${error.message}`);
+            process.exitCode = 1;
+            return;
+        }
         console.log(`Server berjalan di http://localhost:${PORT}`);
     });
 }
