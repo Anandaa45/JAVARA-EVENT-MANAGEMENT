@@ -3,13 +3,13 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 const { Pool } = require("pg");
+require("dotenv").config({ override: true });
 const eventsRouter = require("./routes/events");
 const participantsRouter = require("./routes/participants");
 const statsRouter = require("./routes/stats");
 const activityRouter = require("./routes/activity");
 const { router: authRouter } = require("./routes/auth");
 const aiContentRouter = require("./routes/ai-content");
-require("dotenv").config({ override: true });
 
 const app = express();
 const PORT = Number(process.env.PORT) || 5001;

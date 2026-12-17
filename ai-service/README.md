@@ -1,5 +1,5 @@
 # JAVARA AI Service
-![Python](https://img.shields.io/badge/Python-3.11-blue)
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Framework-009688)
 ![Gemini](https://img.shields.io/badge/Google-Gemini-4285F4)
 ![Version](https://img.shields.io/badge/Version-0.1.0-orange)
@@ -141,7 +141,7 @@ Backend utama bertanggung jawab terhadap pengelolaan data
 event, autentikasi pengguna, dan komunikasi dengan frontend.
 
 ## 7. Teknologi yang Digunakan
-Python 3.11 
+Python 3.10 or newer
 Google Gemini API 
 Google GenAI SDK 
 Pydantic 
@@ -183,7 +183,6 @@ JAVARA-AI-SERVICE/
 |-- experiments/
 |   |-- brand_knowledge/
 |   |-- gemini/
-|   `-- check_environment.py
 |
 |-- evaluation/
 |-- tests/
@@ -276,7 +275,7 @@ Versi Brand Knowledge saat ini: 1.1.
 ### 10.1. Prasyarat
 Pastikan perangkat telah memiliki:
 
-- Python 3.11
+- Python 3.10 or newer
 - Git
 - Visual Studio Code atau code editor lainnya
 - Google Gemini API Key
@@ -355,27 +354,22 @@ project, akun, dan akses API yang digunakan.
 
 ## 11. Pengujian
 
-### 11.1. Environment Testing
-```bash
-python -m experiments.check_environment
-```
-
-### 11.2. Brand Knowledge Validation
+### 11.1. Brand Knowledge Validation
 ```bash
 python -m experiments.brand_knowledge.validate_references
 ```
 
-### 11.3. Knowledge Loader Testing
+### 11.2. Knowledge Loader Testing
 ```bash
 python -m experiments.brand_knowledge.test_knowledge_loader
 ```
 
-### 11.4. Context Builder Testing
+### 11.3. Context Builder Testing
 ```bash
 python -m experiments.brand_knowledge.test_context_builder
 ```
 
-### 11.5. Gemini API Testing
+### 11.4. Gemini API Testing
 ```bash
 python -m experiments.gemini.test_text_generation
 ```
@@ -384,17 +378,17 @@ python -m experiments.gemini.test_text_generation
 python -m experiments.gemini.test_structured_generation
 ```
 
-### 11.6. Token Counting
+### 11.5. Token Counting
 ```bash
 python -m experiments.gemini.test_token_counting
 ```
 
-### 11.7. Token Usage Analysis
+### 11.6. Token Usage Analysis
 ```bash
 python -m experiments.gemini.analyze_token_usage
 ```
 
-### 11.8. Automated Unit Testing
+### 11.7. Automated Unit Testing
 ```bash
 python -m pytest tests/ -v
 ```

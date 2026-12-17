@@ -6,5 +6,5 @@ fastapi
 uvicorn
 httpx
 pillow
-pytest
+pytest<9
 ipykernel

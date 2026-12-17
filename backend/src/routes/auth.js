@@ -15,7 +15,14 @@ router.post("/register", async (req, res) => {
     try {
         const result = await req.app.locals.db.query("INSERT INTO users (full_name, email, password_hash) VALUES ($1, $2, $3) RETURNING id, full_name, email, role", [full_name.trim(), email.trim().toLowerCase(), hashPassword(password)]);
         res.status(201).json({ status: "success", data: result.rows[0] });
-    } catch (error) { res.status(error.code === "23505" ? 409 : 500).json({ status: "error", message: error.code === "23505" ? "Email sudah terdaftar." : "Registrasi gagal." }); }
+    } catch (error) {
+        console.error(`Registrasi gagal: ${error.code || error.message}`);
+        const duplicate = error.code === "23505";
+        res.status(duplicate ? 409 : 503).json({
+            status: "error",
+            message: duplicate ? "Email sudah terdaftar." : "Database belum dapat diakses. Jalankan PostgreSQL lalu coba lagi.",
+        });
+    }
 });
 
 router.post("/login", async (req, res) => {
