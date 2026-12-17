@@ -27,7 +27,10 @@ router.post("/login", async (req, res) => {
         if (!user || !validPassword(password, user.password_hash)) return res.status(401).json({ status: "error", message: "Email atau password salah." });
         delete user.password_hash;
         res.json({ status: "success", token: createToken(user), data: user });
-    } catch (error) { res.status(500).json({ status: "error", message: "Login gagal." }); }
+    } catch (error) {
+        console.error(`Login gagal: ${error.code || error.message}`);
+        res.status(503).json({ status: "error", message: "Database belum dapat diakses. Jalankan PostgreSQL lalu coba lagi." });
+    }
 });
 
 router.get("/me", requireAuth, async (req, res) => { const result = await req.app.locals.db.query("SELECT id, full_name, email, role, created_at FROM users WHERE id = $1", [req.user.sub]); if (!result.rows[0]) return res.status(404).json({ status: "error", message: "User tidak ditemukan." }); res.json({ status: "success", data: result.rows[0] }); });

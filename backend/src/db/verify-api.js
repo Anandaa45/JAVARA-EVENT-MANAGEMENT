@@ -12,10 +12,18 @@ const requiredEndpoints = [
 ];
 
 async function verifyApi() {
-    const server = await new Promise((resolve) => {
-        const instance = app.listen(0, () => resolve(instance));
+    const server = await new Promise((resolve, reject) => {
+        const instance = app.listen(0, (error) => {
+            if (error) reject(error);
+            else resolve(instance);
+        });
+        instance.once("error", reject);
     });
-    const { port } = server.address();
+    const address = server.address();
+    if (!address || typeof address === "string") {
+        throw new Error("Server verifikasi tidak mendapatkan port lokal.");
+    }
+    const { port } = address;
     try {
         const results = [];
         for (const [endpoint, expected] of requiredEndpoints) {

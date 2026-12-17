@@ -1,0 +1,168 @@
+
+{
+  "version": "1.0",
+  "purpose": "historical_event_references",
+  "events": [
+    {
+      "id": "EVT001",
+      "source_id": "SRC001",
+      "event_name": "Farmers’ Table: From Aceh to Papua",
+      "event_types": [
+        "dining_experience",
+        "pop_up_market"
+      ],
+      "date": "2026-05-16",
+      "timezone": "Asia/Jakarta",
+      "venue": "Javara Culture Jakarta",
+      "address": "Jl. Kemang Utara A No.3, Jakarta Selatan",
+      "description": "Perayaan keanekaragaman pangan dan budaya pangan lokal melalui pengalaman bersantap dan pop-up market.",
+      "collaborators": [
+        "Seniman Pangan",
+        "The Asia Foundation"
+      ],
+      "featured_regions": [
+        "Aceh",
+        "Papua Selatan",
+        "Kalimantan Barat",
+        "Jawa Barat"
+      ],
+      "sessions": [
+        {
+          "name": "Dining Experience",
+          "start_time": "11:30",
+          "end_time": "13:00",
+          "price": 350000,
+          "currency": "IDR",
+          "price_unit": "person",
+          "limited_seats": true
+        },
+        {
+          "name": "Pop-Up Market",
+          "start_time": "12:00",
+          "end_time": "18:00",
+          "price": 0,
+          "currency": "IDR"
+        }
+      ],
+      "caption_reference_id": "CAP001",
+      "visual_reference_id": "VIS001"
+    },
+    {
+      "id": "EVT002",
+      "source_id": "SRC002",
+      "event_name": "The Future Table of Pacific Islands Pop-Up Market",
+      "event_types": [
+        "pop_up_market",
+        "cooking_demonstration"
+      ],
+      "date": "2026-06-20",
+      "timezone": "Asia/Jakarta",
+      "venue": "Javara Culture Jakarta",
+      "address": "Jl. Kemang Utara A No.3, Jakarta Selatan",
+      "description": "Pameran produk artisan dan demonstrasi memasak oleh perempuan pelaku usaha dari Samoa dan Fiji.",
+      "initiative": "Idea2Market (I2M) Regenerative Bioeconomy Initiative",
+      "collaborators": [
+        "Seniman Pangan",
+        "Pacific Islands Food Revolution",
+        "The Asia Foundation"
+      ],
+      "featured_communities": [
+        "SWAG (Samoa Women’s Association of Growers)",
+        "FRIEND Fiji (Foundation for Rural Integrated Enterprises & Development)"
+      ],
+      "featured_regions": [
+        "Samoa",
+        "Fiji"
+      ],
+      "sessions": [
+        {
+          "name": "Pop-Up Market",
+          "start_time": "12:00",
+          "end_time": "18:00",
+          "price": 0,
+          "currency": "IDR"
+        }
+      ],
+      "caption_reference_id": "CAP002",
+      "visual_reference_id": "VIS002"
+    },
+    {
+      "id": "EVT003",
+      "source_id": "SRC003",
+      "event_name": "The Future Table",
+      "event_types": [
+        "dining_experience"
+      ],
+      "date": "2026-04-29",
+      "timezone": "Asia/Jakarta",
+      "venue": "Javara Culture Jakarta",
+      "address": "Graha BS Lt.1 Jl. Kemang Utara A No.3, Jakarta Selatan",
+      "description": "Pengalaman bersantap bersama yang mengangkat warisan pangan biokultural masyarakat Mollo, Nusa Tenggara Timur.",
+      "collaborators": [
+        "Lakoat.Kujawas",
+        "Javara",
+        "Seniman Pangan"
+      ],
+      "featured_communities": [
+        "Lakoat.Kujawas Community"
+      ],
+      "featured_regions": [
+        "Mollo, Nusa Tenggara Timur"
+      ],
+      "host": {
+        "name": "Helianti Hilman",
+        "role": "Food Bioculture Advocate & Entrepreneur"
+      },
+      "sessions": [
+        {
+          "name": "Dining Experience",
+          "start_time": "19:30",
+          "end_time": null,
+          "price": 500000,
+          "currency": "IDR",
+          "price_unit": "person"
+        }
+      ],
+      "caption_reference_id": "CAP003",
+      "visual_reference_id": "VIS003"
+    },
+    {
+      "id": "EVT004",
+      "source_id": "SRC004",
+      "event_name": "Women Forest Defenders (WFD) – Puan Rimba Pop-Up Market",
+      "event_types": [
+        "pop_up_market"
+      ],
+      "date": "2026-01-10",
+      "timezone": "Asia/Jakarta",
+      "venue": "Javara Culture Jakarta",
+      "address": "Jl. Kemang Utara A No.3, Jakarta Selatan",
+      "description": "Pameran produk pangan dan kerajinan tangan berbahan dasar hasil hutan yang diolah oleh perempuan penjaga hutan.",
+      "collaborators": [
+        "Sekolah Seniman Pangan",
+        "The Asia Foundation"
+      ],
+      "featured_regions": [
+        "Nusa Tenggara Barat",
+        "Kalimantan Utara",
+        "Sumatera Selatan"
+      ],
+      "sessions": [
+        {
+          "name": "Pop-Up Market",
+          "start_time": "10:00",
+          "end_time": "17:00",
+          "price": 0,
+          "currency": "IDR"
+        }
+      ],
+      "caption_reference_id": "CAP004",
+      "visual_reference_id": "VIS004"
+    }
+  ],
+  "usage_rules": [
+    "Historical events are not current event facts.",
+    "Use historical data for evaluation and reference.",
+    "Never assume historical prices, partners or schedules apply to new events."
+  ]
+}

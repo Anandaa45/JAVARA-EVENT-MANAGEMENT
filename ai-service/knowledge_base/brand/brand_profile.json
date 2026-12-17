@@ -1,0 +1,30 @@
+
+{
+  "knowledge_version": "1.1",
+  "brand_name": "JAVARA",
+  "tagline": "Indigenous Indonesia",
+  "website": "https://javara.co.id/",
+  "brand_description": "JAVARA mengangkat kekayaan pangan, keanekaragaman hayati, warisan budaya, dan kehidupan komunitas lokal.",
+  "brand_positioning": [
+    "Indonesian food heritage",
+    "Food biodiversity",
+    "Cultural preservation",
+    "Community empowerment",
+    "Sustainability"
+  ],
+  "target_audience": [
+    "Masyarakat umum",
+    "Pencinta kuliner",
+    "Peminat budaya dan pangan lokal",
+    "Komunitas pangan",
+    "Peserta event JAVARA"
+  ],
+  "content_objectives": [
+    "Memperkenalkan kekayaan pangan dan budaya",
+    "Menyampaikan informasi event secara akurat",
+    "Membangun apresiasi terhadap komunitas lokal",
+    "Mengajak masyarakat berpartisipasi dalam event"
+  ],
+  "default_language": "id",
+  "supported_languages": ["id"]
+}

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Leaf, Eye, EyeOff } from "lucide-react";
 import "./RegisterPage.css";
+import { apiUrl } from "../lib/api.js";
 
 function RegisterPage() {
   const navigate = useNavigate();
@@ -38,7 +39,7 @@ function RegisterPage() {
     }
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ full_name: formData.fullName, email: formData.email, password: formData.password }) });
+      const response = await fetch(apiUrl("/api/auth/register"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ full_name: formData.fullName, email: formData.email, password: formData.password }) });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.message || "Registrasi gagal.");
       navigate("/login");

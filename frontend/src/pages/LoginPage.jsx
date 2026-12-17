@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Eye, EyeOff, Leaf, ArrowLeft } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import "./LoginPage.css";
+import { apiUrl } from "../lib/api.js";
 
 function LoginPage() {
   const navigate = useNavigate();
@@ -11,6 +12,7 @@ function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -27,13 +29,21 @@ function LoginPage() {
     }
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
+      setIsSubmitting(true);
+      const response = await fetch(apiUrl("/api/auth/login"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.message || "Login gagal.");
       localStorage.setItem("javara_token", payload.token);
       localStorage.setItem("javara_user", JSON.stringify(payload.data));
       navigate("/dashboard");
-    } catch (requestError) { setError(requestError.message); }
+    } catch (requestError) {
+      setError(
+        requestError instanceof TypeError
+          ? "Backend tidak dapat dihubungi. Pastikan server backend berjalan di port 5001."
+          : requestError.message || "Tidak dapat menghubungi backend. Coba lagi."
+      );
+    }
+    finally { setIsSubmitting(false); }
   };
 
   return (
@@ -87,13 +97,13 @@ function LoginPage() {
           </div>
 
           {error && (
-            <p style={{ color: "#dc2626", fontSize: "13px" }}>
+            <p role="alert" style={{ color: "#dc2626", fontSize: "13px" }}>
               {error}
             </p>
           )}
 
-          <button className="login-submit" type="submit">
-            Sign In
+          <button className="login-submit" type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "Signing in…" : "Sign In"}
           </button>
         </form>
 
@@ -122,16 +132,6 @@ function LoginPage() {
           JAVARA — Event Management Platform
         </p>
 
-        <p
-          style={{
-            textAlign: "center",
-            fontSize: "11px",
-            color: "#888",
-            marginTop: "10px",
-          }}
-        >
-          Demo Login — Backend authentication belum diaktifkan.
-        </p>
       </div>
     </div>
   );
