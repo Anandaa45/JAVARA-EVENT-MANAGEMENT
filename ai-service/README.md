@@ -83,11 +83,10 @@ Fitur yang direncanakan:
 - Output PNG berukuran 1080 x 1440 piksel.
 
 ### 5.3. Self-built AI Model
-Model AI yang akan dikembangkan dan dilatih menggunakan
-dataset yang relevan dengan kebutuhan sistem.
-
-Penentuan jenis model, dataset, preprocessing, metode
-pelatihan, dan evaluasi akan dilakukan pada tahap modeling.
+Model rekomendasi produk merangking hingga tiga produk untuk setiap event
+menggunakan TF-IDF dan cosine similarity. Konfigurasi final B menggunakan
+nama event dan deskripsi jika tersedia. Hasil evaluasi dan cara memuat
+model ada di [Evaluasi rekomendasi produk](#141-evaluasi-rekomendasi-produk).
 
 ### 5.4. REST API
 Layanan REST API dirancang untuk menghubungkan AI Service
@@ -100,6 +99,31 @@ Endpoint yang direncanakan:
 | GET | /health | Memeriksa status layanan |
 | POST | /generate/caption | Menghasilkan caption |
 | POST | /generate/poster | Menghasilkan poster |
+| POST | /api/v1/recommendations/products | Merekomendasikan hingga tiga produk |
+
+Untuk menguji rekomendasi secara lokal, jalankan perintah berikut dari
+folder `ai-service`.
+
+```powershell
+python -m uvicorn app.main:app
+```
+
+Kirim `POST` ke `http://127.0.0.1:8000/api/v1/recommendations/products`
+dengan header `X-API-Key` yang sesuai dengan `AI_SERVICE_API_KEY` dan
+`Content-Type: application/json`.
+
+```json
+{
+  "event_id": "900013",
+  "name": "Es Bunga dan Serai",
+  "description": null
+}
+```
+
+`event_id` opsional. Jika deskripsi kosong, model B memakai nama event.
+Respons HTTP 200 berisi `source: "model"` dan `items` yang diurutkan
+menurut relevansi. Setiap item memuat `product_id`, `name`, dan
+`category`. Jika tidak ada skor positif, `items` berupa daftar kosong.
 
 ## 6. Arsitektur Sistem
 Arsitektur yang direncanakan menggunakan pendekatan
@@ -503,8 +527,40 @@ Evaluasi Generative AI mencakup:
 - Token usage.
 - Kualitas visual poster.
 
-Hasil evaluasi akan didokumentasikan setelah proses
-eksperimen dan pengujian selesai.
+### 14.1. Evaluasi rekomendasi produk
+
+TF-IDF di-fit pada katalog 30 produk sintetis. Konfigurasi A memakai nama
+event. Konfigurasi B menambahkan deskripsi jika tersedia. B dipilih pada
+10 event `dev` dengan Precision@3 sebesar 70,00%, dibandingkan 53,33% untuk A.
+Kedua konfigurasi kemudian diuji pada 20 event `test` yang sama.
+[Dataset JAVARA](https://chatgpt.com/space/page_16924b4964348191b5b66897a4234802)
+
+Precision@3 dihitung dengan membagi jumlah produk berlabel relevan dalam
+top 3 dengan tiga untuk setiap event, lalu mengambil rata-ratanya. Slot tanpa
+rekomendasi bernilai nol.
+
+| Kelompok test | Event | A · Nama | B · Nama + deskripsi |
+|---|---:|---:|---:|
+| Semua event | 20 | 58,33% (35/60) | 78,33% (47/60) |
+| Deskripsi terisi | 14 | 59,52% (25/42) | 88,10% (37/42) |
+| Deskripsi kosong | 6 | 55,56% (10/18) | 55,56% (10/18) |
+
+Artefak final [`tfidf_b.json`](artifacts/recommendations/tfidf_b.json) menyimpan
+bobot IDF, vektor produk yang dinormalisasi, dan nama produk. Dari folder
+`ai-service`, ulangi evaluasi test dan ekspor artefak dengan perintah berikut.
+
+```powershell
+python -m experiments.recommendations.evaluate test --export-model
+```
+
+Gunakan artefak langsung untuk inferensi lokal.
+
+```python
+from experiments.recommendations.rank_products import ProductRanker
+
+ranker = ProductRanker.load_model_b()
+recommendations = ranker.rank("Mencicipi Nasi dari Tiga Biji", description=None)
+```
 
 ## 15. Keamanan
 - API key disimpan melalui environment variable.
@@ -525,7 +581,7 @@ eksperimen dan pengujian selesai.
 - Hasil generation dapat berbeda pada setiap request.
 - Validasi struktur output tidak menjamin seluruh
   informasi yang dihasilkan benar secara faktual.
-- Model AI yang dilatih sendiri belum diimplementasikan.
+- Evaluasi model rekomendasi menggunakan event, produk, dan label sintetis.
 - REST API dan deployment belum diselesaikan.
 
 ## 17. Referensi

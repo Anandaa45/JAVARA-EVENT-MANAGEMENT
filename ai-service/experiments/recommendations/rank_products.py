@@ -1,14 +1,21 @@
 import argparse
+import json
 import math
 import re
 from collections import Counter
 from dataclasses import dataclass
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from .validate_dataset import build_event_text, index_by_id, read_rows
 
 
 PRODUCT_TEXT_FIELDS = ("name", "category", "description", "tags")
 TOKEN_PATTERN = re.compile(r"\b\w{2,}\b")
+MODEL_B_PATH = (
+    Path(__file__).resolve().parents[2] / "artifacts" / "recommendations" / "tfidf_b.json"
+)
+MODEL_FORMAT_VERSION = 1
 
 
 def term_counts(text: str) -> Counter[str]:
@@ -24,7 +31,7 @@ class Recommendation:
 
 class ProductRanker:
     def __init__(self, products: dict[str, dict[str, str]]) -> None:
-        self.products = products
+        self.product_names = {product_id: product["name"] for product_id, product in products.items()}
         counts_by_product = {
             product_id: term_counts(" ".join(product[field] for field in PRODUCT_TEXT_FIELDS))
             for product_id, product in products.items()
@@ -42,6 +49,34 @@ class ProductRanker:
             for product_id, counts in counts_by_product.items()
         }
 
+    def save_model_b(self, path: Path = MODEL_B_PATH) -> None:
+        payload = {
+            "format_version": MODEL_FORMAT_VERSION,
+            "configuration": "B",
+            "idf": self.idf,
+            "product_names": self.product_names,
+            "product_vectors": self.product_vectors,
+        }
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=path.parent) as directory:
+            temporary_path = Path(directory) / path.name
+            with temporary_path.open("w", encoding="utf-8", newline="\n") as file:
+                json.dump(payload, file, ensure_ascii=False, indent=2, sort_keys=True)
+                file.write("\n")
+            temporary_path.replace(path)
+
+    @classmethod
+    def load_model_b(cls, path: Path = MODEL_B_PATH) -> "ProductRanker":
+        with path.open(encoding="utf-8") as file:
+            payload = json.load(file)
+        if payload["format_version"] != MODEL_FORMAT_VERSION or payload["configuration"] != "B":
+            raise ValueError(f"Unsupported model B artifact: {path}")
+        ranker = cls.__new__(cls)
+        ranker.idf = payload["idf"]
+        ranker.product_names = payload["product_names"]
+        ranker.product_vectors = payload["product_vectors"]
+        return ranker
+
     def _unit_vector(self, counts: Counter[str]) -> dict[str, float]:
         weights = {
             term: count * self.idf[term]
@@ -57,9 +92,18 @@ class ProductRanker:
         for product_id, vector in self.product_vectors.items():
             score = sum(weight * vector.get(term, 0.0) for term, weight in query.items())
             if score > 0:
-                matches.append(Recommendation(product_id, self.products[product_id]["name"], score))
+                matches.append(Recommendation(product_id, self.product_names[product_id], score))
 
         return sorted(matches, key=lambda result: (-result.score, result.product_id))[:3]
+
+
+def fit_catalog_ranker() -> ProductRanker:
+    products = index_by_id(
+        read_rows("products.csv", {"product_id", *PRODUCT_TEXT_FIELDS}),
+        "product_id",
+        "products.csv",
+    )
+    return ProductRanker(products)
 
 
 def main() -> None:
@@ -74,12 +118,7 @@ def main() -> None:
     if event is None:
         parser.error(f"unknown event ID: {args.event_id}")
 
-    products = index_by_id(
-        read_rows("products.csv", {"product_id", *PRODUCT_TEXT_FIELDS}),
-        "product_id",
-        "products.csv",
-    )
-    ranker = ProductRanker(products)
+    ranker = fit_catalog_ranker()
     print(f"{args.event_id} - {event['name']}")
     variants = (
         ("A (name)", ranker.rank(event["name"])),

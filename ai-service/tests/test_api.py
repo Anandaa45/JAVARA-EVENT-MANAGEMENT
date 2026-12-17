@@ -132,3 +132,21 @@ def test_poster_invalid_theme(
     )
 
     assert response.status_code == 422
+
+
+def test_product_recommendations_with_null_description(client, auth_headers):
+    url = "/api/v1/recommendations/products"
+    payload = {"event_id": "900013", "name": "Es Bunga dan Serai"}
+    response = client.post(
+        url, headers=auth_headers, json={**payload, "description": None}
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["source"] == "model"
+    assert [item["product_id"] for item in body["items"]] == ["P019", "P030", "P015"]
+    assert all(item["name"] and item["category"] for item in body["items"])
+
+    omitted = client.post(url, headers=auth_headers, json=payload)
+    assert omitted.status_code == 200
+    assert omitted.json() == body

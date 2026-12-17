@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from app.api.error_handlers import (
     register_exception_handlers,
 )
-from app.api.routes import generation, health
+from app.api.routes import generation, health, recommendations
 from app.core.config import get_settings
 from app.services.template_manager import TemplateManager
 
@@ -29,7 +29,6 @@ async def lifespan(app: FastAPI):
             "AI_SERVICE_API_KEY must be configured."
         )
 
-    # Validate local poster assets before serving requests.
     TemplateManager().validate_assets()
 
     app.state.generation_limiter = BoundedSemaphore(
@@ -50,8 +49,8 @@ def create_app() -> FastAPI:
     application = FastAPI(
         title="JAVARA AI Service",
         description=(
-            "REST API for JAVARA event caption "
-            "and poster generation."
+            "REST API for JAVARA event caption and poster generation "
+            "and product recommendations."
         ),
         version=APP_VERSION,
         lifespan=lifespan,
@@ -76,6 +75,7 @@ def create_app() -> FastAPI:
 
     application.include_router(health.router)
     application.include_router(generation.router)
+    application.include_router(recommendations.router)
 
     return application
 
