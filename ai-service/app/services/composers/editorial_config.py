@@ -96,3 +96,30 @@ TIMELINE_DAY_GAP = 18
 TIMELINE_MIN_SESSION_HEIGHT = 92
 TIMELINE_MAX_SESSION_HEIGHT = 160
 TIMELINE_BACKGROUND_DARKNESS = 0.76
+
+FEATURED_LAYOUT = {
+    "logo": HERO_LAYOUT["logo"],
+    "category": (72, 155, 1008, 185),
+    "title": (72, 192, 1008, 350),
+    "subtitle": (72, 360, 1008, 425),
+    "speakers": (72, 435, 1008, 490),
+    "portrait": (100, 490, 980, 1010),
+    "description": (100, 870, 980, 1010),
+    "details": (72, 1050, 535, 1270),
+    "price": (570, 1050, 1008, 1150),
+    "reservation": (570, 1160, 1008, 1270),
+}
+
+FEATURED_FOOTER_BOTTOM = POSTER_HEIGHT - FRAME_MARGIN - 46
+FEATURED_DESCRIPTION_GAP = 16
+
+FEATURED_FONT_SIZES = {
+    "category": 20,
+    "title": 86,
+    "subtitle": 46,
+    "speakers": 20,
+    "description": 25,
+    "details": 24,
+    "price": 48,
+    "reservation": 19,
+}
