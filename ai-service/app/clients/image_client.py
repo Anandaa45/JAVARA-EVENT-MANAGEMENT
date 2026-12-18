@@ -2,6 +2,7 @@ import base64
 import binascii
 from io import BytesIO
 from pathlib import Path
+from typing import Literal
 
 import httpx
 from PIL import Image, UnidentifiedImageError
@@ -20,7 +21,7 @@ from app.core.exceptions import (
 
 
 class ImageGenerationClient:
-    """Generate illustrations using Cloudflare Workers AI."""
+    """Generate images using Cloudflare Workers AI."""
 
     BASE_URL = "https://api.cloudflare.com/client/v4"
     MAX_PROMPT_LENGTH = 2048
@@ -79,6 +80,8 @@ class ImageGenerationClient:
         self,
         prompt: str,
         negative_prompt: str | None = None,
+        *,
+        style: Literal["illustration", "photography"] = "illustration",
     ) -> str:
         """Build a provider-compatible image prompt."""
 
@@ -95,11 +98,17 @@ class ImageGenerationClient:
                 + negative_prompt.strip()
             )
 
-        parts.append(
-            "Generate only the illustration. "
-            "Use a pure white background. "
-            "No text, typography, logos, or watermarks."
-        )
+        if style == "photography":
+            parts.append(
+                "Generate a full-bleed editorial photograph. "
+                "No text, typography, logos, or watermarks."
+            )
+        else:
+            parts.append(
+                "Generate only the illustration. "
+                "Use a pure white background. "
+                "No text, typography, logos, or watermarks."
+            )
 
         full_prompt = "\n\n".join(parts)
 
@@ -230,12 +239,15 @@ class ImageGenerationClient:
         prompt: str,
         output_path: str | Path,
         negative_prompt: str | None = None,
+        *,
+        style: Literal["illustration", "photography"] = "illustration",
     ) -> Path:
-        """Generate an illustration and save it as PNG."""
+        """Generate an image and save it as PNG."""
 
         full_prompt = self._build_prompt(
             prompt=prompt,
             negative_prompt=negative_prompt,
+            style=style,
         )
 
         payload = {
