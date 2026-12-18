@@ -35,7 +35,7 @@ function LoginPage() {
       if (!response.ok) throw new Error(payload.message || "Login gagal.");
       localStorage.setItem("javara_token", payload.token);
       localStorage.setItem("javara_user", JSON.stringify(payload.data));
-      navigate("/dashboard");
+      navigate(payload.data.role === "admin" ? "/dashboard" : "/client");
     } catch (requestError) {
       setError(
         requestError instanceof TypeError

@@ -1,5 +1,5 @@
 const express = require("express");
-const { requireAuth } = require("./auth");
+const { requireAuth, requireAdmin } = require("./auth");
 const router = express.Router();
 
 router.get("/", async (req, res) => {
@@ -15,7 +15,7 @@ router.get("/", async (req, res) => {
     }
 });
 
-router.post("/", requireAuth, async (req, res) => {
+router.post("/", requireAuth, requireAdmin, async (req, res) => {
     const { event_id, full_name, email, attendance_status = "registered" } = req.body;
     if (!event_id || !full_name || !email) return res.status(400).json({ status: "error", message: "event_id, full_name, dan email wajib diisi." });
     try {
@@ -32,7 +32,7 @@ router.post("/", requireAuth, async (req, res) => {
     }
 });
 
-router.put("/:id", requireAuth, async (req, res) => {
+router.put("/:id", requireAuth, requireAdmin, async (req, res) => {
     const { full_name, email, attendance_status } = req.body;
     if (!full_name || !email || !attendance_status) return res.status(400).json({ status: "error", message: "full_name, email, dan attendance_status wajib diisi." });
     try {
@@ -45,7 +45,7 @@ router.put("/:id", requireAuth, async (req, res) => {
     } catch (error) { res.status(error.code === "23505" ? 409 : 500).json({ status: "error", message: "Peserta gagal diperbarui.", detail: error.code || error.message }); }
 });
 
-router.delete("/:id", requireAuth, async (req, res) => {
+router.delete("/:id", requireAuth, requireAdmin, async (req, res) => {
     const result = await req.app.locals.db.query("DELETE FROM participants WHERE id = $1 RETURNING id", [req.params.id]);
     if (!result.rows[0]) return res.status(404).json({ status: "error", message: "Peserta tidak ditemukan." });
     res.json({ status: "success", message: "Peserta berhasil dihapus." });

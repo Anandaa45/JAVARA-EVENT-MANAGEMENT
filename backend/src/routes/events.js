@@ -1,5 +1,5 @@
 const express = require("express");
-const { requireAuth } = require("./auth");
+const { requireAuth, requireAdmin } = require("./auth");
 
 const router = express.Router();
 
@@ -65,7 +65,7 @@ router.get("/:id", async (req, res) => {
     }
 });
 
-router.post("/", requireAuth, async (req, res) => {
+router.post("/", requireAuth, requireAdmin, async (req, res) => {
     const errors = validateEvent(req.body);
     if (errors.length) return res.status(400).json({ status: "error", errors });
 
@@ -84,7 +84,7 @@ router.post("/", requireAuth, async (req, res) => {
     }
 });
 
-router.put("/:id", requireAuth, async (req, res) => {
+router.put("/:id", requireAuth, requireAdmin, async (req, res) => {
     const errors = validateEvent(req.body);
     if (errors.length) return res.status(400).json({ status: "error", errors });
 
@@ -103,7 +103,7 @@ router.put("/:id", requireAuth, async (req, res) => {
     }
 });
 
-router.delete("/:id", requireAuth, async (req, res) => {
+router.delete("/:id", requireAuth, requireAdmin, async (req, res) => {
     try {
         const result = await getPool(req).query("DELETE FROM events WHERE id = $1 RETURNING id", [req.params.id]);
         if (!result.rows[0]) return res.status(404).json({ status: "error", message: "Event tidak ditemukan." });

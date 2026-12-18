@@ -3,7 +3,7 @@ import { CalendarDays, ChartNoAxesCombined, LayoutDashboard, Leaf, LogOut, Setti
 import "./module-sidebar.css";
 import "./module-interactions.css";
 
-const items = [["Dashboard", "/dashboard", LayoutDashboard], ["Events", "/events", CalendarDays], ["Participants", "/participants", Users], ["AI Content Studio", "/ai-content", Sparkles], ["Analytics & Reports", "/analytics", ChartNoAxesCombined], ["Settings", "/settings", Settings]];
+const items = [["Dashboard", "/dashboard", LayoutDashboard], ["Events", "/events", CalendarDays], ["Participants", "/participants", Users], ["User Management", "/admin/users", Users], ["AI Content Studio", "/ai-content", Sparkles], ["Analytics & Reports", "/analytics", ChartNoAxesCombined], ["Settings", "/settings", Settings]];
 
 export default function ModuleSidebar() {
   const logout = () => {
