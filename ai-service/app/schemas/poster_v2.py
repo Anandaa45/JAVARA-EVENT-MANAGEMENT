@@ -12,6 +12,9 @@ from pydantic import (
 from typing import Annotated
 
 
+from app.schemas.poster import PosterRequest
+
+
 NonEmptyString = Annotated[
     str,
     StringConstraints(
@@ -19,6 +22,13 @@ NonEmptyString = Annotated[
         min_length=1,
     ),
 ]
+
+
+class CarouselRequest(PosterRequest):
+    activity_title: NonEmptyString | None = Field(
+        default=None,
+        description="Title of an activity in the request. Omit for automatic selection.",
+    )
 
 
 class PosterMode(str, Enum):

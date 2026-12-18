@@ -45,8 +45,8 @@ class TimelineComposer:
         logo: Image.Image,
         light_logo_plate: bool = False,
     ) -> Image.Image:
-        left, top, right, bottom = TIMELINE_LAYOUT["content"]
-        session_height = self._session_height(content, bottom - top)
+        left, top, right, _ = TIMELINE_LAYOUT["content"]
+        session_height = self.calculate_session_height(content)
         canvas = self.renderer.prepare_background(background)
         overlay = Image.new("RGB", canvas.size, COLORS["background"])
         canvas = self.renderer.apply_vignette(
@@ -80,7 +80,9 @@ class TimelineComposer:
         return canvas
 
     @staticmethod
-    def _session_height(content: TimelineContent, available_height: int) -> int:
+    def calculate_session_height(content: TimelineContent) -> int:
+        _, top, _, bottom = TIMELINE_LAYOUT["content"]
+        available_height = bottom - top
         total_sessions = sum(len(day.sessions) for day in content.days)
         day_gaps = (len(content.days) - 1) * TIMELINE_DAY_GAP
         session_height = (available_height - day_gaps) // total_sessions

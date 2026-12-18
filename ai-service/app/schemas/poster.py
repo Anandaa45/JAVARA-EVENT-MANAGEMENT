@@ -137,8 +137,6 @@ class VisualPromptOutput(BaseModel):
 
     
 class PosterGenerationTimings(BaseModel):
-    """Execution timings for each poster generation stage"""
-
     visual_prompt_ms: float = Field(ge=0)
     image_generation_ms: float = Field(ge=0)
     background_removal_ms: float = Field(ge=0)
@@ -147,13 +145,9 @@ class PosterGenerationTimings(BaseModel):
 
 
 class PosterGenerationResult(BaseModel):
-    """Internal result of the poster generation pipeline"""
-
     generation_id: str
     theme: ColorTheme
-
     poster_path: Path
-
     width: int = Field(gt=0)
     height: int = Field(gt=0)
     format: Literal["PNG"] = "PNG"
@@ -166,11 +160,15 @@ class PosterGenerationResult(BaseModel):
 
 
 class PosterOutput(BaseModel):
-    """Public poster generation output"""
+    model_config = ConfigDict(json_schema_serialization_defaults_required=True)
 
     generation_id: str
     theme: ColorTheme
-    image_base64: str = Field(min_length=1)
+    image_base64: str = Field(
+        min_length=1,
+        description="Base64-encoded PNG without a data URI prefix.",
+        json_schema_extra={"contentEncoding": "base64", "contentMediaType": "image/png"},
+    )
 
     width: int = Field(gt=0)
     height: int = Field(gt=0)
@@ -179,7 +177,8 @@ class PosterOutput(BaseModel):
 
 
 class PosterResponse(BaseModel):
-    """Public poster generation response"""
+
+    model_config = ConfigDict(json_schema_serialization_defaults_required=True)
 
     success: Literal[True] = True
     data: PosterOutput
