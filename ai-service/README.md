@@ -53,34 +53,25 @@ Fitur untuk menghasilkan caption media sosial berdasarkan
 informasi event dan Brand Knowledge JAVARA.
 
 Fitur yang direncanakan:
-
-- Caption berbahasa Indonesia.
-- Brand Knowledge Injection.
-- Few-shot Prompting.
-- Automatic Caption Style Selection.
-- Manual Caption Style Selection.
-- Structured JSON Output.
-- Regenerate Caption.
+- Caption berbahasa Indonesia
+- Brand Knowledge Injection
+- Few-shot Prompting
+- Automatic Caption Style Selection
+- Manual Caption Style Selection
+- Structured JSON Output
+- Regenerate Caption
 
 Kategori caption:
-
-1. Cultural Storytelling
-2. Curated Experience
-3. Informative Announcement
+- Cultural Storytelling
+- Curated Experience
+- Informative Announcement
 
 ### 5.2. Poster Generator
-Fitur untuk menghasilkan poster promosi event berdasarkan
-informasi event dan identitas visual JAVARA.
+Poster V2 memakai fotografi editorial full-bleed, tipografi dan logo JAVARA, gradasi gelap, serta bingkai emas. Single Post menghasilkan satu Hero Cover. Carousel menghasilkan Hero Cover, Timeline, dan Featured Event dengan tema `dark_editorial` dan resolusi **1080 × 1350** per PNG.
 
-Fitur yang direncanakan:
+Gemini menentukan subjek visual berdasarkan data event. Cloudflare FLUX membuat satu background untuk Single Post atau dua background untuk Carousel. Timeline memakai kembali foto Hero Cover Carousel. Pillow merender teks dan detail event dari payload yang divalidasi.
 
-- Visual Prompt Generation.
-- AI Image Generation.
-- Brand-aware Visual Generation.
-- Automatic dan Manual Color Theme Selection.
-- Poster Composition.
-- Penggunaan logo asli JAVARA.
-- Output PNG berukuran 1080 x 1440 piksel.
+Poster V1 tetap tersedia melalui `/generate/poster/v1` dengan ilustrasi botani, pilihan tema lama, dan output **1080 × 1440**.
 
 ### 5.3. Self-built AI Model
 Model rekomendasi produk merangking hingga tiga produk untuk setiap event
@@ -99,63 +90,11 @@ Endpoint yang direncanakan:
 | GET | /health | Memeriksa status layanan |
 | POST | /generate/caption | Menghasilkan caption |
 | POST | /generate/poster | Menghasilkan poster |
-| POST | /api/v1/recommendations/products | Merekomendasikan hingga tiga produk |
-
-Untuk menguji rekomendasi secara lokal, jalankan perintah berikut dari
-folder `ai-service`.
-
-```powershell
-python -m uvicorn app.main:app
-```
-
-Kirim `POST` ke `http://127.0.0.1:8000/api/v1/recommendations/products`
-dengan header `X-API-Key` yang sesuai dengan `AI_SERVICE_API_KEY` dan
-`Content-Type: application/json`.
-
-```json
-{
-  "event_id": "900013",
-  "name": "Es Bunga dan Serai",
-  "description": null
-}
-```
-
-`event_id` opsional. Jika deskripsi kosong, model B memakai nama event.
-Respons HTTP 200 berisi `source: "model"` dan `items` yang diurutkan
-menurut relevansi. Setiap item memuat `product_id`, `name`, dan
-`category`. Jika tidak ada skor positif, `items` berupa daftar kosong.
 
 ## 6. Arsitektur Sistem
 Arsitektur yang direncanakan menggunakan pendekatan
 modular service dengan pemisahan antara backend utama
 dan AI Service.
-
-```mermaid
-flowchart TD
-    A[JAVARA Admin Dashboard]
-    B[Express.js Backend]
-    C[FastAPI AI Service]
-    D[Caption Generator]
-    E[Poster Generator]
-    F[Brand Knowledge]
-    G[Gemini API]
-    H[Image Generation Provider]
-    I[Pillow Poster Composer]
-
-    A <--> B
-    B <--> C
-
-    C --> D
-    C --> E
-
-    F --> D
-    F --> E
-
-    D --> G
-    E --> G
-    E --> H
-    H --> I
-```
 
 AI Service bertanggung jawab terhadap proses inferensi,
 pengolahan konteks brand, pembuatan konten, dan validasi
@@ -179,22 +118,22 @@ HTTPX
 Pillow 
 Git 
 
-Image Generation Provider dan library modeling akan
-ditambahkan setelah proses pemilihan teknologi selesai.
+Cloudflare Workers AI menjalankan model FLUX untuk pembuatan gambar.
 
 ## 8. Struktur Project
-
 Struktur direktori utama project:
 
 ```text
 JAVARA-AI-SERVICE/
 |
 |-- app/
+|   |-- api/
 |   |-- clients/
 |   |-- core/
 |   |-- schemas/
 |   |-- services/
-|   `-- __init__.py
+|   |   `-- composers/
+|   `-- main.py
 |
 |-- assets/
 |   `-- logos/
@@ -209,7 +148,6 @@ JAVARA-AI-SERVICE/
 |   |-- gemini/
 |   `-- check_environment.py
 |
-|-- evaluation/
 |-- tests/
 |-- outputs/
 |
@@ -221,26 +159,22 @@ JAVARA-AI-SERVICE/
 ```
 
 Keterangan:
-
-| Direktori | Fungsi |
-|-----------|--------|
-| app | Source code utama aplikasi |
-| app/clients | Integrasi external AI provider |
-| app/core | Konfigurasi dan exception handling |
-| app/schemas | Schema dan validasi data |
-| app/services | Business logic AI Service |
-| assets | Logo dan aset visual |
-| knowledge_base | Brand Knowledge dan referensi |
-| experiments | Eksperimen dan pengujian fitur |
-| evaluation | Hasil evaluasi AI |
-| tests | Automated unit testing |
-| outputs | Hasil generation dan eksperimen |
+- app : Source code utama aplikasi 
+- app/clients : Integrasi external AI provider 
+- app/core : Konfigurasi dan exception handling 
+- app/schemas : Schema dan validasi data 
+- app/services : Business logic AI Service 
+- assets : Logo dan aset visual 
+- knowledge_base : Brand Knowledge dan referensi 
+- experiments : Eksperimen dan pengujian fitur 
+- evaluation : Hasil evaluasi AI 
+- tests : Automated unit testing 
+- outputs : Hasil generation dan eksperimen 
 
 Struktur direktori akan diperbarui mengikuti perkembangan
 fitur dan kebutuhan project.
 
 ## 9. Brand Knowledge
-
 Brand Knowledge digunakan sebagai sumber konteks untuk
 membantu Generative AI memahami identitas JAVARA.
 
@@ -248,35 +182,14 @@ Brand Knowledge disusun dalam format JSON dan dikelola
 secara terpisah dari source code aplikasi.
 
 ### 9.1. Brand Information
-
-```text
-knowledge_base/brand/
-|-- brand_profile.json
-|-- brand_values.json
-|-- tone_of_voice.json
-|-- visual_identity.json
-|-- vocabulary.json
-`-- content_rules.json
-```
-
-| File | Deskripsi |
-|------|-----------|
-| brand_profile.json | Profil dan positioning brand |
-| brand_values.json | Nilai utama JAVARA |
-| tone_of_voice.json | Karakter komunikasi dan caption style |
-| visual_identity.json | Identitas visual dan color theme |
-| vocabulary.json | Kosakata dan terminologi brand |
-| content_rules.json | Aturan pembuatan konten |
+- brand_profile.json : Profil dan positioning brand 
+- brand_values.json : Nilai utama JAVARA 
+- tone_of_voice.json : Karakter komunikasi dan caption style 
+- visual_identity.json : Identitas visual dan color theme 
+- vocabulary.json : Kosakata dan terminologi brand 
+- content_rules.json : Aturan pembuatan konten 
 
 ### 9.2. Reference Knowledge
-```text
-knowledge_base/references/
-|-- captions.json
-|-- events.json
-|-- visual_references.json
-`-- posters/
-```
-
 Reference Knowledge berisi contoh caption, informasi event,
 dan referensi visual yang digunakan untuk memahami
 karakter konten JAVARA.
@@ -286,7 +199,6 @@ bukan sebagai sumber fakta untuk event baru.
 
 ### 9.3. Knowledge Management
 Komponen yang digunakan:
-
 - Knowledge Loader
 - Context Builder
 - Pydantic Knowledge Schema
@@ -296,10 +208,8 @@ Komponen yang digunakan:
 Versi Brand Knowledge saat ini: 1.1.
 
 ## 10. Instalasi dan Konfigurasi
-
 ### 10.1. Prasyarat
 Pastikan perangkat telah memiliki:
-
 - Python 3.11
 - Git
 - Visual Studio Code atau code editor lainnya
@@ -307,7 +217,7 @@ Pastikan perangkat telah memiliki:
 
 ### 10.2. Masuk ke Direktori Project
 ```bash
-cd JAVARA-AI-SERVICE
+cd ai-service
 ```
 
 ### 10.3. Membuat Virtual Environment
@@ -335,53 +245,45 @@ pip install -r requirements.txt
 ```
 
 ### 10.6. Konfigurasi Environment Variable
-Salin file .env.example menjadi .env.
 
-Windows PowerShell:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Linux atau macOS:
-
-```bash
-cp .env.example .env
-```
-
-Isi konfigurasi Gemini API pada file .env:
+Salin [`.env.example`](.env.example) ke `.env` saat setup pertama. Gunakan `Copy-Item .env.example .env` di PowerShell atau `cp .env.example .env` di Linux/macOS. Isi konfigurasi berikut dengan nilai yang sesuai dengan akun dan service yang digunakan.
 
 ```dotenv
+AI_SERVICE_API_KEY=your_internal_service_key
+API_DOCS_ENABLED=true
+API_MAX_CONCURRENT_GENERATIONS=1
+
 TEXT_PROVIDER=gemini
-GEMINI_API_KEY=your_api_key_here
-GEMINI_MODEL=gemini-3.8-flash
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-3.1-flash-lite
 
-GEMINI_TIMEOUT_SECONDS=120
-GEMINI_MAX_RETRIES=2
-GEMINI_RETRY_DELAY_SECONDS=2
-
-BRAND_KNOWLEDGE_VERSION=1.1
-OUTPUT_LANGUAGE=id
-
-POSTER_WIDTH=1080
-POSTER_HEIGHT=1440
-POSTER_FORMAT=PNG
+IMAGE_PROVIDER=cloudflare
+IMAGE_MODEL=@cf/black-forest-labs/flux-1-schnell
+CLOUDFLARE_ACCOUNT_ID=your_cloudflare_account_id
+CLOUDFLARE_API_TOKEN=your_cloudflare_api_token
 ```
 
-Gunakan .env.example sebagai referensi konfigurasi lengkap.
+Gunakan model yang tersedia untuk akun provider. Simpan kredensial di `.env` lokal atau environment tempat service berjalan. Ukuran Poster V2 berasal dari konfigurasi editorial. Nilai poster V1 yang tercantum di `.env.example` tetap **1080 × 1440**.
 
-API key dapat diperoleh melalui Google AI Studio:
+### 10.7. Menjalankan Service dan Swagger Lokal
 
-https://aistudio.google.com/api-keys
+Jalankan dari direktori `ai-service` dengan virtual environment aktif.
 
-Ketersediaan model Gemini dapat berbeda berdasarkan
-project, akun, dan akses API yang digunakan.
+```bash
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Startup memvalidasi aset Poster V1, logo dan font editorial Poster V2, serta Brand Knowledge. Setelah service aktif, buka [`/health`](http://127.0.0.1:8000/health) untuk pemeriksaan status dan [Swagger UI](http://127.0.0.1:8000/docs) untuk mencoba endpoint.
+
+1. Klik **Authorize** dan masukkan nilai mentah `AI_SERVICE_API_KEY`.
+2. Buka endpoint yang ingin diuji, klik **Try it out**, lalu pilih contoh request atau tempel JSON sendiri. Untuk Carousel lengkap, pilih **Multi-day timeline and complete Featured Event**.
+3. Klik **Execute**. Jika respons `200`, klik **Download** untuk menyimpan JSON respons dan decode Base64 untuk melihat PNG. Endpoint generate memakai provider asli saat dijalankan dari Swagger.
 
 ## 11. Pengujian
 
 ### 11.1. Environment Testing
 ```bash
-python -m experiments.check_environment
+python -m experiments.check_enviorment
 ```
 
 ### 11.2. Brand Knowledge Validation
@@ -418,17 +320,24 @@ python -m experiments.gemini.test_token_counting
 python -m experiments.gemini.analyze_token_usage
 ```
 
-### 11.8. Automated Unit Testing
+### 11.8. Automated Testing dan Smoke Test Offline
+
 ```bash
-python -m pytest tests/ -v
+python -m pytest tests -q
 ```
 
-Pengujian dilakukan untuk memastikan konfigurasi,
-validasi data, pengelolaan Brand Knowledge, dan
-integrasi Gemini Client berfungsi dengan baik.
+Suite ini menguji konfigurasi, startup, schema, layout, serialisasi PNG, serta endpoint dan alur V1/V2 dengan mock provider. Untuk menjalankan smoke test tambahan, gunakan script berikut jika tersedia di checkout lokal.
 
-Pengujian yang mengakses Gemini API secara langsung
-dapat menggunakan kuota API.
+```bash
+python -m scripts.smoke_poster_v2_content
+python -m scripts.test_photography_prompt
+python -m scripts.test_poster_v2_response
+python -m scripts.smoke_poster_v2_hero_cover
+python -m scripts.smoke_poster_v2_timeline
+python -m scripts.smoke_poster_v2_featured_event
+```
+
+Smoke test visual memakai fixture lokal dan menyimpan PNG ke `outputs/poster_v2/`. Eksperimen live Gemini di bagian sebelumnya memakai kuota provider.
 
 ## 12. Dokumentasi Eksperimen
 Dokumentasi eksperimen tersedia pada:
@@ -438,75 +347,7 @@ Gemini API:  [README Gemini](experiments/gemini/README.md)
 Dokumentasi eksperimen tambahan akan disertakan setelah
 fitur terkait selesai diimplementasikan.
 
-## 13. Progress Pengembangan
-
-### Development Environment
-- [x] Inisialisasi project
-- [x] Virtual environment
-- [x] Dependency management
-- [x] Environment configuration
-- [x] Git configuration
-
-### Brand Knowledge
-- [x] Brand profile
-- [x] Brand values
-- [x] Tone of voice
-- [x] Visual identity
-- [x] Vocabulary
-- [x] Content rules
-- [x] Caption references
-- [x] Visual references
-- [x] Knowledge Loader
-- [x] Context Builder
-
-### Gemini API Integration
-- [x] Google Gemini API setup
-- [x] Model discovery
-- [x] Application settings
-- [x] Gemini Client
-- [x] Text generation
-- [x] Structured JSON generation
-- [x] Token counting
-- [x] Token usage analysis
-- [x] Error handling
-- [x] Retry mechanism
-- [x] Automated testing
-
-### Caption Generator
-- [ ] Caption request schema
-- [ ] Caption prompt builder
-- [ ] Caption generation service
-- [ ] Automatic style selection
-- [ ] Manual style selection
-- [ ] Live generation testing
-
-### Poster Generator
-- [ ] Visual prompt generator
-- [ ] Image provider integration
-- [ ] Image processing
-- [ ] Poster composition
-- [ ] Live poster generation testing
-
-### AI Modeling
-- [ ] Problem definition
-- [ ] Dataset preparation
-- [ ] Data preprocessing
-- [ ] Model training
-- [ ] Model comparison
-- [ ] Model evaluation
-- [ ] Model integration
-
-### REST API dan Deployment
-
-- [ ] FastAPI implementation
-- [ ] API endpoints
-- [ ] API documentation
-- [ ] API security
-- [ ] Online deployment
-- [ ] Full-stack integration
-- [ ] End-to-end testing
-
-## 14. Evaluasi AI
+## 13. Evaluasi AI
 Evaluasi akan dilakukan terhadap model AI yang
 dikembangkan dan fitur Generative AI.
 
@@ -562,7 +403,7 @@ ranker = ProductRanker.load_model_b()
 recommendations = ranker.rank("Mencicipi Nasi dari Tiga Biji", description=None)
 ```
 
-## 15. Keamanan
+## 14. Keamanan
 - API key disimpan melalui environment variable.
 - File .env tidak dimasukkan ke repository Git.
 - File .env.example hanya berisi konfigurasi contoh.
@@ -573,7 +414,7 @@ recommendations = ranker.rank("Mencicipi Nasi dari Tiga Biji", description=None)
 - Konten hasil Generative AI harus ditinjau oleh
   administrator sebelum dipublikasikan.
 
-## 16. Keterbatasan
+## 15. Keterbatasan
 - Project masih berada dalam tahap pengembangan.
 - Generative AI bergantung pada external AI provider.
 - Ketersediaan layanan dipengaruhi oleh kuota dan
@@ -581,10 +422,10 @@ recommendations = ranker.rank("Mencicipi Nasi dari Tiga Biji", description=None)
 - Hasil generation dapat berbeda pada setiap request.
 - Validasi struktur output tidak menjamin seluruh
   informasi yang dihasilkan benar secara faktual.
-- Evaluasi model rekomendasi menggunakan event, produk, dan label sintetis.
+- Model AI yang dilatih sendiri belum diimplementasikan.
 - REST API dan deployment belum diselesaikan.
 
-## 17. Referensi
+## 16. Referensi
 - JAVARA Official Website
   https://javara.co.id/
 
@@ -606,7 +447,7 @@ recommendations = ranker.rank("Mencicipi Nasi dari Tiga Biji", description=None)
 - Pytest Documentation
   https://docs.pytest.org/
 
-## 18. Status Project
+## 17. Status Project
 Project ini dikembangkan sebagai bagian dari Capstone
 Project dengan fokus pengembangan Artificial Intelligence
 untuk mendukung sistem Event Management JAVARA.

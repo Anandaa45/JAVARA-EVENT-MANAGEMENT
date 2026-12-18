@@ -5,6 +5,7 @@ from fastapi.security import APIKeyHeader
 from app.core.config import get_settings
 from app.services.caption_generator import CaptionGenerator
 from app.services.poster_generator import PosterGenerator
+from app.services.poster_generator_v2 import PosterGeneratorV2
 
 
 api_key_header = APIKeyHeader(
@@ -88,3 +89,7 @@ def get_caption_generator() -> CaptionGenerator:
 
 def get_poster_generator() -> PosterGenerator:
     return PosterGenerator()
+
+
+def get_poster_generator_v2() -> PosterGeneratorV2:
+    return PosterGeneratorV2()
