@@ -31,6 +31,52 @@ POSTER_REQUEST_EXAMPLE = {
     "activities": ["Pop-up Market", "Exclusive Dining"],
 }
 
+CAROUSEL_DETAILED_EXAMPLE = {
+    **POSTER_REQUEST_EXAMPLE,
+    "event_date": "2026-12-20",
+    "event_time": "10.00 WIB",
+    "location": "Javara Culture Jakarta",
+    "contact": "Tim JAVARA",
+    "activity_title": "Exclusive Dining",
+    "timeline": {
+        "days": [
+            {
+                "date": "2026-12-20",
+                "sessions": [
+                    {
+                        "title": "Pop-up Market",
+                        "time": "10.00 WIB",
+                        "description": "Pameran produk pangan lokal.",
+                    }
+                ],
+            },
+            {
+                "date": "2026-12-21",
+                "sessions": [
+                    {
+                        "title": "Exclusive Dining",
+                        "time": "19.00 WIB",
+                        "description": "Jamuan pangan lokal dan rempah hasil hutan.",
+                    }
+                ],
+            },
+        ],
+    },
+    "featured_event": {
+        "title": "Exclusive Dining",
+        "event_type": "exclusive_dining",
+        "subtitle": "Warisan Pangan Nusantara",
+        "description": "Jamuan yang menampilkan rempah dan pangan lokal.",
+        "speakers": ["Tim Kuliner JAVARA"],
+        "event_date": "21 Desember 2026",
+        "event_time": "19.00 WIB",
+        "location": "Javara Culture Jakarta",
+        "price": "Rp350.000/pax",
+        "contact": "Tim Reservasi JAVARA",
+        "additional_information": "Reservasi sebelum acara.",
+    },
+}
+
 router = APIRouter(
     prefix="/generate",
     tags=["Generation"],
@@ -89,8 +135,9 @@ def generate_poster(
     summary="Generate Carousel V2",
     description=(
         "Returns three 1080 × 1350 Base64 PNGs in the dark_editorial theme, ordered as "
-        "Hero Cover, Timeline, and Featured Event. Supply at least one nonblank activity. "
-        "Set activity_title to choose an activity from the list, or omit it for automatic selection. "
+        "Hero Cover, Timeline, and Featured Event. Supply activities or a structured timeline. "
+        "Use timeline.days for dated sessions with times and descriptions. "
+        "Use featured_event to supply activity-specific details. Omit the title for automatic selection. "
         "The request theme field is accepted for compatibility."
     ),
 )
@@ -101,6 +148,10 @@ def generate_carousel(
             "manual": {
                 "summary": "Manual Featured Event",
                 "value": {**POSTER_REQUEST_EXAMPLE, "activity_title": "Pop-up Market"},
+            },
+            "detailed": {
+                "summary": "Multi-day timeline and complete Featured Event",
+                "value": CAROUSEL_DETAILED_EXAMPLE,
             },
         }
     ),

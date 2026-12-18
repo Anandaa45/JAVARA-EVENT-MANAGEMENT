@@ -3,6 +3,7 @@ import re
 from app.schemas.poster import PosterRequest
 from app.schemas.poster_v2 import (
     CarouselContent,
+    CarouselRequest,
     FeaturedEventContent,
     FeaturedEventType,
     HeroCoverContent,
@@ -41,17 +42,24 @@ def _infer_featured_event_type(title: str) -> FeaturedEventType:
     return FeaturedEventType.OTHER
 
 
-def _match_activity_title(titles: list[str], activity_title: str) -> str:
+def _normalize_title(title: str) -> str:
+    return " ".join(title.casefold().split())
+
+
+def _match_activity_title(
+    titles: list[str], activity_title: str, *, has_timeline: bool
+) -> str:
     title = activity_title.strip()
     if title in titles:
         return title
 
-    normalized = " ".join(title.casefold().split())
+    normalized = _normalize_title(title)
     for candidate in titles:
-        if " ".join(candidate.casefold().split()) == normalized:
+        if _normalize_title(candidate) == normalized:
             return candidate
+    source = "activities or timeline sessions" if has_timeline else "activities"
     raise EventContentBuildError(
-        "Featured activity must appear in the poster request activities."
+        f"Featured activity must appear in the poster request {source}."
     )
 
 
@@ -78,13 +86,21 @@ class EventContentBuilder:
         return SinglePostContent(hero=self.build_hero(request))
 
     def build_timeline(self, request: PosterRequest) -> TimelineContent:
+        timeline = request.timeline if isinstance(request, CarouselRequest) else None
+        if timeline is not None:
+            return TimelineContent(
+                event_title=request.event_name,
+                days=timeline.days,
+                contact=timeline.contact or request.contact or None,
+                location=timeline.location or request.location or None,
+            )
+
         sessions = [
             TimelineSession(title=title) for title in self._activity_titles(request)
         ]
         if not sessions:
             raise EventContentBuildError("Timeline requires at least one activity.")
 
-        # PosterRequest supplies one event date and an ordered list of activity titles.
         return TimelineContent(
             event_title=request.event_name,
             days=[TimelineDay(date=request.event_date, sessions=sessions)],
@@ -101,6 +117,26 @@ class EventContentBuilder:
     ) -> FeaturedEventContent:
         """Select an activity by priority or by its full title."""
         titles = self._activity_titles(request)
+        timeline = None
+        details = None
+        if isinstance(request, CarouselRequest):
+            timeline = request.timeline
+            details = request.featured_event
+            if activity_title is None:
+                activity_title = request.activity_title
+
+        if timeline is not None:
+            titles.extend(session.title for day in timeline.days for session in day.sessions)
+        if details is not None and details.title is not None:
+            if activity_title is not None and _normalize_title(activity_title) != _normalize_title(
+                details.title
+            ):
+                raise EventContentBuildError(
+                    "activity_title and featured_event.title must identify the same activity."
+                )
+            if activity_title is None:
+                activity_title = details.title
+
         if not titles:
             raise EventContentBuildError("Featured event requires at least one activity.")
 
@@ -113,11 +149,17 @@ class EventContentBuilder:
                 ),
             )
         else:
-            title = _match_activity_title(titles, activity_title)
+            title = _match_activity_title(titles, activity_title, has_timeline=timeline is not None)
             inferred_type = _infer_featured_event_type(title)
 
-        # Event-wide details in PosterRequest are not scoped to this activity.
-        return FeaturedEventContent(title=title, event_type=event_type or inferred_type)
+        if details is None:
+            return FeaturedEventContent(title=title, event_type=event_type or inferred_type)
+
+        return FeaturedEventContent(
+            title=title,
+            event_type=event_type or details.event_type or inferred_type,
+            **details.model_dump(exclude={"title", "event_type"}),
+        )
 
     def build_carousel(
         self,

@@ -7,6 +7,7 @@ from app.services.composers.editorial_config import (
     FONTS,
     FRAME_MARGIN,
     FRAME_WIDTH,
+    HERO_LOGO_PATH,
     POSTER_SIZE,
 )
 from app.services.typography_renderer import TypographyRenderer
@@ -17,6 +18,24 @@ class EditorialRenderer:
 
     def load_font(self, role: str, size: int) -> ImageFont.FreeTypeFont:
         return ImageFont.truetype(str(FONT_DIR / FONTS[role]), size=size)
+
+    def validate_assets(self) -> None:
+        """Fail at startup if the shared Poster V2 logo or fonts cannot be used."""
+        with Image.open(HERO_LOGO_PATH) as logo:
+            if logo.format != "PNG":
+                raise ValueError(f"Poster V2 logo must be a PNG: {HERO_LOGO_PATH}")
+            with logo.convert("RGBA") as rgba:
+                if rgba.getbbox() is None:
+                    raise ValueError(f"Poster V2 logo is empty: {HERO_LOGO_PATH}")
+
+        for role, filename in FONTS.items():
+            font_path = FONT_DIR / filename
+            if not font_path.is_file():
+                raise FileNotFoundError(f"Missing Poster V2 font: {font_path}")
+            try:
+                self.load_font(role, 16)
+            except OSError as error:
+                raise ValueError(f"Invalid Poster V2 font: {font_path}") from error
 
     def prepare_background(self, image: Image.Image) -> Image.Image:
         return ImageOps.fit(

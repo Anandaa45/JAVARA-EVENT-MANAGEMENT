@@ -7,6 +7,8 @@ from app.api.error_handlers import (
 )
 from app.api.routes import generation, health
 from app.core.config import get_settings
+from app.services.composers.editorial_renderer import EditorialRenderer
+from app.services.knowledge_loader import get_knowledge_loader
 from app.services.template_manager import TemplateManager
 
 
@@ -29,8 +31,10 @@ async def lifespan(app: FastAPI):
             "AI_SERVICE_API_KEY must be configured."
         )
 
-    # Validate local poster assets before serving requests.
+    # Validate the local assets and brand data before serving requests.
     TemplateManager().validate_assets()
+    EditorialRenderer().validate_assets()
+    get_knowledge_loader().load()
 
     app.state.generation_limiter = BoundedSemaphore(
         settings.api_max_concurrent_generations

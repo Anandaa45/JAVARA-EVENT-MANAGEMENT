@@ -9,9 +9,6 @@ from pydantic import (
     StringConstraints,
 )
 
-from typing import Annotated
-
-
 from app.schemas.poster import PosterRequest
 
 
@@ -23,12 +20,6 @@ NonEmptyString = Annotated[
     ),
 ]
 
-
-class CarouselRequest(PosterRequest):
-    activity_title: NonEmptyString | None = Field(
-        default=None,
-        description="Title of an activity in the request. Omit for automatic selection.",
-    )
 
 
 class PosterMode(str, Enum):
@@ -90,20 +81,19 @@ class TimelineDay(PosterContentBase):
     sessions: list[TimelineSession] = Field(min_length=1)
 
 
-class TimelineContent(PosterContentBase):
-    event_title: NonEmptyString
-
+class TimelineDetails(PosterContentBase):
     days: list[TimelineDay] = Field(min_length=1)
-
     contact: NonEmptyString | None = None
-
     location: NonEmptyString | None = None
 
 
-class FeaturedEventContent(PosterContentBase):
-    event_type: FeaturedEventType = FeaturedEventType.OTHER
+class TimelineContent(TimelineDetails):
+    event_title: NonEmptyString
 
-    title: NonEmptyString
+
+class FeaturedEventDetails(PosterContentBase):
+    event_type: FeaturedEventType | None = None
+    title: NonEmptyString | None = None
 
     subtitle: NonEmptyString | None = None
 
@@ -122,6 +112,35 @@ class FeaturedEventContent(PosterContentBase):
     contact: NonEmptyString | None = None
 
     additional_information: NonEmptyString | None = None
+
+
+class FeaturedEventContent(FeaturedEventDetails):
+    title: NonEmptyString
+    event_type: FeaturedEventType = FeaturedEventType.OTHER
+
+
+class CarouselRequest(PosterRequest):
+    activity_title: NonEmptyString | None = Field(
+        default=None,
+        description=(
+            "Title from activities or a timeline session. Omit for automatic selection "
+            "or supply the title in featured_event."
+        ),
+    )
+    timeline: TimelineDetails | None = Field(
+        default=None,
+        description=(
+            "Ordered days and sessions. Omit to build a one-day schedule from activities. "
+            "Timeline contact and location default to the event-level values."
+        ),
+    )
+    featured_event: FeaturedEventDetails | None = Field(
+        default=None,
+        description=(
+            "Activity-specific details for the Featured Event slide. "
+            "If both title and activity_title are supplied, they must identify the same activity."
+        ),
+    )
 
 
 class SinglePostContent(PosterContentBase):
