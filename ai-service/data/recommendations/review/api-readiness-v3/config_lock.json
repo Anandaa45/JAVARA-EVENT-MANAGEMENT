@@ -1,0 +1,43 @@
+{
+  "configuration_id": "javara-recommendation-fixes-v3",
+  "annotations": "Assistant-authored synthetic event labels fixed before ranking; no independent reviewer.",
+  "models": {
+    "TF-IDF B": "ProductRanker",
+    "BM25": {
+      "ranker": "BM25Ranker",
+      "k1": 1.2,
+      "b": 0.75
+    }
+  },
+  "pipeline": {
+    "catalog_enrichment": "evaluate_usage_tags_dev.enrich_usage_tags",
+    "ranking": "evaluate_recommendation_fixes_dev.rank_with_fixes",
+    "baseline_result_index": 0,
+    "combined_result_index": 3
+  },
+  "metric": {
+    "name": "Precision@3",
+    "events": 20,
+    "slots": 60,
+    "target_hits": 51
+  },
+  "files_sha256_normalized_lf": {
+    "experiments/recommendations/rank_products.py": "326bb752f061d948ef868022f20f03538badf0bf0a67f616b75843e5cb9e1bd1",
+    "experiments/recommendations/evaluate_bm25_dev.py": "b2457903f6e2f1d198add226f39b8d0a73b9ab21be26144a30b36f6e15c1a4d1",
+    "experiments/recommendations/evaluate_recommendation_fixes_dev.py": "ecbf496c6edcaed9f5c55b8d7ec75e8f5f4407f18e3cfb098228dcd37e1fc6f4",
+    "experiments/recommendations/evaluate_gift_theme_dev.py": "883913efa87b6a793379fbfb47caa5c20df19f499f741b75a48cba92f07825ef",
+    "experiments/recommendations/evaluate_product_intent_dev.py": "fee46659e154d34f7d62e6f7d077edafc2f12e864b2916622d65d78bf6661880",
+    "experiments/recommendations/evaluate_role_coverage_dev.py": "0afa8383288800b3343bb8993da7fcec1dbb8e4d75a288ecb156115fa473fc8a",
+    "experiments/recommendations/evaluate_explicit_constraints_dev.py": "b69e8154e473a93b55a2cd22144d739f7aa62c7d9e725a3351d6036d56bf4c94",
+    "experiments/recommendations/evaluate_ingredient_fit_dev.py": "b3969729e17a445d7d4b1f409df370c7a4139e7362d1c7335dfb4fe55f1e3d1a",
+    "experiments/recommendations/evaluate_category_roles_dev.py": "cd8651881c92149e7aede6b8d6aea01999138fa01ab121f2d160466b59095710",
+    "experiments/recommendations/evaluate_usage_tags_dev.py": "0b07dadedc7fc82859736235f39d8d0cc6aedd4dfed8c8a66c8757a94f028fe5",
+    "experiments/recommendations/evaluate.py": "13becc0ee1807a9655e0f97425faf345a163411c86a46ddfab022df530018991",
+    "experiments/recommendations/validate_dataset.py": "8eea362d92eb9a124b86139a9876b09b34248697d08f5e3491f3d692954795f3",
+    "data/recommendations/products.csv": "ab6ed0bddc87f4d7212595e9279fc2daf9daea8af78a8f27f3e256d08614eaba"
+  },
+  "cohort_sha256_normalized_lf": {
+    "events.csv": "f3fe813863e595b5b96d1dd09032d9710c779d856a5b282bab7b5918025c6731",
+    "relevance.csv": "b1d1c85f93e35816b030f9a6758741d9a79b6e16b8a7189922c4396d4ccbf271"
+  }
+}

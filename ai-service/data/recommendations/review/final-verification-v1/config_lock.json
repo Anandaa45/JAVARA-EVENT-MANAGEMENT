@@ -1,0 +1,81 @@
+{
+  "configuration_id": "javara-tfidf-b-dev-winner-v1",
+  "selection": {
+    "split": "dev",
+    "events": 10,
+    "catalog_products": 99,
+    "tfidf_b_precision_at_3": {
+      "hits": 28,
+      "slots": 30
+    },
+    "bm25_precision_at_3": {
+      "hits": 24,
+      "slots": 30,
+      "k1": 1.2,
+      "b": 0.75
+    }
+  },
+  "retrieval": {
+    "ranker": "experiments.recommendations.rank_products.ProductRanker",
+    "catalog_path": "data/recommendations/products.csv",
+    "catalog_enrichment": "experiments.recommendations.evaluate_usage_tags_dev.enrich_usage_tags",
+    "product_fields": [
+      "name",
+      "category",
+      "description",
+      "tags"
+    ],
+    "event_fields": [
+      "name",
+      "description"
+    ],
+    "blank_description_fallback": "name",
+    "candidate_order": "positive cosine similarity descending; product_id ascending for ties"
+  },
+  "reranking": {
+    "entry_point": "experiments.recommendations.evaluate_product_intent_dev.rank_comparison",
+    "use_result": "second tuple item (product intent variant)",
+    "role_score_multiplier": 1.5,
+    "category_score_multiplier": 1.0,
+    "fine_sugar_preference": true,
+    "explicit_constraints": [
+      "no soy",
+      "no moulded sugar",
+      "liquid sweetener"
+    ],
+    "product_intent_rules": [
+      "gift type and rice theme",
+      "separate named drink roles"
+    ]
+  },
+  "integrity": {
+    "algorithm": "SHA-256",
+    "line_endings": "Normalize CRLF to LF before hashing",
+    "paths_relative_to": "ai-service",
+    "files": {
+      "data/recommendations/products.csv": "ab6ed0bddc87f4d7212595e9279fc2daf9daea8af78a8f27f3e256d08614eaba",
+      "experiments/recommendations/rank_products.py": "326bb752f061d948ef868022f20f03538badf0bf0a67f616b75843e5cb9e1bd1",
+      "experiments/recommendations/validate_dataset.py": "8eea362d92eb9a124b86139a9876b09b34248697d08f5e3491f3d692954795f3",
+      "experiments/recommendations/evaluate.py": "13becc0ee1807a9655e0f97425faf345a163411c86a46ddfab022df530018991",
+      "experiments/recommendations/evaluate_usage_tags_dev.py": "0b07dadedc7fc82859736235f39d8d0cc6aedd4dfed8c8a66c8757a94f028fe5",
+      "experiments/recommendations/evaluate_category_roles_dev.py": "9423a7f6bf8736165302fc74aa39659545eb013a2930672d2be5a7f142250847",
+      "experiments/recommendations/evaluate_ingredient_fit_dev.py": "71d03bb7204cd4778df66f8bc2c1ad64908be577d18ca7db3c310821171f4ae9",
+      "experiments/recommendations/evaluate_explicit_constraints_dev.py": "1be80af3899bcf41281370422a65dcef920dd726a3ab182773b835bdfd5e2fee",
+      "experiments/recommendations/evaluate_product_intent_dev.py": "ad7fa9d5b7cf72e015b363d0b48f9c6678ae2c518f6aa12a1c7e6c20c4d8a032"
+    }
+  },
+  "verification": {
+    "cohort": "final-verification-v1",
+    "events": "events.csv",
+    "labels": "relevance_draft.csv",
+    "label_values": {
+      "1": "relevant",
+      "0": "not relevant under the drafted scenario",
+      "": "pending review"
+    },
+    "metric": "Precision@3",
+    "k": 3,
+    "empty_slots_count_as": 0,
+    "status": "pending_label_review"
+  }
+}

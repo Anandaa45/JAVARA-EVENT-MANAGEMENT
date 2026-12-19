@@ -1,0 +1,96 @@
+{
+  "configuration_id": "javara-tfidf-b-role-coverage-v1",
+  "dev_result_recorded": {
+    "events": 10,
+    "catalog_products": 99,
+    "hits": 29,
+    "slots": 30,
+    "precision_at_3_percent": 96.67,
+    "provenance": "Result from the preceding development run. No ranking was rerun while creating this lock."
+  },
+  "models": {
+    "tfidf_b": {
+      "ranker": "experiments.recommendations.rank_products.ProductRanker",
+      "similarity": "cosine"
+    },
+    "bm25": {
+      "ranker": "experiments.recommendations.evaluate_bm25_dev.BM25Ranker",
+      "k1": 1.2,
+      "b": 0.75
+    }
+  },
+  "shared_pipeline": {
+    "catalog_path": "data/recommendations/products.csv",
+    "catalog_enrichment": "experiments.recommendations.evaluate_usage_tags_dev.enrich_usage_tags",
+    "product_fields": [
+      "name",
+      "category",
+      "description",
+      "tags"
+    ],
+    "query_fields": [
+      "name",
+      "description"
+    ],
+    "blank_description_fallback": "name",
+    "candidate_order": "Positive retrieval score descending, then product_id ascending.",
+    "base_top_3": "Use the second result of evaluate_product_intent_dev.apply_ranking_rules(text, candidates, products, tags).",
+    "coverage": [
+      "Use evaluate_role_coverage_dev.requested_roles(name, description), with no roles if the base mode is gift type.",
+      "Apply evaluate_ingredient_fit_dev.apply_ingredient_constraints and then evaluate_explicit_constraints_dev.filter_candidates with detect_constraints(text) to get eligible candidates.",
+      "Use the first result of evaluate_role_coverage_dev.add_role_coverage(base_top_3, roles, eligible, products, tags, text).",
+      "Apply the same pipeline and reviewed labels to both retrieval models."
+    ]
+  },
+  "verification": {
+    "cohort": "final-comparison-v2",
+    "status_at_creation": "pending_label_review",
+    "run_gate": "User approval of the reviewed cohort and labels is required before ranking. Require every pair to have label 0 or 1 before scoring.",
+    "events": "events.csv",
+    "events_sha256": "e75f17ab08f41d67e58de1f0fa3541c8a180cdd1e72f48352f86cdcb89b32d6f",
+    "labels": "relevance_draft.csv",
+    "labels_draft_sha256_at_creation": "594a0d93685d98bf7d4479b57f8a740ff5efe8fa695ad60d5bdd62a14f75b100",
+    "event_count": 20,
+    "catalog_count": 99,
+    "pair_count": 1980,
+    "labels_at_creation": {
+      "relevant": 64,
+      "not_relevant": 1913,
+      "pending": 3
+    },
+    "label_values": {
+      "1": "relevant",
+      "0": "not relevant",
+      "": "pending review"
+    },
+    "metric": "Precision@3",
+    "k": 3,
+    "denominator": 60,
+    "empty_slots_count_as": 0,
+    "target_hits": 51
+  },
+  "integrity": {
+    "algorithm": "SHA-256",
+    "line_endings": "Normalize CRLF to LF before hashing",
+    "paths_relative_to": "ai-service",
+    "files": {
+      "data/recommendations/products.csv": "ab6ed0bddc87f4d7212595e9279fc2daf9daea8af78a8f27f3e256d08614eaba",
+      "experiments/recommendations/rank_products.py": "326bb752f061d948ef868022f20f03538badf0bf0a67f616b75843e5cb9e1bd1",
+      "experiments/recommendations/validate_dataset.py": "8eea362d92eb9a124b86139a9876b09b34248697d08f5e3491f3d692954795f3",
+      "experiments/recommendations/evaluate.py": "13becc0ee1807a9655e0f97425faf345a163411c86a46ddfab022df530018991",
+      "experiments/recommendations/evaluate_usage_tags_dev.py": "0b07dadedc7fc82859736235f39d8d0cc6aedd4dfed8c8a66c8757a94f028fe5",
+      "experiments/recommendations/evaluate_category_roles_dev.py": "cd8651881c92149e7aede6b8d6aea01999138fa01ab121f2d160466b59095710",
+      "experiments/recommendations/evaluate_ingredient_fit_dev.py": "b3969729e17a445d7d4b1f409df370c7a4139e7362d1c7335dfb4fe55f1e3d1a",
+      "experiments/recommendations/evaluate_explicit_constraints_dev.py": "b69e8154e473a93b55a2cd22144d739f7aa62c7d9e725a3351d6036d56bf4c94",
+      "experiments/recommendations/evaluate_product_intent_dev.py": "fee46659e154d34f7d62e6f7d077edafc2f12e864b2916622d65d78bf6661880",
+      "experiments/recommendations/evaluate_bm25_dev.py": "b2457903f6e2f1d198add226f39b8d0a73b9ab21be26144a30b36f6e15c1a4d1",
+      "experiments/recommendations/evaluate_role_coverage_dev.py": "0afa8383288800b3343bb8993da7fcec1dbb8e4d75a288ecb156115fa473fc8a"
+    },
+    "paths_with_different_hashes_than_previous_fv_manifest": [
+      "experiments/recommendations/evaluate_category_roles_dev.py",
+      "experiments/recommendations/evaluate_ingredient_fit_dev.py",
+      "experiments/recommendations/evaluate_explicit_constraints_dev.py",
+      "experiments/recommendations/evaluate_product_intent_dev.py"
+    ]
+  }
+}

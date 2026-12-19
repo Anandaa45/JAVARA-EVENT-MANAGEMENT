@@ -1,0 +1,31 @@
+id,name,description,event_date,location,capacity,status,created_at,updated_at,participant_count
+900001,Mencicipi Nasi dari Tiga Biji,Peserta mencicipi tiga sajian tanpa bumbu untuk membedakan aroma dan tekstur biji nasi harian.,2026-12-02T03:00:00.000Z,,20,completed,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,6
+900002,Kudapan Kukus Pasar Pagi,,2026-12-03T04:00:00.000Z,Lokasi simulasi B,24,completed,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,13
+900003,Seduhan Hangat Musim Hujan,Rebus rimpang dan rempah utuh untuk minuman hangat beraroma manis.,2026-12-04T05:00:00.000Z,Lokasi simulasi C,30,completed,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,20
+900004,Tumpeng Rumahan,Racik nasi berwarna kuning dengan beras pulen dan cairan kelapa untuk sajian tumpeng.,2026-12-05T06:00:00.000Z,Lokasi simulasi A,16,completed,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,16
+900005,Sambal untuk Lauk Bakar,Belajar mengulek sambal dan menyajikannya sebagai pendamping lauk bakar berbumbu.,2026-12-06T03:00:00.000Z,Lokasi simulasi B,36,completed,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,34
+900006,Semangkuk Bubur Nusantara,Bandingkan bubur ketan gelap dengan bubur kacang lembut yang diberi kuah santan dan nira.,2026-12-07T04:00:00.000Z,Lokasi simulasi C,20,completed,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,8
+900007,Biskuit Berbasis Umbi,Uji adonan biskuit singkong dengan minyak nabati dan gula beraroma karamel.,2026-12-08T05:00:00.000Z,,24,completed,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,15
+900008,Pengenalan Bumbu Dapur,,2026-12-09T06:00:00.000Z,Lokasi simulasi B,30,completed,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,22
+900009,Minuman Biru Dingin,Seduh bunga berpigmen biru dengan batang aromatik dan larutan nira cair sebelum ditambah es.,2026-12-10T03:00:00.000Z,Lokasi simulasi C,16,completed,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,16
+900010,Tekstur Kudapan Tradisional,"Bandingkan tiga jenis bahan untuk membuat kudapan kukus yang lembut, kenyal atau lengket.",2026-12-11T04:00:00.000Z,Lokasi simulasi A,36,completed,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,36
+900011,Makan Siang dengan Mangkuk Biji,Susun mangkuk makan berisi nasi biji utuh merah atau gelap dan bandingkan dengan nasi pulen.,2026-12-12T05:00:00.000Z,Lokasi simulasi B,20,completed,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,10
+900012,Kue dengan Isian Kacang Lembut,"Buat kulit kukus berbahan tepung dan masukkan pasta kacang manis, lalu tambah taburan kelapa.",2026-12-13T06:00:00.000Z,Lokasi simulasi C,24,completed,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,17
+900013,Es Bunga dan Serai,,2026-12-14T03:00:00.000Z,,30,completed,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,24
+900014,Racik Kuah Soto Rumah,Siapkan dasar soto praktis dengan aroma batang sitrus dan tambahan rimpang kuning.,2026-12-15T04:00:00.000Z,Lokasi simulasi B,16,completed,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,16
+900015,Panggang Sate Tiga Bumbu,Bandingkan racikan oles siap pakai dengan dua racikan kering dari biji sangrai dan lada giling.,2026-12-16T05:00:00.000Z,Lokasi simulasi C,36,published,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,36
+900016,Warna Alami di Piring,,2026-12-17T06:00:00.000Z,Lokasi simulasi A,20,draft,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,0
+900017,Lauk Santan Masak Perlahan,"Olah hidangan Minang dengan racikan siap pakai, kuah santan dan kelapa sangrai untuk menambah tekstur.",2026-12-18T03:00:00.000Z,Lokasi simulasi B,24,published,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,19
+900018,Cicip Nira untuk Hidangan Penutup,Bandingkan pemanis berbasis aren dan kelapa dalam bentuk padat dan cair.,2026-12-19T04:00:00.000Z,Lokasi simulasi C,30,planning,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,0
+900019,Penganan Lengket Dua Warna,,2026-12-20T05:00:00.000Z,,16,published,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,16
+900020,Aroma Rebusan Dapur,"Rebus kulit kayu, kuncup bunga dan polong aromatik, lalu cicipi dengan sedikit nira aren.",2026-12-21T06:00:00.000Z,Lokasi simulasi B,36,draft,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,0
+900021,Bubur Lembut tanpa Beras,,2026-12-22T03:00:00.000Z,Lokasi simulasi C,20,published,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,14
+900022,Tiga Adonan Kenyal,"Buat tiga adonan berbeda dari pati, tepung umbi, dan beras giling, lalu bandingkan teksturnya.",2026-12-23T04:00:00.000Z,Lokasi simulasi A,24,planning,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,0
+900023,Biskuit Rempah Panggang,"Gunakan tepung umbi, jahe giling, pemanis karamel, dan minyak kelapa untuk uji adonan biskuit.",2026-12-24T05:00:00.000Z,Lokasi simulasi B,30,published,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,28
+900024,Sambal Ulek dan Sambal Siap Saji,"Ulek cabai kering dengan lada untuk sambal pedas, lalu bandingkan dengan sambal bawang siap saji.",2026-12-25T06:00:00.000Z,Lokasi simulasi C,16,draft,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,0
+900025,Nasi Wangi untuk Makan Bersama,Masak nasi putih pulen dan bandingkan aroma versi biasa dengan versi yang dimasak memakai kapulaga dan serai.,2026-12-26T03:00:00.000Z,,36,published,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,9
+900026,Kue Kukus Warna Ungu Gelap,Coba warna dari ketan hitam dalam adonan tepung beras dan sajikan dengan santan serta taburan kelapa.,2026-12-27T04:00:00.000Z,Lokasi simulasi B,20,planning,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,0
+900027,Tumis Bumbu Dasar Sangrai,,2026-12-28T05:00:00.000Z,Lokasi simulasi C,24,published,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,23
+900028,Kuah Manis untuk Kudapan Kenyal,"Buat bola kenyal berbahan pati sagu, lalu sajikan dalam kuah santan manis dengan aroma kulit kayu.",2026-12-29T06:00:00.000Z,Lokasi simulasi A,30,draft,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,0
+900029,Pengenalan Nasi Berbumbu,Bandingkan racikan kunyit siap pakai dengan racikan polos dari beras aromatik dan rimpang kuning.,2026-12-30T03:00:00.000Z,Lokasi simulasi B,16,published,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,16
+900030,Seduhan Hangat Rimpang dan Sitrus,,2026-12-31T04:00:00.000Z,Lokasi simulasi C,36,planning,2026-11-15T03:00:00.000Z,2026-12-16T03:00:00.000Z,0
