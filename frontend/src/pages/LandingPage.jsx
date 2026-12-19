@@ -14,6 +14,7 @@ import {
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import ThemeToggle from "../components/ThemeToggle";
 
 const events = [
   {
@@ -88,6 +89,8 @@ function LandingPage() {
           <Link to="/register" className="btn-primary nav-button">
             Get Started <ArrowRight size={16} />
           </Link>
+
+          <ThemeToggle />
         </div>
       </nav>
 

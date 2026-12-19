@@ -1,0 +1,756 @@
+/* ================= JAVARA DARK MODE ================= */
+/* Diaktifkan dengan kelas `dark-mode` pada <html>. */
+
+html.dark-mode {
+  color-scheme: dark;
+}
+
+/* --- Landing / Navbar / Hero (App.css) --- */
+html.dark-mode body {
+  background: #0c1511;
+  color: #dcebe1;
+}
+
+html.dark-mode .navbar {
+  background: #101d17;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.4);
+}
+
+html.dark-mode .brand strong {
+  color: #e6f2ea;
+}
+
+html.dark-mode .nav-links a {
+  color: #a9c2b3;
+}
+
+html.dark-mode .login-link {
+  color: #dcebe1;
+}
+
+html.dark-mode .hero {
+  background: #101d17;
+}
+
+html.dark-mode .eyebrow {
+  background: #16281f;
+  color: #8fbf7f;
+}
+
+html.dark-mode .hero h1,
+html.dark-mode .hero h1 span,
+html.dark-mode .section-heading h2 {
+  color: #eef6f1;
+}
+
+html.dark-mode .hero h1 span,
+html.dark-mode .about-content h2 span,
+html.dark-mode .features-section h2 span {
+  color: #8fbf7f;
+}
+
+html.dark-mode .hero-content > p,
+html.dark-mode .about-content p,
+html.dark-mode .section-heading p,
+html.dark-mode .hero-statistics span,
+html.dark-mode .features-description {
+  color: #9fb6a8;
+}
+
+html.dark-mode .btn-outline {
+  border-color: #45584b;
+  color: #dcebe1;
+}
+
+html.dark-mode .btn-outline:hover {
+  background: #16281f;
+}
+
+html.dark-mode .hero-statistics strong {
+  color: #eef6f1;
+}
+
+html.dark-mode .floating-card {
+  background: #13221a;
+  border: 1px solid #1f3a2b;
+  color: #dcebe1;
+}
+
+html.dark-mode .floating-icon {
+  background: #16281f;
+  color: #8fbf7f;
+}
+
+html.dark-mode .floating-card span {
+  color: #9fb6a8;
+}
+
+html.dark-mode .about-section,
+html.dark-mode .features-section {
+  background: transparent;
+}
+
+html.dark-mode .events-section {
+  background: #101d17;
+}
+
+html.dark-mode .about-values > div {
+  background: #13221a;
+  border: 1px solid #1f3a2b;
+}
+
+html.dark-mode .about-values h3,
+html.dark-mode .feature-card h3 {
+  color: #e6f2ea;
+}
+
+html.dark-mode .about-values p,
+html.dark-mode .feature-card p {
+  color: #9fb6a8;
+}
+
+html.dark-mode .event-card {
+  background: #13221a;
+  border: 1px solid #1f3a2b;
+}
+
+html.dark-mode .event-card:hover {
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55);
+}
+
+html.dark-mode .event-info h3 {
+  color: #eef6f1;
+}
+
+html.dark-mode .event-category {
+  background: #16281f;
+  color: #8fbf7f;
+}
+
+html.dark-mode .event-detail {
+  color: #9fb6a8;
+}
+
+html.dark-mode .feature-card {
+  border-color: #1f3a2b;
+  background: transparent;
+}
+
+html.dark-mode .feature-card:hover {
+  border-color: #456b52;
+}
+
+html.dark-mode .cta-section {
+  background: #13221a;
+  border: 1px solid #2a4a37;
+}
+
+html.dark-mode .cta-section p {
+  color: #9fb6a8;
+}
+
+html.dark-mode .btn-light {
+  background: #dcebe1;
+  color: #101d17;
+}
+
+/* --- Footer --- */
+html.dark-mode .footer {
+  background: #0a120d;
+}
+
+html.dark-mode .module-page,
+html.dark-mode .dash-shell {
+  background: #0c1511;
+  color: #dcebe1;
+}
+
+/* --- Login & Register --- */
+html.dark-mode .login-container,
+html.dark-mode .register-page {
+  background: radial-gradient(ellipse at 15% 15%, #14261c 0, transparent 38%), #0c1511;
+}
+
+html.dark-mode .login-card,
+html.dark-mode .register-container {
+  background: #13221a;
+  border: 1px solid #1f3a2b;
+  color: #dcebe1;
+}
+
+html.dark-mode .login-card h2,
+html.dark-mode .login-card > p,
+html.dark-mode .register-header h2,
+html.dark-mode .register-header p,
+html.dark-mode .register-footer p {
+  color: #eef6f1;
+}
+
+html.dark-mode .login-card label,
+html.dark-mode .register-input-group label {
+  color: #cfe3d8;
+}
+
+html.dark-mode .login-card input,
+html.dark-mode .register-input-group input {
+  background: #0e1a14;
+  border-color: #234034;
+  color: #dcebe1;
+}
+
+html.dark-mode .login-card input:focus,
+html.dark-mode .register-input-group input:focus {
+  border-color: #426c45;
+}
+
+html.dark-mode .login-brand h1 {
+  color: #dcebe1;
+}
+
+html.dark-mode .register-brand h1 {
+  color: #dcebe1;
+}
+
+html.dark-mode .register-logo {
+  background: #16281f;
+}
+
+html.dark-mode .register-footer a {
+  color: #d9b56d;
+}
+
+/* --- Module pages (shared sidebar) --- */
+html.dark-mode .module-sidebar {
+  background: #0a130e;
+  border-right: 1px solid #1a3023;
+}
+
+html.dark-mode .module-content,
+html.dark-mode .module-main {
+  color: #dcebe1;
+}
+
+html.dark-mode .module-heading h1 {
+  color: #eef6f1;
+}
+
+html.dark-mode .module-heading p {
+  color: #9fb6a8;
+}
+
+html.dark-mode .module-demo {
+  background: #14261c;
+  border: 1px solid #2a4a37;
+  color: #c9a45e;
+}
+
+html.dark-mode .module-card {
+  background: #13221a;
+  border-color: #1f3a2b;
+}
+
+html.dark-mode .module-card h2 {
+  color: #eef6f1;
+}
+
+html.dark-mode .module-input,
+html.dark-mode .module-select {
+  background: #0e1a14;
+  border-color: #234034;
+  color: #dcebe1;
+}
+
+html.dark-mode .module-input:focus,
+html.dark-mode .module-select:focus {
+  border-color: #426c45;
+  box-shadow: 0 0 0 3px rgba(66, 108, 69, 0.25);
+}
+
+html.dark-mode .module-table th {
+  color: #9fb6a8;
+  border-bottom-color: #253d2f;
+}
+
+html.dark-mode .module-table td {
+  color: #c0d0c4;
+  border-bottom-color: #1c3024;
+}
+
+html.dark-mode .module-table tbody tr:hover {
+  background: #172a1e;
+}
+
+html.dark-mode .module-status {
+  background: #16281f;
+  color: #8fbf7f;
+}
+
+html.dark-mode .module-empty {
+  color: #9fb6a8;
+}
+
+html.dark-mode .module-modal {
+  background: #13221a;
+  color: #dcebe1;
+}
+
+html.dark-mode .module-modal p {
+  color: #9fb6a8;
+}
+
+html.dark-mode .module-link {
+  color: #8fbf7f;
+}
+
+/* --- Dashboard --- */
+html.dark-mode .dash-header {
+  background: #101d17;
+  border-bottom-color: #1f3a2b;
+}
+
+html.dark-mode .dash-header h1 {
+  color: #eef6f1;
+}
+
+html.dark-mode .dash-breadcrumb {
+  color: #9fb6a8;
+}
+
+html.dark-mode .dash-search {
+  background: #0e1a14;
+  border-color: #234034;
+  color: #c0d0c4;
+}
+
+html.dark-mode .dash-search input {
+  color: #dcebe1;
+}
+
+html.dark-mode .dash-stat,
+html.dark-mode .dash-panel {
+  background: #13221a;
+  border-color: #1f3a2b;
+}
+
+html.dark-mode .dash-stat > strong {
+  color: #eef6f1;
+}
+
+html.dark-mode .dash-stat-label,
+html.dark-mode .dash-panel-heading p,
+html.dark-mode .dash-legend span,
+html.dark-mode .dash-activity small,
+html.dark-mode .dash-footer {
+  color: #9fb6a8;
+}
+
+html.dark-mode .dash-panel-heading h2,
+html.dark-mode .dash-ai h2 {
+  color: #eef6f1;
+}
+
+html.dark-mode .dash-select,
+html.dark-mode .dash-more {
+  background: #0e1a14;
+  border-color: #234034;
+  color: #c0d0c4;
+}
+
+html.dark-mode .dash-table th {
+  color: #9fb6a8;
+}
+
+html.dark-mode .dash-table td {
+  color: #c0d0c4;
+  border-top-color: #1c3024;
+}
+
+html.dark-mode .dash-table td b {
+  color: #eef6f1;
+}
+
+html.dark-mode .dash-status {
+  background: #16281f;
+  color: #8fbf7f;
+}
+
+html.dark-mode .upcoming-date {
+  background: #14261c;
+  color: #d9c58a;
+}
+
+html.dark-mode .activity-icon,
+html.dark-mode .ai-file {
+  background: #16281f;
+  color: #8fbf7f;
+}
+
+html.dark-mode .dash-notice {
+  background: #16140d;
+  border-color: #3a331d;
+  color: #c9b58a;
+}
+
+html.dark-mode .theme-toggle-btn {
+  background: #13221a;
+  border-color: #234034;
+  color: #dcebe1;
+}
+
+html.dark-mode .theme-toggle-btn:hover {
+  border-color: #426c45;
+}
+
+/* --- Shared: native form controls follow dark scheme --- */
+html.dark-mode input,
+html.dark-mode select,
+html.dark-mode textarea {
+  color-scheme: dark;
+}
+
+/* --- Theme toggle control --- */
+html.dark-mode .theme-toggle-btn .sun-icon {
+  color: #d9b56d;
+}
+
+html.dark-mode .theme-toggle-btn .moon-icon {
+  color: #dcebe1;
+}
+
+html.dark-mode .theme-toggle-btn .toggle-switch {
+  background: #234034;
+}
+
+html.dark-mode .theme-toggle-btn .toggle-switch.dark {
+  background: #426c45;
+}
+
+html.dark-mode .theme-toggle-btn .toggle-thumb {
+  background: #eef6f1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* --- Mobile menu (App.css) --- */
+html.dark-mode .mobile-menu {
+  color: #dcebe1;
+}
+
+/* --- Section headings, labels & accent icons (App.css) ---
+   These inherit light-mode colors (var(--green-dark) / var(--green))
+   and need explicit dark pairs; highlights stay at #8fbf7f. */
+html.dark-mode .about-content h2,
+html.dark-mode .features-section h2 {
+  color: #e8f0e8;
+}
+
+html.dark-mode .section-label {
+  color: #8fbf7f;
+}
+
+html.dark-mode .about-values svg,
+html.dark-mode .feature-card svg,
+html.dark-mode .event-detail svg {
+  color: #8fbf7f;
+}
+
+html.dark-mode .view-all,
+html.dark-mode .event-link {
+  color: #8fbf7f;
+}
+
+html.dark-mode .floating-card strong {
+  color: #eef6f1;
+}
+
+/* --- Login subtitle (LoginPage.css) --- */
+html.dark-mode .login-brand p {
+  color: #9fb6a8;
+}
+
+/* --- Login & Register polish (ui-refresh.css) --- */
+html.dark-mode .login-card input,
+html.dark-mode .register-input-group input {
+  background: #0e1a14;
+  border-color: #234034;
+  color: #dcebe1;
+}
+
+html.dark-mode .login-card input::placeholder,
+html.dark-mode .register-input-group input::placeholder {
+  color: #6f8a79;
+  opacity: 1;
+}
+
+/* --- Module pages: interaction extras (module-interactions.css) --- */
+html.dark-mode .module-form h2 {
+  color: #eef6f1;
+}
+
+html.dark-mode .module-button.secondary {
+  background: #1f3a2b;
+  color: #dcebe1;
+}
+
+html.dark-mode .module-button:hover {
+  background: #14261c;
+}
+
+html.dark-mode .module-action {
+  color: #8fbf7f;
+}
+
+html.dark-mode .module-action.danger {
+  color: #d98a80;
+}
+
+html.dark-mode .module-message {
+  color: #8fbf7f;
+}
+
+html.dark-mode .module-pagination {
+  color: #9fb6a8;
+}
+
+html.dark-mode .module-pagination button {
+  background: #0e1a14;
+  border-color: #234034;
+  color: #dcebe1;
+}
+
+html.dark-mode .module-content-item {
+  border-top-color: #1c3024;
+}
+
+html.dark-mode .module-content-item strong {
+  color: #eef6f1;
+}
+
+html.dark-mode .module-content-item span {
+  color: #d9b56d;
+}
+
+html.dark-mode .module-content-item p {
+  color: #9fb6a8;
+}
+
+html.dark-mode .module-modal-close {
+  color: #9fb6a8;
+}
+
+/* --- Register: password toggle (RegisterPage.css) --- */
+html.dark-mode .register-password-toggle {
+  color: #9fb6a8;
+}
+
+/* --- Module KPI stat cards (Analytics & Reports, ModulePage.css) --- */
+html.dark-mode .module-stat strong {
+  color: #e8f0e8;
+}
+
+html.dark-mode .module-stat span {
+  color: #9fb6a8;
+}
+
+/* --- Recharts on module cards (Analytics & Reports) --- */
+html.dark-mode .recharts-cartesian-grid-horizontal line {
+  stroke: rgba(255, 255, 255, 0.08);
+}
+
+html.dark-mode .recharts-cartesian-axis-tick text {
+  fill: #9fb6a8;
+}
+
+/* --- Module sidebar: hover states (module-sidebar.css) --- */
+html.dark-mode .module-sidebar .module-side-link.active,
+html.dark-mode .module-sidebar .module-side-link:hover,
+html.dark-mode .module-sidebar .module-side-logout:hover {
+  background: #203a2d;
+}
+
+/* --- Dashboard: extra dark-mode coverage (dashboard.css / dashboard-parity.css / ui-refresh.css) --- */
+html.dark-mode .dash-sidebar {
+  background: #0a130e;
+  box-shadow: none;
+}
+
+html.dark-mode .dash-sidebar .dash-nav-item,
+html.dark-mode .dash-sidebar .dash-brand {
+  color: #f1f5f9;
+}
+
+html.dark-mode .dash-sidebar .dash-nav-label {
+  color: #9fb6a8;
+}
+
+html.dark-mode .dash-sidebar .dash-nav-item:hover,
+html.dark-mode .dash-sidebar .dash-nav-item.active,
+html.dark-mode .dash-sidebar .module-side-link.active,
+html.dark-mode .dash-sidebar .module-side-link:hover,
+html.dark-mode .dash-sidebar .module-side-logout:hover {
+  background: #16281f;
+  color: #eef6f1;
+}
+
+html.dark-mode .dash-help {
+  background: #13221a;
+  border-color: #1f3a2b;
+  color: #d9b56d;
+}
+
+html.dark-mode .dash-help small {
+  color: #9fb6a8;
+}
+
+html.dark-mode .dash-sidebar-bottom .dash-nav-item {
+  color: #9fb6a8;
+}
+
+html.dark-mode .dash-header {
+  background: #101d17;
+  border-bottom-color: #1f3a2b;
+}
+
+html.dark-mode .dash-header h1,
+html.dark-mode .dash-page-heading h1 {
+  color: #eef6f1;
+}
+
+html.dark-mode .dash-breadcrumb span {
+  color: #45584b;
+}
+
+html.dark-mode .dash-search input::placeholder {
+  color: #6f8a79;
+  opacity: 1;
+}
+
+html.dark-mode .dash-icon-button,
+html.dark-mode .dash-menu-button {
+  color: #cbd5e1;
+}
+
+html.dark-mode .dash-avatar {
+  background: #1f3a2b;
+  color: #dcebe1;
+}
+
+html.dark-mode .dash-stat,
+html.dark-mode .dash-panel {
+  background: #13221a;
+  border-color: #1f3a2b;
+  box-shadow: none;
+}
+
+html.dark-mode .dash-stat-label,
+html.dark-mode .dash-stat > small,
+html.dark-mode .dash-growth-total span,
+html.dark-mode .dash-legend span {
+  color: #9fb6a8;
+}
+
+html.dark-mode .dash-stat > small em {
+  color: #8fbf7f;
+}
+
+html.dark-mode .dash-stat-icon {
+  opacity: 0.9;
+}
+
+html.dark-mode .dash-select,
+html.dark-mode .dash-more {
+  background: #0e1a14;
+  border-color: #234034;
+  color: #9fb6a8;
+}
+
+html.dark-mode .dash-select:focus-visible,
+html.dark-mode .dash-more:focus-visible,
+html.dark-mode .dash-search:focus-within,
+html.dark-mode .dash-icon-button:focus-visible,
+html.dark-mode .dash-menu-button:focus-visible {
+  outline-color: #d9b56d;
+}
+
+html.dark-mode .dash-pipeline {
+  border-top-color: #1f3a2b;
+  border-bottom-color: #1f3a2b;
+}
+
+html.dark-mode .dash-pipeline small {
+  color: #9fb6a8;
+}
+
+html.dark-mode .pipe-dot.muted-dot {
+  background: #64748b;
+}
+
+html.dark-mode .dash-upcoming,
+html.dark-mode .dash-activity {
+  border-top-color: #1f3a2b;
+}
+
+html.dark-mode .dash-upcoming > span:nth-child(2) small,
+html.dark-mode .dash-activity small,
+html.dark-mode .upcoming-count {
+  color: #9fb6a8;
+}
+
+html.dark-mode .dash-upcoming > span:nth-child(2) b,
+html.dark-mode .dash-activity b {
+  color: #eef6f1;
+}
+
+html.dark-mode .dash-ai-metrics small,
+html.dark-mode .dash-ai-recent small,
+html.dark-mode .dash-kicker {
+  color: #9fb6a8;
+}
+
+html.dark-mode .dash-ai-metrics b {
+  color: #eef6f1;
+}
+
+html.dark-mode .dash-ai-recent {
+  border-left-color: #1f3a2b;
+}
+
+html.dark-mode .dash-ai-recent em {
+  color: #8fbf7f;
+}
+
+html.dark-mode .dash-status {
+  background: #24382b;
+  color: #9fd19f;
+}
+
+html.dark-mode .dash-status.planning {
+  background: #33301f;
+  color: #d9b56d;
+}
+
+html.dark-mode .dash-status.draft {
+  background: #1f2b3d;
+  color: #9fb6d4;
+}
+
+html.dark-mode .dash-data-source {
+  background: #24382b;
+  color: #9fd19f;
+}
+
+html.dark-mode .dash-data-source.warning {
+  background: #33301f;
+  color: #d9b56d;
+}
+
+html.dark-mode .module-input,
+html.dark-mode .module-select {
+  background: #0e1a14;
+  border-color: #334155;
+  color: #dcebe1;
+}
+
+html.dark-mode .module-input::placeholder,
+html.dark-mode .module-select option {
+  color: #6f8a79;
+}

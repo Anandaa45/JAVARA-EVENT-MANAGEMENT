@@ -5,6 +5,12 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>frontend</title>
+    <script>
+      // Terapkan tema tersimpan sebelum CSS dimuat agar tidak ada flash
+      if (localStorage.getItem("javara-theme") === "dark") {
+        document.documentElement.classList.add("dark-mode");
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
