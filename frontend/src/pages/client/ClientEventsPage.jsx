@@ -4,7 +4,7 @@ import { useClientEvents } from "./ClientEventsContext.jsx";
 import { EmptyState, EventCard, EventModal } from "./ClientEventUI.jsx";
 
 export default function ClientEventsPage() {
-  const { events, loading, error, reload } = useClientEvents();
+  const { events, myEvents, loading, error, reload, registerEvent, recommendProducts } = useClientEvents();
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState(null);
 
@@ -78,7 +78,7 @@ export default function ClientEventsPage() {
         />
       )}
 
-      <EventModal event={selected} onClose={() => setSelected(null)} />
+      <EventModal event={selected} onClose={() => setSelected(null)} onRegister={registerEvent} onRecommend={recommendProducts} isRegistered={myEvents.some((item) => String(item.event_id) === String(selected?.id))} />
     </section>
   );
 }

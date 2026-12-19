@@ -2,6 +2,21 @@ const express = require("express");
 const { requireAuth, requireAdmin } = require("./auth");
 const router = express.Router();
 
+router.get("/mine", requireAuth, async (req, res) => {
+    try {
+        const result = await req.app.locals.db.query(
+            `SELECT p.id, p.event_id, p.attendance_status, p.registered_at,
+                    e.name AS event_name, e.description, e.event_date, e.location, e.capacity, e.status AS event_status
+             FROM participants p JOIN events e ON e.id = p.event_id
+             WHERE LOWER(p.email) = LOWER($1) ORDER BY p.registered_at DESC`,
+            [req.user.email]
+        );
+        res.json({ status: "success", data: result.rows });
+    } catch (error) {
+        res.status(500).json({ status: "error", message: "Daftar event Anda gagal diambil." });
+    }
+});
+
 router.get("/", async (req, res) => {
     try {
         const result = await req.app.locals.db.query(

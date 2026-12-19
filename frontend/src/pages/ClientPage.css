@@ -1061,3 +1061,5 @@
     animation: none;
   }
 }
+
+.client-product-recommendations{margin:22px 0;padding:16px;border:1px solid #e8ece7;border-radius:10px;background:#f8faf7}.client-product-recommendations h3{margin:0 0 10px;color:#26352c;font-size:14px}.client-product-recommendations p{margin:0;color:#7f8981;font-size:12px}.client-product-recommendations ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}.client-product-recommendations li{display:flex;justify-content:space-between;gap:12px;color:#34453a;font-size:12px}.client-product-recommendations li span{color:#879188;text-transform:capitalize}.client-registration-error{margin:12px 0;color:#a33d32;font-size:12px}

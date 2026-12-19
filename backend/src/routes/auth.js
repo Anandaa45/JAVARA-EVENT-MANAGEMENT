@@ -11,7 +11,7 @@ async function requireAuth(req, res, next) {
     const tokenUser = verifyToken(req.headers.authorization?.replace("Bearer ", ""));
     if (!tokenUser) return res.status(401).json({ status: "error", message: "Token tidak valid atau sudah kedaluwarsa." });
     try {
-        const result = await req.app.locals.db.query("SELECT id, email, role FROM users WHERE id = $1", [tokenUser.sub]);
+        const result = await req.app.locals.db.query("SELECT id, full_name, email, role FROM users WHERE id = $1", [tokenUser.sub]);
         if (!result.rows[0]) return res.status(401).json({ status: "error", message: "Akun sudah tidak tersedia." });
         req.user = { ...tokenUser, ...result.rows[0], sub: result.rows[0].id };
         next();

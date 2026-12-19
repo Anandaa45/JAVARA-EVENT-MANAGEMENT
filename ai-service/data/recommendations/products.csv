@@ -1,0 +1,31 @@
+product_id,name,category,description,tags
+P001,Beras merah,beras,Biji merah bertekstur agak kenyal untuk sajian biji utuh dan mangkuk makan.,biji utuh;nasi campur
+P002,Beras hitam,beras,Biji berwarna gelap dengan aroma kacang untuk menu gurih atau manis.,biji utuh;warna gelap
+P003,Beras putih pandan,beras,Beras aromatik dengan hasil pulen untuk sajian nasi harian dan hidangan berbumbu ringan.,nasi pulen;nasi wangi
+P004,Beras ketan putih,beras,Butiran yang saling melekat setelah dikukus untuk kudapan tradisional.,ketan;kukus
+P005,Beras ketan hitam,beras,Ketan berpigmen gelap untuk bubur manis atau kudapan kukus.,ketan;bubur;warna gelap
+P006,Tepung beras,tepung,Tepung dari beras giling untuk adonan kue kukus dan pelapis garing.,kue kukus;adonan
+P007,Tepung singkong,tepung,Tepung umbi sebagai bahan adonan kue dan biskuit.,umbi;adonan;panggang
+P008,Tepung sagu,tepung,Pati sagu untuk adonan kenyal dan pengental olahan manis.,pati;kenyal;pengental
+P009,Gula aren bubuk,pemanis,Kristal halus nira aren dengan rasa karamel untuk adonan dan minuman.,nira;karamel;minuman
+P010,Gula kelapa,pemanis,Pemanis dari nira kelapa untuk sirup sederhana atau hidangan penutup.,nira;hidangan manis
+P011,Sirup bunga kelapa,pemanis,Nira kelapa cair sebagai campuran praktis minuman dingin dan saus.,sirup;minuman dingin
+P012,Jahe bubuk,rempah,Rimpang kering giling dengan rasa hangat untuk seduhan dan adonan.,rimpang;seduhan;hangat
+P013,Kunyit bubuk,rempah,"Rimpang giling untuk warna kuning alami pada nasi, bumbu dan minuman tradisional.",rimpang;warna kuning
+P014,Kayu manis batang,rempah,"Kulit kayu beraroma manis untuk rebusan, bubur dan minuman rempah.",seduhan;aroma manis
+P015,Cengkih utuh,rempah,Kuncup bunga kering dengan aroma kuat untuk racikan hangat dan kuah.,rempah utuh;seduhan
+P016,Kapulaga utuh,rempah,Polong beraroma segar untuk seduhan dan racikan nasi berbumbu.,rempah utuh;seduhan;nasi berbumbu
+P017,Ketumbar biji,rempah,Biji beraroma segar yang dapat disangrai untuk dasar bumbu gurih.,rempah utuh;sangrai;gurih
+P018,Lada hitam biji,rempah,"Biji lada beraroma tajam untuk penggilingan, marinasi dan hidangan bakar.",rempah utuh;marinasi
+P019,Serai kering,rempah,Potongan batang beraroma sitrus untuk minuman seduh dan kuah.,sitrus;seduhan
+P020,Cabai merah kering,rempah,Buah cabai kering untuk sambal yang diulek dan racikan bumbu pedas.,sambal;pedas
+P021,Bumbu rendang,bumbu,Racikan siap olah untuk masakan santan yang dimasak perlahan.,santan;masak lambat;gurih
+P022,Bumbu nasi kuning,bumbu,Racikan kunyit dan aromatik untuk nasi kuning atau tumpeng.,tumpeng;nasi berbumbu
+P023,Bumbu soto,bumbu,Racikan praktis untuk dasar kuah soto dengan aroma rempah.,kuah;soto
+P024,Bumbu sate,bumbu,Racikan untuk olesan dan perendaman bahan sebelum dipanggang.,bakar;marinasi
+P025,Sambal bawang,bumbu,Sambal bercita rasa bawang untuk pendamping nasi dan lauk panggang.,pelengkap;pedas
+P026,Santan bubuk,bahan kelapa,"Santan instan berbentuk bubuk untuk kuah, bubur dan adonan.",santan;kuah;bubur
+P027,Kelapa parut kering,bahan kelapa,Parutan kelapa kering untuk taburan kue atau disangrai menjadi pelengkap.,taburan;sangrai;kue
+P028,Minyak kelapa,bahan kelapa,"Minyak nabati untuk menumis, melapisi cetakan, atau menyiapkan adonan panggang.",tumis;adonan;panggang
+P029,Kacang hijau kupas,kacang,Kacang tanpa kulit untuk bubur lembut atau isian kudapan.,bubur;isian
+P030,Bunga telang kering,bahan minuman,Bunga kering untuk seduhan berwarna biru dan minuman dingin.,seduhan;warna biru;minuman dingin

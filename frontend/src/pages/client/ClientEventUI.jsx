@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CalendarDays, MapPin, Users, X } from "lucide-react";
 
 const STATUS_LABEL = {
@@ -51,7 +51,7 @@ export function EventCard({ event, onDetail, heading: Heading = "h3" }) {
         </span>
         <span>
           <Users size={15} aria-hidden="true" />
-          Kapasitas {event.capacity ?? 0} peserta
+          {event.capacity > 0 ? `${event.participant_count ?? 0} / ${event.capacity} peserta` : "Tanpa batas kuota"}
         </span>
       </div>
       <button type="button" className="client-card-action" onClick={() => onDetail(event)}>
@@ -73,14 +73,31 @@ export function EventRow({ event, onDetail }) {
   );
 }
 
-export function EventModal({ event, onClose }) {
+export function EventModal({ event, onClose, onRegister, onRecommend, isRegistered = false }) {
   const closeRef = useRef(null);
   const triggerRef = useRef(null);
   const onCloseRef = useRef(onClose);
+  const [registering, setRegistering] = useState(false);
+  const [registrationError, setRegistrationError] = useState("");
+  const [recommendationResult, setRecommendationResult] = useState(null);
 
   useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
+
+  useEffect(() => {
+    if (!event || !onRecommend) return undefined;
+    let active = true;
+    onRecommend(event)
+      .then((items) => { if (active) setRecommendationResult({ eventId: event.id, items }); })
+      .catch((error) => { if (active) setRecommendationResult({ eventId: event.id, error: error.message }); });
+    return () => { active = false; };
+  }, [event, onRecommend]);
+
+  const hasRecommendationResult = Boolean(event && recommendationResult && String(recommendationResult.eventId) === String(event.id));
+  const recommendations = hasRecommendationResult ? recommendationResult.items || [] : [];
+  const recommendationError = hasRecommendationResult ? recommendationResult.error : "";
+  const recommendationsLoading = Boolean(event && onRecommend && !hasRecommendationResult);
 
   useEffect(() => {
     if (!event) return undefined;
@@ -148,19 +165,30 @@ export function EventModal({ event, onClose }) {
             <MapPin size={16} aria-hidden="true" /> {event.location || "Lokasi belum ditentukan"}
           </span>
           <span>
-            <Users size={16} aria-hidden="true" /> Kapasitas {event.capacity ?? 0} peserta
+            <Users size={16} aria-hidden="true" /> {event.capacity > 0 ? `${event.participant_count ?? 0} / ${event.capacity} peserta` : "Tanpa batas kuota"}
           </span>
         </div>
         <p className="client-modal-desc">{event.description || "Deskripsi event belum tersedia."}</p>
-        {/* TODO: aktifkan tombol setelah endpoint pendaftaran peserta tersedia */}
+        <section className="client-product-recommendations" aria-live="polite">
+          <h3>Rekomendasi Produk</h3>
+          {recommendationsLoading ? <p>Mencari produk yang cocok...</p> : recommendationError ? <p>{recommendationError}</p> : recommendations.length ? (
+            <ul>{recommendations.map((product) => <li key={product.product_id}><strong>{product.name}</strong><span>{product.category}</span></li>)}</ul>
+          ) : <p>Belum ada rekomendasi untuk event ini.</p>}
+        </section>
+        {registrationError && <p className="client-registration-error" role="alert">{registrationError}</p>}
         <button
           type="button"
           className="client-btn client-btn-gold"
-          disabled
-          aria-disabled="true"
-          title="Pendaftaran event segera dibuka"
+          disabled={registering || isRegistered || event.status !== "published" || !isUpcoming(event) || (Number(event.capacity) > 0 && Number(event.participant_count) >= Number(event.capacity))}
+          onClick={async () => {
+            setRegistrationError("");
+            setRegistering(true);
+            try { await onRegister(event.id); }
+            catch (error) { setRegistrationError(error.message); }
+            finally { setRegistering(false); }
+          }}
         >
-          Daftar Event <span className="client-soon">Segera Hadir</span>
+          {registering ? "Mendaftarkan..." : isRegistered ? "Sudah Terdaftar" : Number(event.capacity) > 0 && Number(event.participant_count) >= Number(event.capacity) ? "Kuota Penuh" : event.status !== "published" || !isUpcoming(event) ? "Pendaftaran Ditutup" : "Daftar Event"}
         </button>
       </div>
     </div>

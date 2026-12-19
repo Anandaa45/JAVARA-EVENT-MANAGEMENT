@@ -11,6 +11,7 @@ const activityRouter = require("./routes/activity");
 const { router: authRouter } = require("./routes/auth");
 const aiContentRouter = require("./routes/ai-content");
 const usersRouter = require("./routes/users");
+const recommendationsRouter = require("./routes/recommendations");
 
 const app = express();
 const PORT = Number(process.env.PORT) || 5001;
@@ -44,6 +45,7 @@ app.use("/api/activity", activityRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/ai-content", aiContentRouter);
 app.use("/api/users", usersRouter);
+app.use("/api/recommendations", recommendationsRouter);
 
 // API pengecekan server
 app.get("/api/health", (req, res) => {

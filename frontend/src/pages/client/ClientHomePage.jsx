@@ -7,7 +7,7 @@ import { EmptyState, EventCard, EventModal, EventRow, isUpcoming } from "./Clien
 export default function ClientHomePage() {
   const { fullName } = useOutletContext();
   const firstName = fullName.split(" ")[0];
-  const { events, loading, error, reload } = useClientEvents();
+  const { events, myEvents, loading, error, reload, registerEvent, recommendProducts } = useClientEvents();
   const [selected, setSelected] = useState(null);
 
   const featuredEvents = events.slice(0, 3);
@@ -103,7 +103,7 @@ export default function ClientHomePage() {
         )}
       </section>
 
-      <EventModal event={selected} onClose={() => setSelected(null)} />
+      <EventModal event={selected} onClose={() => setSelected(null)} onRegister={registerEvent} onRecommend={recommendProducts} isRegistered={myEvents.some((item) => String(item.event_id) === String(selected?.id))} />
     </>
   );
 }

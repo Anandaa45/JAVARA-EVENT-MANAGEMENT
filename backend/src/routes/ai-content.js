@@ -1,7 +1,7 @@
 const express = require("express");
 const { requireAuth, requireAdmin } = require("./auth");
 const router = express.Router();
-const aiServiceUrl = (process.env.AI_SERVICE_URL || "http://localhost:8000").replace(/\/$/, "");
+const aiServiceUrl = (process.env.AI_SERVICE_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
 
 async function generate(path, req, res) {
     const apiKey = process.env.AI_SERVICE_API_KEY?.trim();

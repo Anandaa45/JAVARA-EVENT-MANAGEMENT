@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from app.api.error_handlers import (
     register_exception_handlers,
 )
-from app.api.routes import generation, health
+from app.api.routes import generation, health, recommendations
 from app.core.config import get_settings
 from app.services.composers.editorial_renderer import EditorialRenderer
 from app.services.knowledge_loader import get_knowledge_loader
@@ -80,6 +80,7 @@ def create_app() -> FastAPI:
 
     application.include_router(health.router)
     application.include_router(generation.router)
+    application.include_router(recommendations.router)
 
     return application
 

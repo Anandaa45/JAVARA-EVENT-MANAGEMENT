@@ -34,8 +34,9 @@ router.get("/", async (req, res) => {
         const count = await getPool(req).query(`SELECT COUNT(*)::int AS total FROM events ${where}`, values);
         values.push(limit, offset);
         const result = await getPool(req).query(
-            `SELECT id, name, description, event_date, location, capacity, status, created_at, updated_at
-             FROM events ${where} ORDER BY event_date ASC, id ASC LIMIT $${values.length - 1} OFFSET $${values.length}`,
+            `SELECT e.id, e.name, e.description, e.event_date, e.location, e.capacity, e.status, e.created_at, e.updated_at,
+                    (SELECT COUNT(*)::int FROM participants p WHERE p.event_id = e.id) AS participant_count
+             FROM events e ${where} ORDER BY e.event_date ASC, e.id ASC LIMIT $${values.length - 1} OFFSET $${values.length}`,
             values
         );
         res.json({ status: "success", data: result.rows, pagination: { page, limit, total: count.rows[0].total, total_pages: Math.ceil(count.rows[0].total / limit) } });
@@ -46,6 +47,50 @@ router.get("/", async (req, res) => {
             message: "Event gagal diambil.",
             detail: error.code || error.message,
         });
+    }
+});
+
+router.post("/:id/register", requireAuth, async (req, res) => {
+    if (req.user.role !== "user") return res.status(403).json({ status: "error", message: "Pendaftaran event hanya tersedia untuk client." });
+    const eventId = Number(req.params.id);
+    if (!Number.isSafeInteger(eventId) || eventId < 1) return res.status(400).json({ status: "error", message: "ID event tidak valid." });
+    const db = getPool(req);
+    let client;
+    try {
+        client = await db.connect();
+        await client.query("BEGIN");
+        const eventResult = await client.query(
+            "SELECT id, capacity, status, event_date FROM events WHERE id = $1 FOR UPDATE",
+            [eventId]
+        );
+        const event = eventResult.rows[0];
+        if (!event) {
+            await client.query("ROLLBACK");
+            return res.status(404).json({ status: "error", message: "Event tidak ditemukan." });
+        }
+        if (event.status !== "published" || new Date(event.event_date) <= new Date()) {
+            await client.query("ROLLBACK");
+            return res.status(409).json({ status: "error", message: "Pendaftaran event ini tidak sedang dibuka." });
+        }
+        const countResult = await client.query("SELECT COUNT(*)::int AS total FROM participants WHERE event_id = $1", [event.id]);
+        if (event.capacity > 0 && countResult.rows[0].total >= event.capacity) {
+            await client.query("ROLLBACK");
+            return res.status(409).json({ status: "error", message: "Kuota event sudah penuh." });
+        }
+        const result = await client.query(
+            `INSERT INTO participants (event_id, full_name, email, attendance_status)
+             VALUES ($1, $2, $3, 'registered')
+             RETURNING id, event_id, full_name, email, attendance_status, registered_at`,
+            [event.id, req.user.full_name, req.user.email.trim().toLowerCase()]
+        );
+        await client.query("COMMIT");
+        res.status(201).json({ status: "success", data: result.rows[0] });
+    } catch (error) {
+        if (client) await client.query("ROLLBACK").catch(() => {});
+        const duplicate = error.code === "23505";
+        res.status(duplicate ? 409 : 500).json({ status: "error", message: duplicate ? "Anda sudah terdaftar pada event ini." : "Pendaftaran event gagal." });
+    } finally {
+        client?.release();
     }
 });
 
@@ -69,7 +114,7 @@ router.post("/", requireAuth, requireAdmin, async (req, res) => {
     const errors = validateEvent(req.body);
     if (errors.length) return res.status(400).json({ status: "error", errors });
 
-    const { name, description = null, event_date, location = null, capacity = 0, status = "draft" } = req.body;
+    const { name, description = null, event_date, location = null, capacity = 0, status = "published" } = req.body;
     try {
         const result = await getPool(req).query(
             `INSERT INTO events (name, description, event_date, location, capacity, status)
