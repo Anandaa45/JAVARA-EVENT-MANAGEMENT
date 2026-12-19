@@ -4,9 +4,14 @@ from app.main import app
 from app.core.config import get_settings
 
 @pytest.fixture
-def client():
-    with TestClient(app) as test_client:
-        yield test_client
+def client(monkeypatch):
+    monkeypatch.setenv("AI_SERVICE_API_KEY", "local-test-api-key")
+    get_settings.cache_clear()
+    try:
+        with TestClient(app) as test_client:
+            yield test_client
+    finally:
+        get_settings.cache_clear()
 
 
 @pytest.fixture
@@ -135,7 +140,7 @@ def test_poster_invalid_theme(
 
 
 def test_product_recommendations_with_null_description(client, auth_headers):
-    url = "/api/v1/recommendations/products"
+    url = "/recommend/products"
     payload = {"event_id": "900013", "name": "Es Bunga dan Serai"}
     response = client.post(
         url, headers=auth_headers, json={**payload, "description": None}
@@ -144,9 +149,37 @@ def test_product_recommendations_with_null_description(client, auth_headers):
     assert response.status_code == 200
     body = response.json()
     assert body["source"] == "model"
-    assert [item["product_id"] for item in body["items"]] == ["P019", "P030", "P015"]
-    assert all(item["name"] and item["category"] for item in body["items"])
+    product_ids = [item["product_id"] for item in body["items"]]
+    assert 2 <= len(product_ids) <= 3
+    assert product_ids[:2] == ["JV-tropical-blue", "JV-lemongrass"]
+    assert all(
+        item["product_id"].startswith("JV-") and item["name"] and item["category"]
+        for item in body["items"]
+    )
 
     omitted = client.post(url, headers=auth_headers, json=payload)
     assert omitted.status_code == 200
     assert omitted.json() == body
+
+
+def test_product_recommendations_apply_described_rice_constraints(client, auth_headers):
+    response = client.post(
+        "/recommend/products",
+        headers=auth_headers,
+        json={
+            "event_id": "AR-005",
+            "name": "Tumis Beras Cokelat untuk Dapur Komunitas",
+            "description": (
+                "Gunakan beras cokelat satu varietas. Beras campur dikecualikan. "
+                "Tambahkan minyak kelapa netral dan kecap asin kedelai untuk bumbu."
+            ),
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json()["source"] == "model"
+    assert [item["product_id"] for item in response.json()["items"]] == [
+        "JV-menthik-susu-brown-rice",
+        "JV-kecap-asin-kedelai",
+        "JV-organic-coconut-cooking-oil",
+    ]

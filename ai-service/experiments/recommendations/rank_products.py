@@ -3,6 +3,7 @@ import json
 import math
 import re
 from collections import Counter
+from collections.abc import Mapping, Set
 from dataclasses import dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -77,7 +78,7 @@ class ProductRanker:
         ranker.product_vectors = payload["product_vectors"]
         return ranker
 
-    def _unit_vector(self, counts: Counter[str]) -> dict[str, float]:
+    def _unit_vector(self, counts: Mapping[str, float]) -> dict[str, float]:
         weights = {
             term: count * self.idf[term]
             for term, count in counts.items()
@@ -86,15 +87,42 @@ class ProductRanker:
         norm = math.sqrt(sum(weight ** 2 for weight in weights.values()))
         return {term: weight / norm for term, weight in weights.items()} if norm else {}
 
-    def rank(self, name: str, description: str | None = None) -> list[Recommendation]:
-        query = self._unit_vector(term_counts(build_event_text(name, description)))
+    def rank(
+        self,
+        name: str,
+        description: str | None = None,
+        *,
+        excluded_product_ids: Set[str] = frozenset(),
+    ) -> list[Recommendation]:
+        return self.rank_candidates(
+            name, description, excluded_product_ids=excluded_product_ids
+        )[:3]
+
+    def rank_candidates(
+        self,
+        name: str,
+        description: str | None = None,
+        *,
+        excluded_product_ids: Set[str] = frozenset(),
+        query_term_multipliers: Mapping[str, float] | None = None,
+    ) -> list[Recommendation]:
+        counts = term_counts(build_event_text(name, description))
+        query_counts: Mapping[str, float] = counts
+        if query_term_multipliers:
+            query_counts = {
+                term: count * query_term_multipliers.get(term, 1.0)
+                for term, count in counts.items()
+            }
+        query = self._unit_vector(query_counts)
         matches = []
         for product_id, vector in self.product_vectors.items():
+            if product_id in excluded_product_ids:
+                continue
             score = sum(weight * vector.get(term, 0.0) for term, weight in query.items())
             if score > 0:
                 matches.append(Recommendation(product_id, self.product_names[product_id], score))
 
-        return sorted(matches, key=lambda result: (-result.score, result.product_id))[:3]
+        return sorted(matches, key=lambda result: (-result.score, result.product_id))
 
 
 def fit_catalog_ranker() -> ProductRanker:

@@ -31,7 +31,6 @@ async def lifespan(app: FastAPI):
             "AI_SERVICE_API_KEY must be configured."
         )
 
-    # Validate local poster assets before serving requests.
     TemplateManager().validate_assets()
     EditorialRenderer().validate_assets()
     get_knowledge_loader().load()
