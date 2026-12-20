@@ -7,7 +7,7 @@ from app.services.product_recommender import ProductRecommender, get_product_rec
 
 
 router = APIRouter(
-    prefix="/api/v1/recommendations",
+    prefix="/recommend",
     tags=["Recommendations"],
     dependencies=[Depends(verify_api_key)],
     responses={

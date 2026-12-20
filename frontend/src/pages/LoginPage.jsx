@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Eye, EyeOff, Leaf, ArrowLeft } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
+import ThemeToggle from "../components/ThemeToggle.jsx";
 import "./LoginPage.css";
 import { apiUrl } from "../lib/api.js";
 
@@ -48,6 +49,7 @@ function LoginPage() {
 
   return (
     <div className="login-container">
+      <ThemeToggle className="theme-toggle-floating" />
       <div className="login-brand">
         <Leaf size={32} />
         <h1>JAVARA</h1>

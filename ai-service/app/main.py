@@ -31,7 +31,6 @@ async def lifespan(app: FastAPI):
             "AI_SERVICE_API_KEY must be configured."
         )
 
-    # Validate the local assets and brand data before serving requests.
     TemplateManager().validate_assets()
     EditorialRenderer().validate_assets()
     get_knowledge_loader().load()
@@ -54,8 +53,8 @@ def create_app() -> FastAPI:
     application = FastAPI(
         title="JAVARA AI Service",
         description=(
-            "REST API for JAVARA event caption "
-            "and poster generation."
+            "REST API for JAVARA event caption and poster generation "
+            "and product recommendations."
         ),
         version=APP_VERSION,
         lifespan=lifespan,

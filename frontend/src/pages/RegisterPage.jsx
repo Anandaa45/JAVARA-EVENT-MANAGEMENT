@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Leaf, Eye, EyeOff } from "lucide-react";
+import ThemeToggle from "../components/ThemeToggle.jsx";
 import "./RegisterPage.css";
 import { apiUrl } from "../lib/api.js";
 
@@ -52,6 +53,7 @@ function RegisterPage() {
 
   return (
     <div className="register-page">
+      <ThemeToggle className="theme-toggle-floating" />
       <div className="register-container">
 
         <div className="register-brand">

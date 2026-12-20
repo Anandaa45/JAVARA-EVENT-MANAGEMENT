@@ -71,104 +71,22 @@ Poster V2 memakai fotografi editorial full-bleed, tipografi dan logo JAVARA, gra
 
 Gemini menentukan subjek visual berdasarkan data event. Cloudflare FLUX membuat satu background untuk Single Post atau dua background untuk Carousel. Timeline memakai kembali foto Hero Cover Carousel. Pillow merender teks dan detail event dari payload yang divalidasi.
 
-Poster V1 tetap tersedia melalui `/generate/poster/v1` dengan ilustrasi botani, pilihan tema lama, dan output **1080 × 1440**.
+Poster V1 tetap tersedia melalui `/generate/poster/v1` dengan ilustrasi botani, pilihan tema lama, dan output 1080 × 1440
 
 ### 5.3. Self-built AI Model
-Model AI yang akan dikembangkan dan dilatih menggunakan
-dataset yang relevan dengan kebutuhan sistem.
-
-Penentuan jenis model, dataset, preprocessing, metode
-pelatihan, dan evaluasi akan dilakukan pada tahap modeling.
+Model rekomendasi produk merangking hingga tiga produk untuk setiap event
+menggunakan TF-IDF dan cosine similarity. Konfigurasi final B menggunakan
+nama event dan deskripsi jika tersedia pada data yang dikirim oleh website.
 
 ### 5.4. REST API
-GET  `/health` Status service 
-POST `/generate/caption` Caption dalam JSON 
-POST `/generate/poster` Single Post V2, satu PNG **1080 × 1350** 
-POST `/generate/carousel` Carousel V2, tiga PNG **1080 × 1350** 
-POST `/generate/poster/v1` Poster V1, satu PNG **1080 × 1440** 
+Layanan REST API dirancang untuk menghubungkan AI Service
+dengan backend utama sistem Event Management JAVARA.
 
-Backend Full-stack meneruskan JSON dari form admin ke AI Service. Untuk `POST /generate/*`, kirim `Content-Type: application/json` dan header `X-API-Key` berisi nilai `AI_SERVICE_API_KEY`. Simpan key di backend. Base URL lokalnya `http://127.0.0.1:8000` jika kedua service berjalan pada host yang sama.
-
-#### Request Single Post V2
-`event_name` dan `description` wajib diisi. `description` dipakai sebagai konteks visual. Data yang tampil di Hero Cover berasal dari judul event, tanggal, jam, lokasi, kegiatan, harga, kontak, dan tautan pendaftaran yang dikirim.
-
-```json
-{
-  "event_name": "Jamuan Puan Rimba",
-  "description": "Perayaan warisan pangan Nusantara melalui produk lokal dan jamuan rempah.",
-  "event_date": "2026-12-20",
-  "event_time": "Mulai 10.00 WIB",
-  "location": "Javara Culture Jakarta",
-  "activities": ["Pop-up Market", "Exclusive Dining"],
-  "contact": "Tim JAVARA",
-  "registration_url": "https://example.com/jamuan-puan-rimba"
-}
-```
-
-Schema Single Post dan V1 memakai [PosterRequest](app/schemas/poster.py). Tema V2 selalu `dark_editorial`. Field request `theme` tetap diterima untuk kompatibilitas. Untuk pilihan `auto`, `heritage_beige`, `forest_harvest`, `golden_heritage`, atau `tropical_culture`, gunakan endpoint V1.
-
-#### Request Carousel V2
-Carousel memakai field event yang sama untuk Hero Cover. Tambahkan `timeline` untuk jadwal terstruktur dan `featured_event` untuk detail kegiatan unggulan. Contoh berikut menggunakan data uji.
-
-```json
-{
-  "event_name": "Jamuan Puan Rimba",
-  "description": "Perayaan warisan pangan Nusantara melalui produk lokal dan jamuan rempah.",
-  "event_date": "2026-12-20",
-  "event_time": "20–21 Desember 2026 • Mulai 10.00 WIB",
-  "location": "Javara Culture Jakarta",
-  "activities": ["Pop-up Market", "Exclusive Dining"],
-  "contact": "Tim JAVARA",
-  "registration_url": "https://example.com/jamuan-puan-rimba",
-  "activity_title": "Exclusive Dining",
-  "timeline": {
-    "days": [
-      {
-        "date": "2026-12-20",
-        "sessions": [
-          {
-            "title": "Pop-up Market",
-            "time": "10.00–13.00 WIB",
-            "description": "Pameran produk pangan dan kerajinan lokal."
-          }
-        ]
-      },
-      {
-        "date": "2026-12-21",
-        "sessions": [
-          {
-            "title": "Exclusive Dining",
-            "time": "19.00–21.00 WIB",
-            "description": "Jamuan malam dengan hidangan lokal dan rempah hasil hutan."
-          }
-        ]
-      }
-    ]
-  },
-  "featured_event": {
-    "title": "Exclusive Dining",
-    "event_type": "exclusive_dining",
-    "subtitle": "Jamuan Warisan Pangan Nusantara",
-    "description": "Jamuan yang memperkenalkan rempah hasil hutan melalui hidangan pangan lokal.",
-    "speakers": ["Tim Kuliner JAVARA"],
-    "event_date": "21 Desember 2026",
-    "event_time": "19.00–21.00 WIB",
-    "location": "Javara Culture Jakarta",
-    "price": "Rp350.000/pax",
-    "contact": "Tim Reservasi JAVARA",
-    "additional_information": "Registrasi dibuka pukul 18.30 WIB."
-  }
-}
-```
-
-#### Respons, preview, dan error
-Respons sukses memiliki `success: true` dan `data.generation_id`. Single Post dan V1 mengembalikan gambar di `data.image_base64`. Carousel mengembalikan `data.total_slides: 3` dan `data.slides[]`.
-
-Setiap gambar menyertakan `width`, `height`, dan `mime_type: "image/png"`. Base64 dikirim sebagai string mentah. Untuk preview browser, tambahkan awalan `data:image/png;base64,`. Untuk unduhan PNG, decode string Base64 ke byte. Lihat [schema respons V2](app/schemas/poster_v2_response.py).
-
-Respons gagal memiliki `success: false` dan `error.code` serta `error.message`. Tangani `401` untuk API key, `422` untuk input, `429` untuk service sibuk atau kuota provider, dan `502`–`504` untuk kegagalan provider atau konfigurasi. Selama request berlangsung, tampilkan status proses dan cegah pengiriman ganda.
-
-Untuk verifikasi Full-stack, uji form admin sampai preview dan unduhan untuk Single Post, Carousel satu hari, dan Carousel beberapa hari. Cocokkan jam dan deskripsi tiap sesi, detail Featured Event, urutan slide, resolusi, dan bentuk error ketika pilihan Featured Event tidak ada.
+Endpoint yang direncanakan:
+- GET : /health (Memeriksa status layanan ai)
+- POST: /generate/caption (Menghasilkan caption untuk konten instagram)
+- POST: /generate/poster (Menghasilkan poster untuk konten instagram)
+- POST: /recommend/products (Menghasilkan rekomendasi produk pada suatu event)
 
 ## 6. Arsitektur Sistem
 Arsitektur yang direncanakan menggunakan pendekatan
@@ -446,8 +364,178 @@ Evaluasi Generative AI mencakup:
 - Token usage.
 - Kualitas visual poster.
 
-Hasil evaluasi akan didokumentasikan setelah proses
-eksperimen dan pengujian selesai.
+### 14.1. Evaluasi rekomendasi produk
+
+[`products.csv`](data/recommendations/products.csv) berisi 99 produk dan
+varian dari 14 kategori JAVARA. Kolom `source_url` memuat halaman sumber
+setiap produk. ID berawalan `JV-` menghubungkan produk dengan label evaluasi.
+Lima tambahan mencakup mocaf, pati sagu, serai, tepung beras, dan kacang hijau.
+Tepung beras dan kacang hijau tercantum sebagai item berkemasan dalam promo
+2021. [Katalog JAVARA](https://javara.co.id/products/) ·
+[Catatan promo](https://javara.co.id/special-offer/hampers-keranjang-pangan-sehat-alami/)
+
+Evaluasi tetap memakai [30 event sintetis](data/recommendations/events.csv)
+dengan [10 event dev dan 20 event test](data/recommendations/event_splits.csv).
+[`relevance.csv`](data/recommendations/relevance.csv) berisi 141 pasangan
+positif. Delapan keputusan review ditandai `reviewed`. Sebanyak 133 pasangan
+berstatus `draft`, termasuk 23 usulan untuk lima produk tambahan (9 di dev,
+14 di test). Kolom `coverage_note` pada usulan awal merekam cakupan katalog
+saat draf dibuat. Konfigurasi A memakai nama event dan konfigurasi B
+menambahkan deskripsi jika tersedia.
+
+Precision@3 dihitung dengan membagi jumlah produk berlabel relevan dalam
+top 3 dengan tiga untuk tiap event, lalu mengambil rata-ratanya. Slot kosong
+dan pasangan yang belum punya label positif menyumbang nol pada perhitungan.
+
+**Baseline dev dengan katalog 99 produk.** Pada 10 event dev, konfigurasi B
+memperoleh **36,67% (11/30)** dengan bobot TF-IDF dihitung ulang dari katalog
+aktif dan aturan ranking yang sama. Dari produk tambahan, kacang hijau
+mendapat poin pada event bubur dan mocaf mendapat poin pada event biskuit
+umbi. Ulangi baseline dari folder `ai-service` dengan
+`python -m experiments.recommendations.evaluate dev`.
+
+**Eksperimen padanan Indonesia–Inggris.** Dengan katalog, label, dan 10 event
+dev yang sama, pemetaan istilah pada teks produk dan query menghasilkan
+Precision@3 B **33,33% (10/30)**, dibandingkan baseline **36,67% (11/30)**.
+Pada event *Biskuit Berbasis Umbi* (`900007`), gula batu kelapa masuk top 3
+dan menggeser minyak kelapa yang berlabel relevan. Sembilan event lain
+memiliki jumlah kecocokan yang sama. Baseline tetap menjadi acuan.
+Ulangi eksperimen dari folder `ai-service` dengan
+`python -m experiments.recommendations.evaluate_bilingual_dev`.
+
+**Eksperimen frasa tanpa bumbu.** Aturan menghapus frasa negasi bumbu atau
+rempah dari query dan mengecualikan produk yang termasuk bumbu, saus, atau
+garam sebelum mengambil top 3. TF-IDF tetap dihitung dari 99 produk.
+Precision@3 B tetap **36,67% (11/30)** pada 10 event dev. Aturan hanya aktif
+untuk event `900001`, yang tetap mendapat **0/3**. Paket garam keluar dari
+top 3 dan ketan putih masuk, sementara teh oolong masih muncul.
+Ulangi eksperimen dari folder `ai-service` dengan
+`python -m experiments.recommendations.evaluate_negation_dev`.
+
+**Eksperimen bobot field produk.** Setiap field diuji pada bobot 0,5× dan
+2× sementara tiga field lain tetap 1×. Satu varian tambahan memberi bobot
+2× pada nama dan tag sekaligus. Katalog, IDF, label, dan query B sama
+untuk seluruh varian pada 10 event dev.
+
+| Field yang diubah | Bobot 0,5×     | Bobot 2×
+| Nama              | 36,67% (11/30) | 30,00% (9/30)
+| Kategori          | 36,67% (11/30) | 33,33% (10/30)
+| Tag               | 30,00% (9/30)  | 36,67% (11/30)
+| Deskripsi         | 36,67% (11/30) | 33,33% (10/30)
+
+Nama dan tag 2× menghasilkan **36,67% (11/30)**. Pada varian ini,
+*Minuman Biru Dingin* (`900009`) naik dari 2/3 ke 3/3 dan *Biskuit
+Berbasis Umbi* (`900007`) turun dari 2/3 ke 1/3. Bobot seragam 1×
+tetap menjadi baseline karena skor terbaik di dev masih **36,67%**.
+Ulangi eksperimen dari folder `ai-service` dengan
+`python -m experiments.recommendations.evaluate_product_weights_dev`.
+
+**Eksperimen tag kegunaan terverifikasi.** Tag untuk 11 produk ditambahkan
+hanya pada salinan katalog di memori, dengan rujukan ke deskripsi produk
+dan resep resmi. Contohnya, resep putu mayang mendukung tag kudapan kukus
+untuk tepung beras dan pati sagu. Resep dimsum mendukung kegunaan itu untuk
+mocaf. [Resep putu mayang JAVARA](https://javara.co.id/resep-putu-mayang-jajanan-pasar-manis-dan-lembut/) ·
+[Resep dimsum JAVARA](https://javara.co.id/resep-dimsum-gluten-free-ayam-udang-jamur-cocok-untuk-menu-camilan-sore-hari/)
+
+| B pada katalog 99 produk | Precision@3 dev | Event 0/3 |
+| Baseline                 | 36,67% (11/30)  | 5 dari 10 |
+| Dengan tag kegunaan      | 70,00% (21/30)  | 0 dari 10 |
+
+Semua tambahan poin berasal dari lima event yang sebelumnya mendapat 0/3.
+Lima event lain mempertahankan jumlah produk relevan di top 3. Tag dipilih
+setelah audit dev, sehingga angka ini merupakan hasil pengembangan pada
+split tersebut. Ulangi eksperimen dari folder `ai-service` dengan
+`python -m experiments.recommendations.evaluate_usage_tags_dev`.
+
+**Eksperimen dorongan kategori dan peran bahan.** Baseline tahap ini adalah
+B dengan tag kegunaan. Di antara kandidat dengan skor cosine positif,
+kecocokan kategori mengalikan skor dengan 1,25 dan kecocokan peran bahan
+mengalikan skor dengan 1,50. Semua varian memakai 99 produk dan 10 event
+dev yang sama. Tabel ini memakai label sebelum review tiga pasangan dev.
+
+| Varian B di dev                         | Precision@3    | Event 0/3 |
+| Tag kegunaan                            | 70,00% (21/30) | 0 dari 10 |
+| Tag kegunaan + kategori                 | 70,00% (21/30) | 0 dari 10 |
+| Tag kegunaan + peran bahan              | 76,67% (23/30) | 0 dari 10 |
+| Tag kegunaan + kategori dan peran bahan | 73,33% (22/30) | 0 dari 10 |
+
+Dorongan peran mengangkat kunyit pada *Tumpeng Rumahan* dan serai pada
+*Minuman Biru Dingin*. Saat bonus kategori ikut aktif, bonus kategori beras
+menggeser kembali kunyit dari top 3 tumpeng. Ulangi eksperimen dari folder
+`ai-service` dengan `python -m experiments.recommendations.evaluate_category_roles_dev`.
+Perintah ini membaca label terbaru.
+
+**Eksperimen bobot kata umum.** Baseline tahap ini memakai tag kegunaan
+dan dorongan peran bahan. Bobot query diturunkan ke 0,25× untuk kata
+fungsi seperti `dan`, `yang`, dan `untuk`, untuk kata konteks umum
+seperti `tiga`, `dapur`, dan `aroma`, serta untuk gabungan kedua
+kelompok. Ketiga varian tetap memperoleh **76,67% (23/30)** pada 10 event
+dev, dengan **0 event mendapat 0/3**. Kunyit naik dari posisi tiga ke
+posisi dua pada *Tumpeng Rumahan* saat bobot kata fungsi dikurangi.
+Produk yang masuk top 3 tetap sama. Ulangi eksperimen dari folder
+`ai-service` dengan `python -m experiments.recommendations.evaluate_common_words_dev`.
+
+**Review label dev dengan ranking tetap.** Pati sagu Papua untuk *Kudapan
+Kukus Pasar Pagi* serta pala dan kemukus untuk *Pengenalan Bumbu Dapur*
+ditambahkan sebagai pasangan positif berstatus `reviewed`. Dengan katalog
+99 produk dan ranking tag kegunaan + dorongan peran bahan yang sama,
+Precision@3 B naik dari **76,67% (23/30)** ke **86,67% (26/30)** pada
+10 event dev. Tambahan tiga poin berasal dari review label.
+
+**Eksperimen kecocokan bahan dan pemanis.** Pada katalog 99 produk dengan
+label dev yang sama, filter warna ketan dan jenis paket saja tetap mendapat
+**86,67% (26/30)**. Mengisi peran pemanis nira pada *Semangkuk Bubur Nusantara*
+mengangkat sirup aren dan menaikkan skor ke **90,00% (27/30)**. Memprioritaskan
+gula kristal halus untuk adonan biskuit beraroma karamel juga mengisi slot
+pemanis pada *Biskuit Berbasis Umbi*. Hasil akhirnya **93,33% (28/30)**,
+dengan kedua event naik dari 2/3 ke 3/3. Ranking delapan event dev lainnya
+tetap sama. Ulangi eksperimen dari folder `ai-service` dengan
+`python -m experiments.recommendations.evaluate_ingredient_fit_dev`.
+
+**Eksperimen batasan eksplisit.** Di atas varian B terbaik, filter kandidat
+mengecualikan produk bertag kedelai atau gula cetak saat larangannya
+terdeteksi. Saat event meminta pemanis cair, filter mempertahankan produk
+kategori pemanis yang bertag sirup. Precision@3 pada 10 event dev tetap
+**93,33% (28/30)** dengan katalog 99 produk. Syarat pemanis cair aktif
+pada *Minuman Biru Dingin* dan menyaring tujuh kandidat di luar top 3.
+Larangan kedelai dan gula cetak diuji dengan contoh query terpisah
+karena keduanya tidak muncul di dev. Ulangi eksperimen dari folder
+`ai-service` dengan `python -m experiments.recommendations.evaluate_explicit_constraints_dev`.
+
+Tabel berikut merekam benchmark ketika katalog berisi 94 produk dan label
+masih memakai 110 pasangan draf.
+
+| Kelompok             | Event | A · Nama       | B · Nama + deskripsi |
+| Dev                  | 10    | 20,00% (6/30)  | 30,00% (9/30)        |
+| Test                 | 20    | 28,33% (17/60) | 43,33% (26/60)       |
+| Test dengan deskripsi| 14    | 21,43% (9/42)  | 42,86% (18/42)       |
+| Test tanpa deskripsi | 6     | 44,44% (8/18)  | 44,44% (8/18)        |
+
+B tetap menjadi konfigurasi model berdasarkan skor dev. Pada benchmark
+sebelumnya, dengan 30 produk dan label sintetis, skor test A adalah 58,33%
+dan skor test B adalah 78,33%. Katalog dan label yang berbeda membatasi
+perbandingan langsung.
+
+Artefak aktif [`tfidf_b.json`](artifacts/recommendations/tfidf_b.json) masih
+berasal dari katalog 94 produk. Dengan ranking dari artefak yang sama, lima
+label hasil review menghasilkan Precision@3 test 51,67% (31/60). Perubahan
+skor ini berasal dari review label. API akan memakai lima produk tambahan
+setelah artefak baru diekspor.
+
+Jalankan perintah berikut dari folder `ai-service` pada tahap pelatihan ulang.
+
+```powershell
+python -m experiments.recommendations.evaluate test --export-model
+```
+
+Gunakan artefak langsung untuk inferensi lokal.
+
+```python
+from experiments.recommendations.rank_products import ProductRanker
+
+ranker = ProductRanker.load_model_b()
+recommendations = ranker.rank("Mencicipi Nasi dari Tiga Biji", description=None)
+```
 
 ## 14. Keamanan
 - API key disimpan melalui environment variable.
@@ -468,8 +556,8 @@ eksperimen dan pengujian selesai.
 - Hasil generation dapat berbeda pada setiap request.
 - Validasi struktur output tidak menjamin seluruh
   informasi yang dihasilkan benar secara faktual.
-- Model AI yang dilatih sendiri belum diimplementasikan.
-- Layout Carousel memiliki kapasitas tetap per slide. Tinjau teks, gambar, dan detail kegiatan sebelum publikasi.
+- Evaluasi rekomendasi menggunakan event sintetis dan label relevansi berstatus draf.
+- REST API dan deployment belum diselesaikan.
 
 ## 16. Referensi
 - JAVARA Official Website
