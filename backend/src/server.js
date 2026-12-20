@@ -19,7 +19,7 @@ const app = express();
 
 const PORT = Number(process.env.PORT) || 5001;
 
-// Konfigurasi CORS
+// CORS
 const allowedOrigins = (
     process.env.CORS_ORIGIN ||
     "http://localhost:5173,http://127.0.0.1:5173"
@@ -28,45 +28,74 @@ const allowedOrigins = (
     .map((origin) => origin.trim().replace(/\/$/, ""))
     .filter(Boolean);
 
-// Koneksi PostgreSQL
+// Database configuration
 const databaseUrl = process.env.DATABASE_URL;
 
 if (process.env.VERCEL && !databaseUrl) {
-    throw new Error("DATABASE_URL wajib diatur pada environment Vercel.");
+    throw new Error(
+        "DATABASE_URL wajib diatur pada environment Vercel."
+    );
 }
 
-const databaseHost = databaseUrl
-    ? new URL(databaseUrl).hostname
-    : process.env.DB_HOST || "localhost";
+let databaseHost = process.env.DB_HOST || "localhost";
+let databasePort = Number(process.env.DB_PORT) || 5432;
+let databaseName = process.env.DB_NAME || "javara_db";
+let sslMode = "not specified";
 
-// Keep the function-local pool small when using the remote Neon URL.
+if (databaseUrl) {
+    try {
+        const parsedUrl = new URL(databaseUrl);
 
+        databaseHost = parsedUrl.hostname;
+        databasePort = Number(parsedUrl.port) || 5432;
+        databaseName = parsedUrl.pathname.replace("/", "");
+        sslMode = parsedUrl.searchParams.get("sslmode") || "not specified";
+    } catch (error) {
+        throw new Error("Format DATABASE_URL tidak valid.");
+    }
+}
+
+// PostgreSQL Pool
 const pool = new Pool(
     databaseUrl
         ? {
             connectionString: databaseUrl,
             max: 1,
             idleTimeoutMillis: 30000,
-            connectionTimeoutMillis: 10000,
+            connectionTimeoutMillis: 15000,
         }
         : {
-            host: process.env.DB_HOST || "localhost",
-            port: Number(process.env.DB_PORT) || 5432,
+            host: databaseHost,
+            port: databasePort,
             user: process.env.DB_USER || "postgres",
             password: process.env.DB_PASSWORD || "postgres",
-            database: process.env.DB_NAME || "javara_db",
+            database: databaseName,
             max: 5,
             idleTimeoutMillis: 30000,
-            connectionTimeoutMillis: 10000,
+            connectionTimeoutMillis: 15000,
         }
 );
 
-// Menangani error koneksi pool
+// Database connection diagnostics
+function logDatabaseError(error, context) {
+    console.error("DATABASE CONNECTION DIAGNOSTIC:", {
+        context,
+        code: error.code || null,
+        message: error.message || null,
+        address: error.address || null,
+        port: error.port || null,
+        syscall: error.syscall || null,
+        hostname: databaseHost,
+        configuredPort: databasePort,
+        database: databaseName,
+        sslMode,
+        databaseUrlConfigured: Boolean(databaseUrl),
+    });
+}
+
+// Pool error handler
 pool.on("error", (error) => {
-    console.error(
-        "Unexpected PostgreSQL pool error:",
-        error.code || error.message
-    );
+    logDatabaseError(error, "Unexpected PostgreSQL pool error");
 });
 
 // Middleware
@@ -74,7 +103,6 @@ app.use(helmet());
 
 app.use(cors({
     origin(origin, callback) {
-        // Mengizinkan request tanpa Origin, misalnya health check.
         if (!origin) {
             return callback(null, true);
         }
@@ -93,7 +121,7 @@ app.use(cors({
 
 app.use(express.json({ limit: "1mb" }));
 
-// Database tersedia melalui app.locals.db
+// Database available through app.locals.db
 app.locals.db = pool;
 
 // Root endpoint
@@ -104,7 +132,7 @@ app.get("/", (req, res) => {
     });
 });
 
-// Health check server
+// Server health check
 app.get("/api/health", (req, res) => {
     res.json({
         status: "success",
@@ -112,7 +140,7 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-// Health check database
+// Database health check
 app.get("/api/health/db", async (req, res) => {
     try {
         await pool.query("SELECT 1");
@@ -122,10 +150,7 @@ app.get("/api/health/db", async (req, res) => {
             database: "connected",
         });
     } catch (error) {
-        console.error(
-            `Database health check failed (host=${databaseHost}):`,
-            error.code || error.message
-        );
+        logDatabaseError(error, "Database health check failed");
 
         res.status(503).json({
             status: "error",
@@ -145,7 +170,7 @@ app.use("/api/ai-content", aiContentRouter);
 app.use("/api/users", usersRouter);
 app.use("/api/recommendations", recommendationsRouter);
 
-// Route tidak ditemukan
+// 404 handler
 app.use((req, res) => {
     res.status(404).json({
         status: "error",
@@ -154,7 +179,7 @@ app.use((req, res) => {
     });
 });
 
-// Error handler
+// Global error handler
 app.use((error, req, res, next) => {
     console.error("API error:", error.message);
 
@@ -177,5 +202,5 @@ if (require.main === module) {
     });
 }
 
-// Export untuk Vercel
+// Vercel export
 module.exports = app;
