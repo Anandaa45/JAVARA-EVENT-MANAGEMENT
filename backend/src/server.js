@@ -31,6 +31,14 @@ const allowedOrigins = (
 // Koneksi PostgreSQL
 const databaseUrl = process.env.DATABASE_URL;
 
+if (process.env.VERCEL && !databaseUrl) {
+    throw new Error("DATABASE_URL wajib diatur pada environment Vercel.");
+}
+
+const databaseHost = databaseUrl
+    ? new URL(databaseUrl).hostname
+    : process.env.DB_HOST || "localhost";
+
 // Keep the function-local pool small when using the remote Neon URL.
 
 const pool = new Pool(
@@ -115,7 +123,7 @@ app.get("/api/health/db", async (req, res) => {
         });
     } catch (error) {
         console.error(
-            "Database health check failed:",
+            `Database health check failed (host=${databaseHost}):`,
             error.code || error.message
         );
 
