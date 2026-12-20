@@ -23,13 +23,63 @@ const PORT = Number(process.env.PORT) || 5001;
 // CORS CONFIGURATION
 // ==========================================
 
-const allowedOrigins = (
-    process.env.CORS_ORIGIN ||
-    "http://localhost:5173,http://127.0.0.1:5173"
+const defaultAllowedOrigins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://javaraeventmanagement.vercel.app"
+];
+
+const environmentOrigins = (
+    process.env.CORS_ORIGIN || ""
 )
     .split(",")
     .map((origin) => origin.trim().replace(/\/$/, ""))
     .filter(Boolean);
+
+const allowedOrigins = [
+    ...new Set([
+        ...defaultAllowedOrigins,
+        ...environmentOrigins
+    ])
+];
+
+console.log("[CORS] Allowed origins:", allowedOrigins);
+
+const corsOptions = {
+    origin(origin, callback) {
+        if (!origin) {
+            return callback(null, true);
+        }
+
+        const normalizedOrigin = origin.replace(/\/$/, "");
+
+        if (allowedOrigins.includes(normalizedOrigin)) {
+            return callback(null, true);
+        }
+
+        console.error("[CORS BLOCKED]", normalizedOrigin);
+
+        return callback(null, false);
+    },
+
+    credentials: true,
+
+    methods: [
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+    ],
+
+    allowedHeaders: [
+        "Content-Type",
+        "Authorization"
+    ],
+
+    optionsSuccessStatus: 204
+};
 
 // ==========================================
 // DATABASE CONFIGURATION
@@ -55,6 +105,7 @@ if (databaseUrl) {
         databaseHost = parsedUrl.hostname;
         databasePort = Number(parsedUrl.port) || 5432;
         databaseName = parsedUrl.pathname.replace("/", "");
+
         sslMode =
             parsedUrl.searchParams.get("sslmode") || "not specified";
 
@@ -74,7 +125,7 @@ const pool = new Pool(
             max: 1,
             idleTimeoutMillis: 30000,
             connectionTimeoutMillis: 20000,
-            keepAlive: true,
+            keepAlive: true
         }
         : {
             host: databaseHost,
@@ -85,7 +136,7 @@ const pool = new Pool(
             max: 5,
             idleTimeoutMillis: 30000,
             connectionTimeoutMillis: 20000,
-            keepAlive: true,
+            keepAlive: true
         }
 );
 
@@ -106,17 +157,15 @@ function logDatabaseError(error, context) {
         database: databaseName,
         sslMode,
         databaseUrlConfigured: Boolean(databaseUrl),
-        timestamp: new Date().toISOString(),
+        timestamp: new Date().toISOString()
     };
 
-    // Log as one searchable string in Vercel Runtime Logs.
     console.error(
         "[DATABASE CONNECTION DIAGNOSTIC] " +
         JSON.stringify(diagnostic)
     );
 }
 
-// Handle unexpected PostgreSQL pool errors.
 pool.on("error", (error) => {
     logDatabaseError(
         error,
@@ -128,28 +177,13 @@ pool.on("error", (error) => {
 // MIDDLEWARE
 // ==========================================
 
+// CORS must run before other middleware.
+app.use(cors(corsOptions));
+
+// Helmet after CORS.
 app.use(helmet());
 
-app.use(
-    cors({
-        origin(origin, callback) {
-            if (!origin) {
-                return callback(null, true);
-            }
-
-            const normalizedOrigin = origin.replace(/\/$/, "");
-
-            if (allowedOrigins.includes(normalizedOrigin)) {
-                return callback(null, true);
-            }
-
-            return callback(
-                new Error("Origin tidak diizinkan oleh CORS.")
-            );
-        },
-    })
-);
-
+// JSON request parser.
 app.use(express.json({ limit: "1mb" }));
 
 // Make database available to all route handlers.
@@ -162,7 +196,7 @@ app.locals.db = pool;
 app.get("/", (req, res) => {
     res.json({
         status: "success",
-        message: "JAVARA Backend API is running!",
+        message: "JAVARA Backend API is running!"
     });
 });
 
@@ -171,9 +205,9 @@ app.get("/", (req, res) => {
 // ==========================================
 
 app.get("/api/health", (req, res) => {
-    res.json({
+    res.status(200).json({
         status: "success",
-        message: "JAVARA Backend is running!",
+        message: "JAVARA Backend is running!"
     });
 });
 
@@ -183,16 +217,17 @@ app.get("/api/health", (req, res) => {
 
 app.get("/api/health/db", async (req, res) => {
     try {
-        const result = await pool.query("SELECT NOW() AS server_time");
+        const result = await pool.query(
+            "SELECT NOW() AS server_time"
+        );
 
         res.status(200).json({
             status: "success",
             database: "connected",
-            serverTime: result.rows[0].server_time,
+            serverTime: result.rows[0].server_time
         });
 
     } catch (error) {
-        // Print the actual PostgreSQL error to Vercel logs.
         logDatabaseError(
             error,
             "Database health check failed"
@@ -202,7 +237,7 @@ app.get("/api/health/db", async (req, res) => {
             status: "error",
             database: "unavailable",
             code: error.code || "UNKNOWN",
-            message: "PostgreSQL belum dapat diakses.",
+            message: "PostgreSQL belum dapat diakses."
         });
     }
 });
@@ -228,7 +263,7 @@ app.use((req, res) => {
     res.status(404).json({
         status: "error",
         message: "Endpoint API tidak ditemukan.",
-        path: req.originalUrl,
+        path: req.originalUrl
     });
 });
 
@@ -245,7 +280,7 @@ app.use((error, req, res, next) => {
 
     res.status(500).json({
         status: "error",
-        message: "Terjadi kesalahan pada server.",
+        message: "Terjadi kesalahan pada server."
     });
 });
 
