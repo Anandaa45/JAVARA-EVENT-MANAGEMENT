@@ -88,3 +88,5 @@ frontend/    React + Vite
 backend/     Express API + PostgreSQL
 ai-service/  FastAPI untuk generasi caption dan poster
 ```
+
+<!-- Trigger fresh Vercel deployment -->
