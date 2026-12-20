@@ -1,10 +1,11 @@
 google-genai
 python-dotenv
 pydantic
+typing-extensions>=4.10
 pydantic-settings
 fastapi
 uvicorn
 httpx
 pillow
-pytest
+pytest<9
 ipykernel

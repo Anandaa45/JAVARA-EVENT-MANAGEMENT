@@ -1,5 +1,5 @@
 # JAVARA AI Service
-![Python](https://img.shields.io/badge/Python-3.11-blue)
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Framework-009688)
 ![Gemini](https://img.shields.io/badge/Google-Gemini-4285F4)
 ![Version](https://img.shields.io/badge/Version-0.1.0-orange)
@@ -101,7 +101,7 @@ Backend utama bertanggung jawab terhadap pengelolaan data
 event, autentikasi pengguna, dan komunikasi dengan frontend.
 
 ## 7. Teknologi yang Digunakan
-Python 3.11 
+Python 3.10 or newer
 Google Gemini API 
 Google GenAI SDK 
 Pydantic 
@@ -143,7 +143,6 @@ JAVARA-AI-SERVICE/
 |-- experiments/
 |   |-- brand_knowledge/
 |   |-- gemini/
-|   `-- check_environment.py
 |
 |-- tests/
 |-- outputs/

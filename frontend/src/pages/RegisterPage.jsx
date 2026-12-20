@@ -41,10 +41,14 @@ function RegisterPage() {
 
     try {
       const response = await fetch(apiUrl("/api/auth/register"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ full_name: formData.fullName, email: formData.email, password: formData.password }) });
-      const payload = await response.json();
+      const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.message || "Registrasi gagal.");
       navigate("/login");
-    } catch (error) { alert(error.message); }
+    } catch (error) {
+      alert(error instanceof TypeError
+        ? "Backend tidak dapat dihubungi. Pastikan server berjalan di http://localhost:5001."
+        : error.message);
+    }
   };
 
   return (

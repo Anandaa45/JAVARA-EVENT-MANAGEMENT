@@ -11,7 +11,13 @@ import ParticipantsPage from "./pages/ParticipantsPage.jsx";
 import AIContentPage from "./pages/AIContentPage.jsx";
 import AnalyticsPage from "./pages/AnalyticsPage.jsx";
 import SettingsPage from "./pages/SettingsPage.jsx";
-import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import UserManagementPage from "./pages/UserManagementPage.jsx";
+import ClientPage from "./pages/ClientPage.jsx";
+import ClientHomePage from "./pages/client/ClientHomePage.jsx";
+import ClientEventsPage from "./pages/client/ClientEventsPage.jsx";
+import ClientMyEventsPage from "./pages/client/ClientMyEventsPage.jsx";
+import ClientProfilePage from "./pages/client/ClientProfilePage.jsx";
+import RoleRoute from "./components/RoleRoute.jsx";
 
 function App() {
   return (
@@ -23,15 +29,29 @@ function App() {
 
         <Route path="/register" element={<RegisterPage />} />
 
-        <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
-        <Route path="/events" element={<ProtectedRoute><EventsPage /></ProtectedRoute>} />
-        <Route path="/participants" element={<ProtectedRoute><ParticipantsPage /></ProtectedRoute>} />
-        <Route path="/ai-content" element={<ProtectedRoute><AIContentPage /></ProtectedRoute>} />
-        <Route path="/analytics" element={<ProtectedRoute><AnalyticsPage /></ProtectedRoute>} />
-        <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
+        <Route path="/dashboard" element={<RoleRoute role="admin"><DashboardPage /></RoleRoute>} />
+        <Route path="/events" element={<RoleRoute role="admin"><EventsPage /></RoleRoute>} />
+        <Route path="/participants" element={<RoleRoute role="admin"><ParticipantsPage /></RoleRoute>} />
+        <Route path="/ai-content" element={<RoleRoute role="admin"><AIContentPage /></RoleRoute>} />
+        <Route path="/analytics" element={<RoleRoute role="admin"><AnalyticsPage /></RoleRoute>} />
+        <Route path="/settings" element={<RoleRoute role="admin"><SettingsPage /></RoleRoute>} />
+        <Route path="/admin/users" element={<RoleRoute role="admin"><UserManagementPage /></RoleRoute>} />
+        <Route
+          path="/client"
+          element={
+            <RoleRoute role="user">
+              <ClientPage />
+            </RoleRoute>
+          }
+        >
+          <Route index element={<ClientHomePage />} />
+          <Route path="events" element={<ClientEventsPage />} />
+          <Route path="my-events" element={<ClientMyEventsPage />} />
+          <Route path="profile" element={<ClientProfilePage />} />
+        </Route>
 
         {/* Alias URL lama */}
-        <Route path="/dasboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
+        <Route path="/dasboard" element={<RoleRoute role="admin"><DashboardPage /></RoleRoute>} />
 
         <Route
           path="*"

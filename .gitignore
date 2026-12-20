@@ -29,6 +29,7 @@ npm-debug.log*
 # IDE
 .vscode/
 .idea/
+.vercel/
 
 # Operating System
 .DS_Store
