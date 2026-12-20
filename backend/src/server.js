@@ -19,7 +19,10 @@ const app = express();
 
 const PORT = Number(process.env.PORT) || 5001;
 
-// CORS
+// ==========================================
+// CORS CONFIGURATION
+// ==========================================
+
 const allowedOrigins = (
     process.env.CORS_ORIGIN ||
     "http://localhost:5173,http://127.0.0.1:5173"
@@ -28,7 +31,10 @@ const allowedOrigins = (
     .map((origin) => origin.trim().replace(/\/$/, ""))
     .filter(Boolean);
 
-// Database configuration
+// ==========================================
+// DATABASE CONFIGURATION
+// ==========================================
+
 const databaseUrl = process.env.DATABASE_URL;
 
 if (process.env.VERCEL && !databaseUrl) {
@@ -49,20 +55,26 @@ if (databaseUrl) {
         databaseHost = parsedUrl.hostname;
         databasePort = Number(parsedUrl.port) || 5432;
         databaseName = parsedUrl.pathname.replace("/", "");
-        sslMode = parsedUrl.searchParams.get("sslmode") || "not specified";
+        sslMode =
+            parsedUrl.searchParams.get("sslmode") || "not specified";
+
     } catch (error) {
         throw new Error("Format DATABASE_URL tidak valid.");
     }
 }
 
-// PostgreSQL Pool
+// ==========================================
+// POSTGRESQL CONNECTION POOL
+// ==========================================
+
 const pool = new Pool(
     databaseUrl
         ? {
             connectionString: databaseUrl,
             max: 1,
             idleTimeoutMillis: 30000,
-            connectionTimeoutMillis: 15000,
+            connectionTimeoutMillis: 20000,
+            keepAlive: true,
         }
         : {
             host: databaseHost,
@@ -72,14 +84,18 @@ const pool = new Pool(
             database: databaseName,
             max: 5,
             idleTimeoutMillis: 30000,
-            connectionTimeoutMillis: 15000,
+            connectionTimeoutMillis: 20000,
+            keepAlive: true,
         }
 );
 
-// Database connection diagnostics
+// ==========================================
+// DATABASE ERROR DIAGNOSTICS
+// ==========================================
+
 function logDatabaseError(error, context) {
-    console.error("DATABASE CONNECTION DIAGNOSTIC:", {
-        context,
+    const diagnostic = {
+        context: context || "Unknown database error",
         code: error.code || null,
         message: error.message || null,
         address: error.address || null,
@@ -90,41 +106,59 @@ function logDatabaseError(error, context) {
         database: databaseName,
         sslMode,
         databaseUrlConfigured: Boolean(databaseUrl),
-    });
+        timestamp: new Date().toISOString(),
+    };
+
+    // Log as one searchable string in Vercel Runtime Logs.
+    console.error(
+        "[DATABASE CONNECTION DIAGNOSTIC] " +
+        JSON.stringify(diagnostic)
+    );
 }
 
-// Pool error handler
+// Handle unexpected PostgreSQL pool errors.
 pool.on("error", (error) => {
-    logDatabaseError(error, "Unexpected PostgreSQL pool error");
+    logDatabaseError(
+        error,
+        "Unexpected PostgreSQL pool error"
+    );
 });
 
-// Middleware
+// ==========================================
+// MIDDLEWARE
+// ==========================================
+
 app.use(helmet());
 
-app.use(cors({
-    origin(origin, callback) {
-        if (!origin) {
-            return callback(null, true);
-        }
+app.use(
+    cors({
+        origin(origin, callback) {
+            if (!origin) {
+                return callback(null, true);
+            }
 
-        const normalizedOrigin = origin.replace(/\/$/, "");
+            const normalizedOrigin = origin.replace(/\/$/, "");
 
-        if (allowedOrigins.includes(normalizedOrigin)) {
-            return callback(null, true);
-        }
+            if (allowedOrigins.includes(normalizedOrigin)) {
+                return callback(null, true);
+            }
 
-        return callback(
-            new Error("Origin tidak diizinkan oleh CORS.")
-        );
-    },
-}));
+            return callback(
+                new Error("Origin tidak diizinkan oleh CORS.")
+            );
+        },
+    })
+);
 
 app.use(express.json({ limit: "1mb" }));
 
-// Database available through app.locals.db
+// Make database available to all route handlers.
 app.locals.db = pool;
 
-// Root endpoint
+// ==========================================
+// ROOT ENDPOINT
+// ==========================================
+
 app.get("/", (req, res) => {
     res.json({
         status: "success",
@@ -132,7 +166,10 @@ app.get("/", (req, res) => {
     });
 });
 
-// Server health check
+// ==========================================
+// SERVER HEALTH CHECK
+// ==========================================
+
 app.get("/api/health", (req, res) => {
     res.json({
         status: "success",
@@ -140,27 +177,40 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-// Database health check
+// ==========================================
+// DATABASE HEALTH CHECK
+// ==========================================
+
 app.get("/api/health/db", async (req, res) => {
     try {
-        await pool.query("SELECT 1");
+        const result = await pool.query("SELECT NOW() AS server_time");
 
-        res.json({
+        res.status(200).json({
             status: "success",
             database: "connected",
+            serverTime: result.rows[0].server_time,
         });
+
     } catch (error) {
-        logDatabaseError(error, "Database health check failed");
+        // Print the actual PostgreSQL error to Vercel logs.
+        logDatabaseError(
+            error,
+            "Database health check failed"
+        );
 
         res.status(503).json({
             status: "error",
             database: "unavailable",
+            code: error.code || "UNKNOWN",
             message: "PostgreSQL belum dapat diakses.",
         });
     }
 });
 
-// API Routes
+// ==========================================
+// API ROUTES
+// ==========================================
+
 app.use("/api/events", eventsRouter);
 app.use("/api/participants", participantsRouter);
 app.use("/api/stats", statsRouter);
@@ -170,7 +220,10 @@ app.use("/api/ai-content", aiContentRouter);
 app.use("/api/users", usersRouter);
 app.use("/api/recommendations", recommendationsRouter);
 
-// 404 handler
+// ==========================================
+// 404 HANDLER
+// ==========================================
+
 app.use((req, res) => {
     res.status(404).json({
         status: "error",
@@ -179,7 +232,10 @@ app.use((req, res) => {
     });
 });
 
-// Global error handler
+// ==========================================
+// GLOBAL ERROR HANDLER
+// ==========================================
+
 app.use((error, req, res, next) => {
     console.error("API error:", error.message);
 
@@ -193,7 +249,10 @@ app.use((error, req, res, next) => {
     });
 });
 
-// Local development
+// ==========================================
+// LOCAL DEVELOPMENT
+// ==========================================
+
 if (require.main === module) {
     app.listen(PORT, () => {
         console.log(
@@ -202,5 +261,8 @@ if (require.main === module) {
     });
 }
 
-// Vercel export
+// ==========================================
+// VERCEL EXPORT
+// ==========================================
+
 module.exports = app;
