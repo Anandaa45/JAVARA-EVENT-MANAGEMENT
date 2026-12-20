@@ -517,11 +517,35 @@ sebelumnya, dengan 30 produk dan label sintetis, skor test A adalah 58,33%
 dan skor test B adalah 78,33%. Katalog dan label yang berbeda membatasi
 perbandingan langsung.
 
-Artefak aktif [`tfidf_b.json`](artifacts/recommendations/tfidf_b.json) masih
-berasal dari katalog 94 produk. Dengan ranking dari artefak yang sama, lima
-label hasil review menghasilkan Precision@3 test 51,67% (31/60). Perubahan
-skor ini berasal dari review label. API akan memakai lima produk tambahan
-setelah artefak baru diekspor.
+Pada benchmark historis katalog 94 produk, ranking dari artefak
+[`tfidf_b.json`](artifacts/recommendations/tfidf_b.json) memperoleh
+Precision@3 test 51,67% (31/60) setelah review terhadap lima label relevansi.
+Perubahan skor pada benchmark tersebut berasal dari review label.
+
+#### Evaluasi konfigurasi API
+
+Evaluasi menggunakan katalog 99 produk dan [20 event uji sintetis](data/recommendations/review/api-readiness-v3/events.csv)
+dengan [label relevansi yang sama](data/recommendations/review/api-readiness-v3/relevance.csv).
+Precision@3 dihitung dari 60 slot rekomendasi. Slot kosong dan produk tanpa
+label relevan bernilai nol.
+
+Perbandingan model memakai **TF-IDF B** dan **BM25** (`k1=1.2`, `b=0.75`).
+TF-IDF B memakai cosine similarity untuk menghitung skor kecocokan. Kedua
+model menerima input dan katalog dengan tag kegunaan yang sama. Aturan
+reranking pada kolom yang sama juga identik.
+
+| Model    | Precision@3 dengan aturan baseline | Precision@3 dengan aturan final |
+| TF-IDF B | 80,00% (48/60)                     | 85,00% (51/60)                  |
+| BM25     | 76,67% (46/60)                     | 78,33% (47/60)                  |
+
+[API rekomendasi](app/services/product_recommender.py) memakai TF-IDF B
+dengan aturan reranking final. Dibandingkan aturan baseline pada TF-IDF B,
+aturan tambahan untuk kebutuhan event dan batasan bahan menghasilkan tiga
+rekomendasi relevan tambahan pada set uji yang sama.
+
+Label set uji belum ditinjau oleh penilai independen. Hasil ini mengukur
+relevansi tiga produk teratas pada skenario sintetis. Performa pada event
+nyata belum dapat disimpulkan.
 
 Jalankan perintah berikut dari folder `ai-service` pada tahap pelatihan ulang.
 
