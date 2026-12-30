@@ -29,12 +29,13 @@ const items = [
 ];
 
 export default function ModuleSidebar() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
 
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [location.pathname]);
+  return <SidebarNavigation key={location.pathname} />;
+}
+
+function SidebarNavigation() {
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     if (!menuOpen) return;
