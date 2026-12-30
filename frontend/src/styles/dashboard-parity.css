@@ -1,4 +1,241 @@
-.dash-shell{--shared-sidebar-width:235px;overflow-x:hidden;width:100%;max-width:100vw}.dash-sidebar{width:var(--shared-sidebar-width)!important;left:0!important}.dash-main{margin-left:var(--shared-sidebar-width)!important;width:calc(100% - var(--shared-sidebar-width));min-width:0}.dash-header{display:none!important}.dash-help{display:none!important}.dash-content{max-width:none!important;margin:0!important;padding:35px 30px!important}.dash-header h1{font-size:22px!important}.dash-nav-item{font-size:14px!important}.dash-nav-label{font-size:9px!important}.dash-stat-label{font-size:10px!important}.dash-stat>strong{font-size:24px!important}.dash-panel-heading h2{font-size:14px!important}.dash-panel-heading p{font-size:10px!important}@media(max-width:760px){.dash-sidebar{width:var(--shared-sidebar-width)!important}.dash-main{margin-left:0!important;width:100%}.dash-content{padding:25px 16px!important}}
-.dash-page-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}.dash-page-heading h1{font:600 22px 'Playfair Display',serif;color:#1d3427}.dash-page-user{font-size:10px;color:#879188}.dash-page-heading .dash-breadcrumb{margin-bottom:6px}
-.dash-brand{display:grid!important;grid-template-columns:25px 1fr;align-items:center;gap:0!important;padding:0 10px 38px!important}.dash-brand-mark{grid-row:span 2}.dash-brand strong{font:700 21px 'Playfair Display',serif!important;letter-spacing:3px!important}.dash-brand small{font-size:7px!important;letter-spacing:1.3px!important;margin-top:0!important}
-.dash-select{cursor:pointer;appearance:auto}.dash-chart-message{height:100%;display:grid;place-items:center;color:#89918a;font-size:11px}
+
+/* ========================================
+   JAVARA - Dashboard Layout
+======================================== */
+
+.dash-shell {
+  --shared-sidebar-width: 235px;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+}
+
+.dash-sidebar {
+  width: var(--shared-sidebar-width) !important;
+  left: 0 !important;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.dash-main {
+  margin-left: var(--shared-sidebar-width) !important;
+  width: calc(100% - var(--shared-sidebar-width));
+  min-width: 0;
+}
+
+.dash-header {
+  display: none !important;
+}
+
+.dash-help {
+  display: none !important;
+}
+
+.dash-content {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 35px 30px !important;
+}
+
+.dash-header h1 {
+  font-size: 22px !important;
+}
+
+.dash-nav-item {
+  font-size: 14px !important;
+}
+
+.dash-nav-label {
+  font-size: 9px !important;
+}
+
+.dash-stat-label {
+  font-size: 10px !important;
+}
+
+.dash-stat > strong {
+  font-size: 24px !important;
+}
+
+.dash-panel-heading h2 {
+  font-size: 14px !important;
+}
+
+.dash-panel-heading p {
+  font-size: 10px !important;
+}
+
+.dash-page-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.dash-page-heading h1 {
+  font: 600 22px "Playfair Display", serif;
+  color: #1d3427;
+}
+
+.dash-page-user {
+  font-size: 10px;
+  color: #879188;
+}
+
+.dash-page-heading .dash-breadcrumb {
+  margin-bottom: 6px;
+}
+
+.dash-brand {
+  display: grid !important;
+  grid-template-columns: 25px 1fr;
+  align-items: center;
+  gap: 0 !important;
+  padding: 0 10px 38px !important;
+}
+
+.dash-brand-mark {
+  grid-row: span 2;
+}
+
+.dash-brand strong {
+  font: 700 21px "Playfair Display", serif !important;
+  letter-spacing: 3px !important;
+}
+
+.dash-brand small {
+  font-size: 7px !important;
+  letter-spacing: 1.3px !important;
+  margin-top: 0 !important;
+}
+
+.dash-select {
+  cursor: pointer;
+  appearance: auto;
+}
+
+.dash-chart-message {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #89918a;
+  font-size: 11px;
+}
+
+/* ========================================
+   MOBILE DASHBOARD
+======================================== */
+
+@media (max-width: 760px) {
+  .dash-shell .dash-main {
+    margin-left: 0 !important;
+    width: 100% !important;
+    min-width: 0;
+  }
+
+  .dash-shell .dash-header {
+    display: flex !important;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px !important;
+    height: auto !important;
+    padding: 10px 16px !important;
+    gap: 12px;
+    background: #173a2b;
+    border-bottom: 1px solid #294c3b;
+  }
+
+  .dash-shell .dash-menu-button {
+    display: grid !important;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .dash-header .dash-breadcrumb {
+    display: none;
+  }
+
+  .dash-shell .dash-header h1 {
+    font-size: 0 !important;
+    color: #fff !important;
+    margin: 0;
+  }
+
+  .dash-shell .dash-header h1::before {
+    content: "JAVARA";
+    font: 700 20px "Playfair Display", serif;
+    letter-spacing: 2px;
+    color: #fff;
+  }
+
+  .dash-shell .dash-header-tools {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .dash-header .dash-search,
+  .dash-header .dash-icon-button,
+  .dash-header .dash-profile {
+    display: none !important;
+  }
+
+  .dash-shell .dash-sidebar {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    width: min(280px, 85vw) !important;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 1001 !important;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.25s ease,
+                visibility 0.25s;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .dash-shell .dash-sidebar.is-open {
+    transform: translateX(0) !important;
+    visibility: visible;
+  }
+
+  .dash-shell .dash-overlay {
+    display: block !important;
+    position: fixed;
+    inset: 0;
+    z-index: 1000 !important;
+    border: 0;
+    background: rgba(9, 25, 17, 0.55);
+  }
+
+  .dash-shell .dash-content {
+    padding: 25px 16px !important;
+  }
+
+  .dash-page-heading {
+    margin-bottom: 20px;
+  }
+
+  html.dark-mode .dash-shell .dash-header {
+    background: #0a130e;
+    border-color: #203a2d;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-sidebar {
+    transition: none !important;
+  }
+}
